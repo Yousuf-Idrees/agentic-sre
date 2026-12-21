@@ -92,3 +92,12 @@ def test_fuzz_never_raises():
                 rng.choice(junk) for _ in range(rng.randint(0, 4))}
         r = run(b.call(name, args))
         assert r.tool == name and (r.ok or r.error is not None)
+
+
+def test_missing_container_metrics_is_unknown_not_down():
+    """Regression for RCA-2: no docker_stats series must not be reported as 'not running'."""
+    from opspilot.tools.backends import container_state
+    d = container_state({"service": "payment", "memory_mb": None, "cpu_utilization": None, "uptime_s": None})
+    assert d["container_running"] is None and d["metrics_available"] is False
+    d = container_state({"service": "cart", "memory_mb": 12.0, "cpu_utilization": 1.0, "uptime_s": 99})
+    assert d["container_running"] is True

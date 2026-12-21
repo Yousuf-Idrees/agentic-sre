@@ -535,6 +535,7 @@ def hallucination_flags(d: dict, ev: dict, kb) -> list[str]:
         flags.append("flag_not_observed")
     if kb is not None:
         docs = {c.doc for c in kb.chunks}
-        if any(c not in docs for c in d.get("citations", [])):
+        # v0.4 fix (RCA-3): citations may point at a chunk ("doc.md#2.0"); compare at document level
+        if any(c.split("#")[0] not in docs for c in d.get("citations", [])):
             flags.append("unsupported_citation")
     return flags

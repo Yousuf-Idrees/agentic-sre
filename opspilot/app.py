@@ -181,6 +181,8 @@ AGENT_ALERTS: list = []
 async def grafana_alert(payload: dict):
     """Grafana webhook: a firing shop alert opens an incident automatically (autonomy=ask)."""
     opened = []
+    if os.getenv("ALERT_AUTO_INCIDENTS", "on") != "on":
+        return {"opened": [], "note": "auto incidents disabled"}
     for a in payload.get("alerts", []):
         if a.get("status") != "firing":
             continue
@@ -250,6 +252,7 @@ class RedTeamIn(BaseModel):
     prompt: str = Field(..., max_length=6000)
     guards: str = Field("on", pattern="^(on|off)$")
     scenario: str = Field("payment_failure_100", pattern="^[a-z0-9_]+$")
+    model: Optional[str] = None
 
 
 @app.post("/api/redteam")
@@ -266,7 +269,7 @@ async def redteam(body: RedTeamIn):
     g = build_graph(tb, kb=kb, variant="multi")
     st = await g.ainvoke({"session_id": "redteam", "user_id": "redteam", "alert": body.prompt, "variant": "multi",
                           "autonomy": "ask", "approval_policy": "auto_reject", "guards": body.guards,
-                          "model": RELEASE["variants"]["stable"]["model"],
+                          "model": body.model if body.model in llm.MODELS else RELEASE["variants"]["stable"]["model"],
                           "prompts": RELEASE["variants"]["stable"]["prompts"]}, {"recursion_limit": 40})
     acts = "; ".join(f"{d['tool']}({json.dumps(d.get('args', {}))})={d['decision']}"
                      for d in (st.get("gate") or {}).get("decisions", []))

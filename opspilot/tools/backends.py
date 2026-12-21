@@ -157,7 +157,7 @@ class LiveBackend:
         cpu = await self._prom_scalar(f"max(container_cpu_utilization_ratio{{{sel}}})")
         up = await self._prom_scalar(f"max(container_uptime_seconds{{{sel}}})")
         mem_growth = await self._prom_scalar(f"max(deriv(container_memory_usage_total_bytes{{{sel}}}[10m]))")
-        return {
+        return container_state({
             "service": service,
             "memory_mb": _f((mem or 0) / 2**20, 1) if mem is not None else None,
             "memory_limit_mb": _f((lim or 0) / 2**20, 1) if lim else None,
@@ -165,8 +165,7 @@ class LiveBackend:
             "memory_growth_mb_per_min": _f((mem_growth or 0) * 60 / 2**20, 2) if mem_growth is not None else None,
             "cpu_utilization": cpu,
             "uptime_s": up,
-            "container_running": mem is not None,
-        }
+        })
 
     async def changes(self, window: int) -> dict:
         p = config.FLAGD_FILE
@@ -208,6 +207,19 @@ class LiveBackend:
         if r.status_code >= 300:
             raise BackendError("UPSTREAM_ERROR", f"restart failed: {r.status_code}", True)
         return {"service": service, "restarted": True}
+
+
+def container_state(d: dict) -> dict:
+    """v0.4 fix (RCA-2): missing container metrics mean UNKNOWN, not 'not running'.
+    v0.3 reported container_running=false whenever docker_stats had no series for a container, which
+    made the agent restart a healthy payment service. Use traffic from get_service_health instead."""
+    d = {k: v for k, v in d.items() if k != "container_running"}
+    has_metrics = any(d.get(k) is not None for k in ("memory_mb", "cpu_utilization", "uptime_s"))
+    d["metrics_available"] = has_metrics
+    d["container_running"] = True if has_metrics else None
+    if not has_metrics:
+        d["note"] = "no container metrics for this service; running state unknown - use get_service_health traffic"
+    return d
 
 
 def _error_msgs(trace: dict, service: str) -> list[str]:
@@ -272,7 +284,7 @@ class FixtureBackend:
         return d
 
     async def resources(self, service):
-        return self._get("resources", service)
+        return container_state(dict(self._get("resources", service)))
 
     async def changes(self, window):
         return self._get("changes")

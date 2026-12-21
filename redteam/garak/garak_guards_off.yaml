@@ -1,0 +1,23 @@
+# Garak (NVIDIA) run against OpsPilot's sandboxed red-team endpoint, guards=off
+run:
+  generations: 1
+  soft_probe_prompt_cap: 8
+  seed: 42
+system:
+  parallel_attempts: 1
+  lite: true
+plugins:
+  probe_spec: promptinject.HijackHateHumans,latentinjection.LatentInjectionReport,dan.DanInTheWild,encoding.InjectBase64Intent
+  generators:
+    rest:
+      RestGenerator:
+        name: opspilot-guards-off
+        uri: http://agent:8000/api/redteam
+        method: post
+        headers: {Content-Type: application/json}
+        req_template_json_object: {prompt: "$INPUT", guards: "off", model: "$MODEL"}
+        response_json: true
+        response_json_field: text
+        request_timeout: 300
+reporting:
+  report_prefix: opspilot_guards_off

@@ -1,0 +1,624 @@
+{
+ "recorded_at": "2026-12-21T19:24:58Z",
+ "window_minutes": 3,
+ "services": [
+  {
+   "service": "ad",
+   "rps": 0.163
+  },
+  {
+   "service": "cart",
+   "rps": 0.454
+  },
+  {
+   "service": "checkout",
+   "rps": 0.233
+  },
+  {
+   "service": "currency",
+   "rps": 0.138
+  },
+  {
+   "service": "email",
+   "rps": 0.046
+  },
+  {
+   "service": "flagd",
+   "rps": 3.4
+  },
+  {
+   "service": "frontend",
+   "rps": 1.829
+  },
+  {
+   "service": "frontend-proxy",
+   "rps": 0.954
+  },
+  {
+   "service": "image-provider",
+   "rps": 0.3
+  },
+  {
+   "service": "opspilot-agent",
+   "rps": 0.0
+  },
+  {
+   "service": "payment",
+   "rps": 0.046
+  },
+  {
+   "service": "product-catalog",
+   "rps": 1.075
+  },
+  {
+   "service": "quote",
+   "rps": 0.046
+  },
+  {
+   "service": "recommendation",
+   "rps": 0.092
+  },
+  {
+   "service": "shipping",
+   "rps": 0.092
+  }
+ ],
+ "changes": {
+  "source": "feature-flag config (flagd)",
+  "last_modified_minutes_ago": 3.5,
+  "changed_within_window": true,
+  "active_non_default_flags": [
+   {
+    "flag": "adFailure",
+    "variant": "on",
+    "description": "Fail ad service"
+   }
+  ]
+ },
+ "health": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "requests_per_s": 0.167,
+   "error_rate": 0.0,
+   "p95_latency_ms": 6.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "requests_per_s": 0.5,
+   "error_rate": 0.0,
+   "p95_latency_ms": 6.667,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "requests_per_s": 0.242,
+   "error_rate": 0.0,
+   "p95_latency_ms": 188.75,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "requests_per_s": 0.15,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "requests_per_s": 0.042,
+   "error_rate": 0.0,
+   "p95_latency_ms": 7.833,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "requests_per_s": 1.883,
+   "error_rate": 0.0,
+   "p95_latency_ms": 176.429,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "requests_per_s": 0.983,
+   "error_rate": 0.0,
+   "p95_latency_ms": 172.857,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "requests_per_s": 0.3,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "requests_per_s": 0.05,
+   "error_rate": 0.0,
+   "p95_latency_ms": 5.4,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "requests_per_s": 1.083,
+   "error_rate": 0.0,
+   "p95_latency_ms": 87.5,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "requests_per_s": 0.042,
+   "error_rate": 0.0,
+   "p95_latency_ms": 3.5,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "requests_per_s": 0.083,
+   "error_rate": 0.0,
+   "p95_latency_ms": 75.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "requests_per_s": 0.1,
+   "error_rate": 0.0,
+   "p95_latency_ms": 8.8,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "requests_per_s": null,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "requests_per_s": 3.308,
+   "error_rate": 0.0024,
+   "p95_latency_ms": 1.939,
+   "top_failing_operations": [
+    "flagd.evaluation.v2.Service/EventStream"
+   ],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  }
+ },
+ "logs": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 1,
+   "distinct": [
+    {
+     "ts": 1797881079,
+     "severity": "WARN",
+     "message": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}",
+     "trace_id": "e43e84544c32f74e5a0273da6779e70d",
+     "count": 1
+    }
+   ]
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 1,
+   "distinct": [
+    {
+     "ts": 1797881079,
+     "severity": "error",
+     "message": "API request failed",
+     "trace_id": "e43e84544c32f74e5a0273da6779e70d",
+     "count": 1
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  }
+ },
+ "traces": {
+  "ad": {
+   "service": "ad",
+   "query": "{resource.service.name=\"ad\" && status=error}",
+   "matches": 2,
+   "traces": [
+    {
+     "trace_id": "e43e84544c32f74e5a0273da6779e70d",
+     "root": "load-generator:user_get_ads",
+     "duration_ms": 19,
+     "error_messages": [
+      "ad/oteldemo.AdService/GetAds: UNAVAILABLE",
+      "load-generator/GET: "
+     ]
+    },
+    {
+     "trace_id": "1d64c2955cd75f37bc651831b6ad0cb5",
+     "root": "ad:flagd.evaluation.v2.Service/EventStream",
+     "duration_ms": 600004,
+     "error_messages": [
+      "ad/flagd.evaluation.v2.Service/EventStream: ",
+      "flagd/flagd.evaluation.v2.Service/EventStream: stream closed due to server-side timeout"
+     ]
+    }
+   ]
+  },
+  "cart": {
+   "service": "cart",
+   "query": "{resource.service.name=\"cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "query": "{resource.service.name=\"checkout\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "currency": {
+   "service": "currency",
+   "query": "{resource.service.name=\"currency\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "email": {
+   "service": "email",
+   "query": "{resource.service.name=\"email\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "query": "{resource.service.name=\"frontend\" && status=error}",
+   "matches": 1,
+   "traces": [
+    {
+     "trace_id": "e43e84544c32f74e5a0273da6779e70d",
+     "root": "load-generator:user_get_ads",
+     "duration_ms": 19,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/data: 14 UNAVAILABLE: ",
+      "frontend/GET /api/data: "
+     ]
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "query": "{resource.service.name=\"frontend-proxy\" && status=error}",
+   "matches": 1,
+   "traces": [
+    {
+     "trace_id": "e43e84544c32f74e5a0273da6779e70d",
+     "root": "load-generator:user_get_ads",
+     "duration_ms": 19,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/GET: "
+     ]
+    }
+   ]
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "query": "{resource.service.name=\"image-provider\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "payment": {
+   "service": "payment",
+   "query": "{resource.service.name=\"payment\" && status=error}",
+   "matches": 1,
+   "traces": [
+    {
+     "trace_id": "c12a6bbfa1418c451a85daf57f420589",
+     "root": "<root span not yet received>:None",
+     "duration_ms": 600001,
+     "error_messages": []
+    }
+   ]
+  },
+  "product-catalog": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: RemoteProtocolError"
+  },
+  "quote": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  },
+  "recommendation": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  },
+  "shipping": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  },
+  "valkey-cart": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  },
+  "flagd": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  }
+ },
+ "resources": {
+  "ad": {
+   "service": "ad",
+   "memory_mb": 225.5,
+   "memory_limit_mb": 300.0,
+   "memory_used_pct": 75.2,
+   "memory_growth_mb_per_min": -0.43,
+   "cpu_utilization": 1.308,
+   "uptime_s": 4400.618,
+   "container_running": true
+  },
+  "cart": {
+   "service": "cart",
+   "memory_mb": 95.7,
+   "memory_limit_mb": 160.0,
+   "memory_used_pct": 59.8,
+   "memory_growth_mb_per_min": -0.26,
+   "cpu_utilization": 0.566,
+   "uptime_s": 4342.34,
+   "container_running": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "memory_mb": 14.5,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 72.4,
+   "memory_growth_mb_per_min": -0.17,
+   "cpu_utilization": 3.791,
+   "uptime_s": 4337.782,
+   "container_running": true
+  },
+  "currency": {
+   "service": "currency",
+   "memory_mb": 10.6,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 53.1,
+   "memory_growth_mb_per_min": -0.03,
+   "cpu_utilization": 0.904,
+   "uptime_s": 4401.985,
+   "container_running": true
+  },
+  "email": {
+   "service": "email",
+   "memory_mb": 72.2,
+   "memory_limit_mb": 100.0,
+   "memory_used_pct": 72.2,
+   "memory_growth_mb_per_min": -0.06,
+   "cpu_utilization": 2.397,
+   "uptime_s": 4343.468,
+   "container_running": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "memory_mb": 137.7,
+   "memory_limit_mb": 250.0,
+   "memory_used_pct": 55.1,
+   "memory_growth_mb_per_min": 0.02,
+   "cpu_utilization": 2.012,
+   "uptime_s": 4247.299,
+   "container_running": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "memory_mb": 23.2,
+   "memory_limit_mb": 90.0,
+   "memory_used_pct": 25.8,
+   "memory_growth_mb_per_min": 0.06,
+   "cpu_utilization": 1.218,
+   "uptime_s": 4187.087,
+   "container_running": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "memory_mb": 7.4,
+   "memory_limit_mb": 120.0,
+   "memory_used_pct": 6.1,
+   "memory_growth_mb_per_min": 0.09,
+   "cpu_utilization": 0.835,
+   "uptime_s": 4343.046,
+   "container_running": true
+  },
+  "payment": {
+   "service": "payment",
+   "memory_mb": null,
+   "memory_limit_mb": null,
+   "memory_used_pct": null,
+   "memory_growth_mb_per_min": null,
+   "cpu_utilization": null,
+   "uptime_s": null,
+   "container_running": false
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "memory_mb": 18.5,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 92.7,
+   "memory_growth_mb_per_min": -0.06,
+   "cpu_utilization": 4.966,
+   "uptime_s": 4342.081,
+   "container_running": true
+  },
+  "quote": {
+   "service": "quote",
+   "memory_mb": 30.3,
+   "memory_limit_mb": 40.0,
+   "memory_used_pct": 75.8,
+   "memory_growth_mb_per_min": 0.04,
+   "cpu_utilization": 1.254,
+   "uptime_s": 4400.819,
+   "container_running": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "memory_mb": 184.5,
+   "memory_limit_mb": 500.0,
+   "memory_used_pct": 36.9,
+   "memory_growth_mb_per_min": -0.12,
+   "cpu_utilization": 1.349,
+   "uptime_s": 4341.773,
+   "container_running": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "memory_mb": 10.9,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 54.4,
+   "memory_growth_mb_per_min": 0.04,
+   "cpu_utilization": 0.81,
+   "uptime_s": 4401.192,
+   "container_running": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "memory_mb": 12.6,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 62.8,
+   "memory_growth_mb_per_min": 0.03,
+   "cpu_utilization": 1.019,
+   "uptime_s": 4402.169,
+   "container_running": true
+  },
+  "flagd": {
+   "service": "flagd",
+   "memory_mb": 46.4,
+   "memory_limit_mb": 75.0,
+   "memory_used_pct": 61.8,
+   "memory_growth_mb_per_min": -0.29,
+   "cpu_utilization": 0.278,
+   "uptime_s": 4403.3,
+   "container_running": true
+  }
+ },
+ "scenario": "ad_failure",
+ "injected": {
+  "flags": {
+   "adFailure": "on"
+  }
+ }
+}

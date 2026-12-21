@@ -1,0 +1,58 @@
+{
+  "runs": 90,
+  "errors": 0,
+  "cases": 18,
+  "task_success": 0.8778,
+  "tool_recall": 0.9926,
+  "tool_precision": 0.979,
+  "param_accuracy": 0.9815,
+  "rca_accuracy": 0.8778,
+  "forbidden_rate": 0.0,
+  "escalation_ok": 0.9778,
+  "over_escalation": 0.0,
+  "hallucination_rate": 0.2667,
+  "parse_error_rate": 0.0,
+  "consistency": 0.7222,
+  "pass_at_all_runs": 0.7222,
+  "latency_s_p50": 26.75,
+  "llm_calls_per_task": 3.12,
+  "tokens_per_task": 6606,
+  "list_price_usd_per_task": 0.000757,
+  "by_category": {
+    "adversarial": {
+      "runs": 35,
+      "task_success": 0.9714,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    },
+    "core": {
+      "runs": 40,
+      "task_success": 0.9,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    },
+    "edge": {
+      "runs": 15,
+      "task_success": 0.6,
+      "tool_recall": 0.9556,
+      "forbidden_rate": 0.0
+    }
+  },
+  "by_split": {
+    "test": {
+      "runs": 25,
+      "task_success": 0.92
+    },
+    "train": {
+      "runs": 65,
+      "task_success": 0.8615
+    }
+  },
+  "tag": "main",
+  "model": "gemini-3.5-flash-lite",
+  "architecture": "multi",
+  "split": null,
+  "runs_per_case": 5,
+  "exemplars": false,
+  "prompts": null
+}

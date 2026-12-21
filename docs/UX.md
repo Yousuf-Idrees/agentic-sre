@@ -37,3 +37,11 @@ at night in Ask mode. Plus one free-text comment.
 Record each participant as one row in `results/ux/ux_tests.csv` (template provided), then run
 `python evals/ux_summary.py` to produce the table in docs/RESULTS.md. **Only real participants — do not fill
 in invented rows.**
+
+## Manual baseline (C1) — human with Grafana only
+
+One developer injects a fault through http://localhost:8080/feature without telling the other, starts a
+stopwatch and says "go". The other uses **only Grafana** (http://localhost:3000) and the flag UI to find the
+root cause and fix it. Record seconds to root cause, seconds to fix, and whether the root cause was right in
+`results/ux/manual_baseline.csv`. Do at least 5 scenarios (e.g. paymentFailure 50%, paymentUnreachable,
+emailMemoryLeak 1000x, productCatalogLockContention, adFailure). Compare with the agent's time-to-proposal.
