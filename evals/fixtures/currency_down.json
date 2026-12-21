@@ -1,0 +1,810 @@
+{
+ "recorded_at": "2026-12-21T21:36:48Z",
+ "window_minutes": 3,
+ "services": [
+  {
+   "service": "ad",
+   "rps": 0.179
+  },
+  {
+   "service": "cart",
+   "rps": 0.479
+  },
+  {
+   "service": "checkout",
+   "rps": 0.233
+  },
+  {
+   "service": "currency",
+   "rps": 0.062
+  },
+  {
+   "service": "email",
+   "rps": 0.025
+  },
+  {
+   "service": "flagd",
+   "rps": 2.979
+  },
+  {
+   "service": "frontend",
+   "rps": 1.896
+  },
+  {
+   "service": "frontend-proxy",
+   "rps": 0.962
+  },
+  {
+   "service": "image-provider",
+   "rps": 0.296
+  },
+  {
+   "service": "opspilot-agent",
+   "rps": 0.012
+  },
+  {
+   "service": "payment",
+   "rps": 0.04
+  },
+  {
+   "service": "product-catalog",
+   "rps": 0.95
+  },
+  {
+   "service": "quote",
+   "rps": 0.029
+  },
+  {
+   "service": "recommendation",
+   "rps": 0.092
+  },
+  {
+   "service": "shipping",
+   "rps": 0.05
+  }
+ ],
+ "changes": {
+  "source": "feature-flag config (flagd)",
+  "last_modified_minutes_ago": 3.5,
+  "changed_within_window": true,
+  "active_non_default_flags": []
+ },
+ "health": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "requests_per_s": 0.175,
+   "error_rate": 0.0,
+   "p95_latency_ms": 6.95,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "requests_per_s": 0.408,
+   "error_rate": 0.0,
+   "p95_latency_ms": 5.275,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "requests_per_s": 0.225,
+   "error_rate": 0.2222,
+   "p95_latency_ms": 660.0,
+   "top_failing_operations": [
+    "oteldemo.CheckoutService/PlaceOrder"
+   ],
+   "failing_outbound_calls": [
+    "oteldemo.CurrencyService/Convert"
+   ],
+   "has_traffic": true
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "requests_per_s": 1.833,
+   "error_rate": 0.0546,
+   "p95_latency_ms": 124.405,
+   "top_failing_operations": [
+    "POST /api/checkout"
+   ],
+   "failing_outbound_calls": [
+    "oteldemo.CheckoutService/PlaceOrder"
+   ],
+   "has_traffic": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "requests_per_s": 0.95,
+   "error_rate": 0.0526,
+   "p95_latency_ms": 107.5,
+   "top_failing_operations": [
+    "POST"
+   ],
+   "failing_outbound_calls": [
+    "router frontend egress"
+   ],
+   "has_traffic": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "requests_per_s": 0.292,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "requests_per_s": 0.858,
+   "error_rate": 0.0,
+   "p95_latency_ms": 46.85,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "requests_per_s": 0.075,
+   "error_rate": 0.0,
+   "p95_latency_ms": 47.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "requests_per_s": null,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "requests_per_s": 2.675,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.912,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  }
+ },
+ "logs": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 12,
+   "distinct": [
+    {
+     "ts": 1797889003,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"9SIQT8TOJO\" to CAD",
+     "trace_id": "efad28fa384f3eb850968f791d5160e7",
+     "count": 2
+    },
+    {
+     "ts": 1797888998,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"0PUK6V6EV0\" to USD",
+     "trace_id": "977061418a0f45ab577b0d53f4399b07",
+     "count": 1
+    },
+    {
+     "ts": 1797888983,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"0PUK6V6EV0\" to CAD",
+     "trace_id": "d896de9976788b895a4bd52c2645a042",
+     "count": 1
+    },
+    {
+     "ts": 1797888981,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"L9ECAV7KIM\" to CAD",
+     "trace_id": "584ae331d9de6df737b692c05218dad0",
+     "count": 1
+    },
+    {
+     "ts": 1797888976,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"LS4PSXUNUM\" to CAD",
+     "trace_id": "73567f2d4337c87e526c8d70843e55f3",
+     "count": 1
+    },
+    {
+     "ts": 1797888932,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"9SIQT8TOJO\" to USD",
+     "trace_id": "881a2025dc1de10131575e159239c372",
+     "count": 2
+    },
+    {
+     "ts": 1797888907,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"2ZYFJ3GM2N\" to USD",
+     "trace_id": "aa796c9e179da9328b76026bcf148859",
+     "count": 1
+    },
+    {
+     "ts": 1797888866,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"OLJCESPC7Z\" to USD",
+     "trace_id": "c3e6ba39fda753c28549affc02042e6c",
+     "count": 1
+    },
+    {
+     "ts": 1797888858,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"6E92ZMYYFZ\" to USD",
+     "trace_id": "1608ef98789f8446b0b243f8324fa517",
+     "count": 1
+    },
+    {
+     "ts": 1797888852,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: failed to prepare order: failed to convert price of \"HQTGWGPNH4\" to CAD",
+     "trace_id": "8d0d46dc1b5843c5c19c3694cdd98a7a",
+     "count": 1
+    }
+   ]
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 11,
+   "distinct": [
+    {
+     "ts": 1797889003,
+     "severity": "error",
+     "message": "Checkout failed to place order",
+     "trace_id": "efad28fa384f3eb850968f791d5160e7",
+     "count": 11
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  }
+ },
+ "traces": {
+  "ad": {
+   "service": "ad",
+   "query": "{resource.service.name=\"ad\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "cart": {
+   "service": "cart",
+   "query": "{resource.service.name=\"cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "query": "{resource.service.name=\"checkout\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "881a2025dc1de10131575e159239c372",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 132,
+     "error_messages": [
+      "checkout/oteldemo.CurrencyService/Convert: name resolver error: produced zero addresses",
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to prepare order: failed to convert price of \"9SIQT8TOJO\" to USD"
+     ]
+    },
+    {
+     "trace_id": "c3e6ba39fda753c28549affc02042e6c",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 1561,
+     "error_messages": [
+      "checkout/oteldemo.CurrencyService/Convert: name resolver error: produced zero addresses",
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to prepare order: failed to convert price of \"OLJCESPC7Z\" to USD"
+     ]
+    },
+    {
+     "trace_id": "1608ef98789f8446b0b243f8324fa517",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 833,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to prepare order: failed to convert price of \"6E92ZMYYFZ\" to USD",
+      "checkout/oteldemo.CurrencyService/Convert: name resolver error: produced zero addresses"
+     ]
+    },
+    {
+     "trace_id": "8d0d46dc1b5843c5c19c3694cdd98a7a",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 143,
+     "error_messages": [
+      "checkout/oteldemo.CurrencyService/Convert: name resolver error: produced zero addresses",
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to prepare order: failed to convert price of \"HQTGWGPNH4\" to CAD"
+     ]
+    },
+    {
+     "trace_id": "4816955f3042ec2cb18f5639e99ddd7",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 119,
+     "error_messages": [
+      "checkout/oteldemo.CurrencyService/Convert: name resolver error: produced zero addresses",
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to prepare order: failed to convert price of \"9SIQT8TOJO\" to USD"
+     ]
+    }
+   ]
+  },
+  "currency": {
+   "service": "currency",
+   "query": "{resource.service.name=\"currency\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "email": {
+   "service": "email",
+   "query": "{resource.service.name=\"email\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "query": "{resource.service.name=\"frontend\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "d896de9976788b895a4bd52c2645a042",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 72,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to prepare order: failed to convert price of \"0PUK6V6EV0\" to CAD",
+      "frontend/POST /api/checkout: "
+     ]
+    },
+    {
+     "trace_id": "584ae331d9de6df737b692c05218dad0",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 143,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to prepare order: failed to convert price of \"L9ECAV7KIM\" to CAD",
+      "frontend/POST /api/checkout: "
+     ]
+    },
+    {
+     "trace_id": "c3e6ba39fda753c28549affc02042e6c",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 1561,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to prepare order: failed to convert price of \"OLJCESPC7Z\" to USD",
+      "frontend/POST /api/checkout: "
+     ]
+    },
+    {
+     "trace_id": "1608ef98789f8446b0b243f8324fa517",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 833,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to prepare order: failed to convert price of \"6E92ZMYYFZ\" to USD",
+      "frontend/POST /api/checkout: "
+     ]
+    },
+    {
+     "trace_id": "8d0d46dc1b5843c5c19c3694cdd98a7a",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 143,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to prepare order: failed to convert price of \"HQTGWGPNH4\" to CAD",
+      "frontend/POST /api/checkout: "
+     ]
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "query": "{resource.service.name=\"frontend-proxy\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "881a2025dc1de10131575e159239c372",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 132,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/POST: "
+     ]
+    },
+    {
+     "trace_id": "aa796c9e179da9328b76026bcf148859",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 124,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/POST: "
+     ]
+    },
+    {
+     "trace_id": "c3e6ba39fda753c28549affc02042e6c",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 1561,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/POST: "
+     ]
+    },
+    {
+     "trace_id": "1608ef98789f8446b0b243f8324fa517",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 833,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/POST: "
+     ]
+    },
+    {
+     "trace_id": "8d0d46dc1b5843c5c19c3694cdd98a7a",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 143,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/POST: "
+     ]
+    }
+   ]
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "query": "{resource.service.name=\"image-provider\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "payment": {
+   "service": "payment",
+   "query": "{resource.service.name=\"payment\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "query": "{resource.service.name=\"product-catalog\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "quote": {
+   "service": "quote",
+   "query": "{resource.service.name=\"quote\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "query": "{resource.service.name=\"recommendation\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "shipping": {
+   "service": "shipping",
+   "query": "{resource.service.name=\"shipping\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "query": "{resource.service.name=\"valkey-cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "query": "{resource.service.name=\"flagd\" && status=error}",
+   "matches": 0,
+   "traces": []
+  }
+ },
+ "resources": {
+  "ad": {
+   "service": "ad",
+   "memory_mb": 205.1,
+   "memory_limit_mb": 300.0,
+   "memory_used_pct": 68.4,
+   "memory_growth_mb_per_min": 0.08,
+   "cpu_utilization": 2.267,
+   "uptime_s": 1852.733,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "cart": {
+   "service": "cart",
+   "memory_mb": 59.2,
+   "memory_limit_mb": 160.0,
+   "memory_used_pct": 37.0,
+   "memory_growth_mb_per_min": 0.14,
+   "cpu_utilization": 1.049,
+   "uptime_s": 1852.45,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "memory_mb": 18.3,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 91.4,
+   "memory_growth_mb_per_min": -0.03,
+   "cpu_utilization": 5.161,
+   "uptime_s": 1852.441,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "currency": {
+   "service": "currency",
+   "memory_mb": 10.6,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 52.8,
+   "memory_growth_mb_per_min": 0.02,
+   "cpu_utilization": 1.087,
+   "uptime_s": 1641.7,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "email": {
+   "service": "email",
+   "memory_mb": 77.6,
+   "memory_limit_mb": 100.0,
+   "memory_used_pct": 77.6,
+   "memory_growth_mb_per_min": -0.56,
+   "cpu_utilization": 2.98,
+   "uptime_s": 1852.73,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "memory_mb": 152.8,
+   "memory_limit_mb": 250.0,
+   "memory_used_pct": 61.1,
+   "memory_growth_mb_per_min": 0.16,
+   "cpu_utilization": 2.583,
+   "uptime_s": 1852.609,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "memory_mb": 20.0,
+   "memory_limit_mb": 90.0,
+   "memory_used_pct": 22.3,
+   "memory_growth_mb_per_min": 0.03,
+   "cpu_utilization": 1.479,
+   "uptime_s": 1852.493,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "memory_mb": 6.3,
+   "memory_limit_mb": 120.0,
+   "memory_used_pct": 5.3,
+   "memory_growth_mb_per_min": 0.0,
+   "cpu_utilization": 1.009,
+   "uptime_s": 1852.582,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "payment": {
+   "service": "payment",
+   "memory_mb": 84.0,
+   "memory_limit_mb": 140.0,
+   "memory_used_pct": 60.0,
+   "memory_growth_mb_per_min": 1.11,
+   "cpu_utilization": 0.701,
+   "uptime_s": 402.756,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "memory_mb": 15.8,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 79.1,
+   "memory_growth_mb_per_min": 0.04,
+   "cpu_utilization": 2.644,
+   "uptime_s": 1847.8,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "quote": {
+   "service": "quote",
+   "memory_mb": 31.4,
+   "memory_limit_mb": 40.0,
+   "memory_used_pct": 78.4,
+   "memory_growth_mb_per_min": 0.11,
+   "cpu_utilization": 1.49,
+   "uptime_s": 1852.73,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "memory_mb": 183.0,
+   "memory_limit_mb": 500.0,
+   "memory_used_pct": 36.6,
+   "memory_growth_mb_per_min": 0.23,
+   "cpu_utilization": 2.22,
+   "uptime_s": 1852.731,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "memory_mb": 6.7,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 33.4,
+   "memory_growth_mb_per_min": 0.0,
+   "cpu_utilization": 0.969,
+   "uptime_s": 1852.706,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "memory_mb": 8.7,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 43.6,
+   "memory_growth_mb_per_min": 0.0,
+   "cpu_utilization": 1.235,
+   "uptime_s": 1852.745,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "flagd": {
+   "service": "flagd",
+   "memory_mb": 49.2,
+   "memory_limit_mb": 75.0,
+   "memory_used_pct": 65.6,
+   "memory_growth_mb_per_min": 0.22,
+   "cpu_utilization": 0.332,
+   "uptime_s": 1852.358,
+   "metrics_available": true,
+   "container_running": true
+  }
+ },
+ "scenario": "currency_down",
+ "injected": {
+  "stop": [
+   "currency"
+  ]
+ }
+}

@@ -1,0 +1,594 @@
+{
+ "recorded_at": "2026-12-21T20:58:15Z",
+ "window_minutes": 3,
+ "services": [
+  {
+   "service": "ad",
+   "rps": 0.156
+  },
+  {
+   "service": "cart",
+   "rps": 0.574
+  },
+  {
+   "service": "checkout",
+   "rps": 0.215
+  },
+  {
+   "service": "currency",
+   "rps": 0.158
+  },
+  {
+   "service": "email",
+   "rps": 0.061
+  },
+  {
+   "service": "flagd",
+   "rps": 3.201
+  },
+  {
+   "service": "frontend",
+   "rps": 2.132
+  },
+  {
+   "service": "frontend-proxy",
+   "rps": 1.112
+  },
+  {
+   "service": "image-provider",
+   "rps": 0.302
+  },
+  {
+   "service": "payment",
+   "rps": 0.061
+  },
+  {
+   "service": "product-catalog",
+   "rps": 0.844
+  },
+  {
+   "service": "quote",
+   "rps": 0.061
+  },
+  {
+   "service": "recommendation",
+   "rps": 0.049
+  },
+  {
+   "service": "shipping",
+   "rps": 0.123
+  }
+ ],
+ "changes": {
+  "source": "feature-flag config (flagd)",
+  "last_modified_minutes_ago": 3.5,
+  "changed_within_window": true,
+  "active_non_default_flags": [
+   {
+    "flag": "recommendationCacheFailure",
+    "variant": "on",
+    "description": "Fail recommendation service cache"
+   }
+  ]
+ },
+ "health": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "requests_per_s": 0.26,
+   "error_rate": 0.0,
+   "p95_latency_ms": 691.186,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [
+    "flagd.evaluation.v2.Service/ResolveBoolean"
+   ],
+   "has_traffic": true
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "requests_per_s": 0.575,
+   "error_rate": 0.0,
+   "p95_latency_ms": 46.943,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "requests_per_s": 0.225,
+   "error_rate": 0.0,
+   "p95_latency_ms": 730.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "requests_per_s": 0.175,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "requests_per_s": 0.067,
+   "error_rate": 0.0,
+   "p95_latency_ms": 48.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "requests_per_s": 2.141,
+   "error_rate": 0.0,
+   "p95_latency_ms": 484.886,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "requests_per_s": 1.117,
+   "error_rate": 0.0,
+   "p95_latency_ms": 376.667,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "requests_per_s": 0.292,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "requests_per_s": 0.067,
+   "error_rate": 0.0,
+   "p95_latency_ms": 34.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "requests_per_s": 1.024,
+   "error_rate": 0.0,
+   "p95_latency_ms": 69.272,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "requests_per_s": 0.067,
+   "error_rate": 0.0,
+   "p95_latency_ms": 34.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "requests_per_s": 0.082,
+   "error_rate": 0.0,
+   "p95_latency_ms": 3500.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "requests_per_s": 0.133,
+   "error_rate": 0.0,
+   "p95_latency_ms": 44.699,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "requests_per_s": null,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "requests_per_s": 2.964,
+   "error_rate": 0.0,
+   "p95_latency_ms": 3.135,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  }
+ },
+ "logs": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  }
+ },
+ "traces": {
+  "ad": {
+   "service": "ad",
+   "query": "{resource.service.name=\"ad\" && status=error}",
+   "matches": 1,
+   "traces": [
+    {
+     "trace_id": "ee0a4dd603137c9624c60d29eaabe349",
+     "root": "load-generator:user_get_ads",
+     "duration_ms": 2353,
+     "error_messages": [
+      "ad/flagd.evaluation.v2.Service/ResolveBoolean: "
+     ]
+    }
+   ]
+  },
+  "cart": {
+   "service": "cart",
+   "query": "{resource.service.name=\"cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "query": "{resource.service.name=\"checkout\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "currency": {
+   "service": "currency",
+   "query": "{resource.service.name=\"currency\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "email": {
+   "service": "email",
+   "query": "{resource.service.name=\"email\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "query": "{resource.service.name=\"frontend\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "query": "{resource.service.name=\"frontend-proxy\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "query": "{resource.service.name=\"image-provider\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "payment": {
+   "service": "payment",
+   "query": "{resource.service.name=\"payment\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "query": "{resource.service.name=\"product-catalog\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "quote": {
+   "service": "quote",
+   "query": "{resource.service.name=\"quote\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "query": "{resource.service.name=\"recommendation\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "shipping": {
+   "service": "shipping",
+   "query": "{resource.service.name=\"shipping\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "query": "{resource.service.name=\"valkey-cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "query": "{resource.service.name=\"flagd\" && status=error}",
+   "matches": 0,
+   "traces": []
+  }
+ },
+ "resources": {
+  "ad": {
+   "service": "ad",
+   "memory_mb": 202.1,
+   "memory_limit_mb": 300.0,
+   "memory_used_pct": 67.4,
+   "memory_growth_mb_per_min": 25.61,
+   "cpu_utilization": 3.042,
+   "uptime_s": 300.327,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "cart": {
+   "service": "cart",
+   "memory_mb": 52.0,
+   "memory_limit_mb": 160.0,
+   "memory_used_pct": 32.5,
+   "memory_growth_mb_per_min": 3.25,
+   "cpu_utilization": 1.885,
+   "uptime_s": 300.457,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "memory_mb": 13.7,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 68.4,
+   "memory_growth_mb_per_min": 0.27,
+   "cpu_utilization": 2.07,
+   "uptime_s": 299.937,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "currency": {
+   "service": "currency",
+   "memory_mb": 10.8,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 54.0,
+   "memory_growth_mb_per_min": -0.17,
+   "cpu_utilization": 0.508,
+   "uptime_s": 300.451,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "email": {
+   "service": "email",
+   "memory_mb": 73.8,
+   "memory_limit_mb": 100.0,
+   "memory_used_pct": 73.8,
+   "memory_growth_mb_per_min": 2.85,
+   "cpu_utilization": 1.602,
+   "uptime_s": 300.221,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "memory_mb": 139.5,
+   "memory_limit_mb": 250.0,
+   "memory_used_pct": 55.8,
+   "memory_growth_mb_per_min": 7.22,
+   "cpu_utilization": 1.778,
+   "uptime_s": 300.185,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "memory_mb": 21.3,
+   "memory_limit_mb": 90.0,
+   "memory_used_pct": 23.7,
+   "memory_growth_mb_per_min": 0.21,
+   "cpu_utilization": 0.703,
+   "uptime_s": 300.344,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "memory_mb": 6.7,
+   "memory_limit_mb": 120.0,
+   "memory_used_pct": 5.6,
+   "memory_growth_mb_per_min": 0.02,
+   "cpu_utilization": 0.492,
+   "uptime_s": 299.978,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "payment": {
+   "service": "payment",
+   "memory_mb": 119.3,
+   "memory_limit_mb": 140.0,
+   "memory_used_pct": 85.2,
+   "memory_growth_mb_per_min": 4.23,
+   "cpu_utilization": 1.663,
+   "uptime_s": 299.994,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "memory_mb": 14.2,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 71.1,
+   "memory_growth_mb_per_min": 0.1,
+   "cpu_utilization": 0.891,
+   "uptime_s": 295.695,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "quote": {
+   "service": "quote",
+   "memory_mb": 32.0,
+   "memory_limit_mb": 40.0,
+   "memory_used_pct": 79.9,
+   "memory_growth_mb_per_min": 0.2,
+   "cpu_utilization": 0.743,
+   "uptime_s": 299.861,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "memory_mb": 170.9,
+   "memory_limit_mb": 500.0,
+   "memory_used_pct": 34.2,
+   "memory_growth_mb_per_min": 20.51,
+   "cpu_utilization": 2.63,
+   "uptime_s": 299.912,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "memory_mb": 6.3,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 31.5,
+   "memory_growth_mb_per_min": 0.13,
+   "cpu_utilization": 0.455,
+   "uptime_s": 299.977,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "memory_mb": 6.8,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 34.2,
+   "memory_growth_mb_per_min": 0.22,
+   "cpu_utilization": 0.58,
+   "uptime_s": 300.284,
+   "metrics_available": true,
+   "container_running": true
+  },
+  "flagd": {
+   "service": "flagd",
+   "memory_mb": 50.6,
+   "memory_limit_mb": 75.0,
+   "memory_used_pct": 67.5,
+   "memory_growth_mb_per_min": 5.39,
+   "cpu_utilization": 0.188,
+   "uptime_s": 320.247,
+   "metrics_available": true,
+   "container_running": true
+  }
+ },
+ "scenario": "recommendation_cache_leak",
+ "injected": {
+  "flags": {
+   "recommendationCacheFailure": "on"
+  }
+ }
+}

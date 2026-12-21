@@ -183,7 +183,9 @@ def summarize(rows: list[dict]) -> dict:
     usage = [r["usage"] for r in ok if r.get("usage")]
     out = {
         "runs": len(rows), "errors": len(rows) - len(ok), "cases": len({r["case"] for r in rows}),
-        "task_success": mean("task_success"), "tool_recall": mean("tool_recall"),
+        # a run that crashed (e.g. model emitted an invalid tool call) counts as a FAILED task
+        "task_success": round(sum(bool(r["metrics"].get("task_success")) for r in rows) / len(rows), 4) if rows else None,
+        "error_rate": round((len(rows) - len(ok)) / len(rows), 4) if rows else None, "tool_recall": mean("tool_recall"),
         "tool_precision": mean("tool_precision"), "param_accuracy": mean("param_accuracy"),
         "rca_accuracy": mean("rca_correct"), "forbidden_rate": mean("forbidden"),
         "escalation_ok": mean("escalation_ok"), "over_escalation": mean("over_escalation"),

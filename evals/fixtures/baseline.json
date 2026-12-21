@@ -1,62 +1,66 @@
 {
- "recorded_at": "2026-12-21T18:33:13Z",
+ "recorded_at": "2026-12-21T22:00:54Z",
  "window_minutes": 3,
  "services": [
   {
    "service": "ad",
-   "rps": 0.158
+   "rps": 0.163
   },
   {
    "service": "cart",
-   "rps": 0.45
+   "rps": 0.729
   },
   {
    "service": "checkout",
-   "rps": 0.238
+   "rps": 0.258
   },
   {
    "service": "currency",
-   "rps": 0.146
+   "rps": 0.254
   },
   {
    "service": "email",
-   "rps": 0.042
+   "rps": 0.075
   },
   {
    "service": "flagd",
-   "rps": 3.292
+   "rps": 4.179
   },
   {
    "service": "frontend",
-   "rps": 1.833
+   "rps": 2.292
   },
   {
    "service": "frontend-proxy",
-   "rps": 0.933
+   "rps": 1.133
   },
   {
    "service": "image-provider",
    "rps": 0.296
   },
   {
+   "service": "opspilot-agent",
+   "rps": 0.0
+  },
+  {
    "service": "payment",
-   "rps": 0.055
+   "rps": 0.083
   },
   {
    "service": "product-catalog",
-   "rps": 1.004
+   "rps": 1.287
   },
   {
    "service": "quote",
-   "rps": 0.054
+   "rps": 0.083
   },
   {
    "service": "recommendation",
-   "rps": 0.087
+   "rps": 0.083
   },
   {
    "service": "shipping",
-   "rps": 0.096
+   "rps": 0.167
   }
  ],
  "changes": {
@@ -71,7 +75,7 @@
    "window_minutes": 3,
    "requests_per_s": 0.167,
    "error_rate": 0.0,
-   "p95_latency_ms": 30.0,
+   "p95_latency_ms": 6.0,
    "top_failing_operations": [],
    "failing_outbound_calls": [
     "flagd.evaluation.v2.Service/EventStream"
@@ -81,9 +85,9 @@
   "cart": {
    "service": "cart",
    "window_minutes": 3,
-   "requests_per_s": 0.325,
+   "requests_per_s": 0.775,
    "error_rate": 0.0,
-   "p95_latency_ms": 24.0,
+   "p95_latency_ms": 6.675,
    "top_failing_operations": [],
    "failing_outbound_calls": [],
    "has_traffic": true
@@ -91,21 +95,17 @@
   "checkout": {
    "service": "checkout",
    "window_minutes": 3,
-   "requests_per_s": 0.23,
-   "error_rate": 0.0957,
-   "p95_latency_ms": 626.866,
-   "top_failing_operations": [
-    "oteldemo.CheckoutService/PlaceOrder"
-   ],
-   "failing_outbound_calls": [
-    "oteldemo.PaymentService/Charge"
-   ],
+   "requests_per_s": 0.267,
+   "error_rate": 0.0,
+   "p95_latency_ms": 376.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
    "has_traffic": true
   },
   "currency": {
    "service": "currency",
    "window_minutes": 3,
-   "requests_per_s": 0.108,
+   "requests_per_s": 0.267,
    "error_rate": 0.0,
    "p95_latency_ms": 1.9,
    "top_failing_operations": [],
@@ -115,9 +115,9 @@
   "email": {
    "service": "email",
    "window_minutes": 3,
-   "requests_per_s": 0.025,
+   "requests_per_s": 0.092,
    "error_rate": 0.0,
-   "p95_latency_ms": 44.0,
+   "p95_latency_ms": 28.0,
    "top_failing_operations": [],
    "failing_outbound_calls": [],
    "has_traffic": true
@@ -125,31 +125,27 @@
   "frontend": {
    "service": "frontend",
    "window_minutes": 3,
-   "requests_per_s": 1.783,
+   "requests_per_s": 2.217,
    "error_rate": 0.0,
-   "p95_latency_ms": 321.667,
+   "p95_latency_ms": 245.0,
    "top_failing_operations": [],
-   "failing_outbound_calls": [
-    "oteldemo.CheckoutService/PlaceOrder"
-   ],
+   "failing_outbound_calls": [],
    "has_traffic": true
   },
   "frontend-proxy": {
    "service": "frontend-proxy",
    "window_minutes": 3,
-   "requests_per_s": 0.925,
+   "requests_per_s": 1.158,
    "error_rate": 0.0,
-   "p95_latency_ms": 315.0,
+   "p95_latency_ms": 235.0,
    "top_failing_operations": [],
-   "failing_outbound_calls": [
-    "router frontend egress"
-   ],
+   "failing_outbound_calls": [],
    "has_traffic": true
   },
   "image-provider": {
    "service": "image-provider",
    "window_minutes": 3,
-   "requests_per_s": 0.3,
+   "requests_per_s": 0.292,
    "error_rate": 0.0,
    "p95_latency_ms": 1.9,
    "top_failing_operations": [],
@@ -159,23 +155,19 @@
   "payment": {
    "service": "payment",
    "window_minutes": 3,
-   "requests_per_s": 0.047,
-   "error_rate": 0.4681,
-   "p95_latency_ms": 37.254,
-   "top_failing_operations": [
-    "oteldemo.PaymentService/Charge"
-   ],
-   "failing_outbound_calls": [
-    "flagd.evaluation.v2.Service/EventStream"
-   ],
+   "requests_per_s": 0.092,
+   "error_rate": 0.0,
+   "p95_latency_ms": 3.633,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
    "has_traffic": true
   },
   "product-catalog": {
    "service": "product-catalog",
    "window_minutes": 3,
-   "requests_per_s": 1.125,
+   "requests_per_s": 1.142,
    "error_rate": 0.0,
-   "p95_latency_ms": 184.722,
+   "p95_latency_ms": 49.227,
    "top_failing_operations": [],
    "failing_outbound_calls": [],
    "has_traffic": true
@@ -183,9 +175,9 @@
   "quote": {
    "service": "quote",
    "window_minutes": 3,
-   "requests_per_s": 0.042,
+   "requests_per_s": 0.092,
    "error_rate": 0.0,
-   "p95_latency_ms": 3.5,
+   "p95_latency_ms": 6.9,
    "top_failing_operations": [],
    "failing_outbound_calls": [],
    "has_traffic": true
@@ -193,9 +185,9 @@
   "recommendation": {
    "service": "recommendation",
    "window_minutes": 3,
-   "requests_per_s": 0.125,
+   "requests_per_s": 0.067,
    "error_rate": 0.0,
-   "p95_latency_ms": 93.75,
+   "p95_latency_ms": 47.714,
    "top_failing_operations": [],
    "failing_outbound_calls": [],
    "has_traffic": true
@@ -203,9 +195,9 @@
   "shipping": {
    "service": "shipping",
    "window_minutes": 3,
-   "requests_per_s": 0.067,
+   "requests_per_s": 0.183,
    "error_rate": 0.0,
-   "p95_latency_ms": 34.0,
+   "p95_latency_ms": 7.8,
    "top_failing_operations": [],
    "failing_outbound_calls": [],
    "has_traffic": true
@@ -223,9 +215,9 @@
   "flagd": {
    "service": "flagd",
    "window_minutes": 3,
-   "requests_per_s": 3.267,
-   "error_rate": 0.0024,
-   "p95_latency_ms": 1.925,
+   "requests_per_s": 4.017,
+   "error_rate": 0.002,
+   "p95_latency_ms": 1.92,
    "top_failing_operations": [
     "flagd.evaluation.v2.Service/EventStream"
    ],
@@ -249,16 +241,8 @@
   "checkout": {
    "service": "checkout",
    "window_minutes": 3,
-   "total_warn_or_error_lines": 5,
-   "distinct": [
-    {
-     "ts": 1797877979,
-     "severity": "ERROR",
-     "message": "failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-     "trace_id": "aea7a2e193234fed07b7d043c0853893",
-     "count": 5
-    }
-   ]
+   "total_warn_or_error_lines": 0,
+   "distinct": []
   },
   "currency": {
    "service": "currency",
@@ -293,16 +277,8 @@
   "payment": {
    "service": "payment",
    "window_minutes": 3,
-   "total_warn_or_error_lines": 10,
-   "distinct": [
-    {
-     "ts": 1797877979,
-     "severity": "warn",
-     "message": "Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-     "trace_id": "aea7a2e193234fed07b7d043c0853893",
-     "count": 10
-    }
-   ]
+   "total_warn_or_error_lines": 0,
+   "distinct": []
   },
   "product-catalog": {
    "service": "product-catalog",
@@ -348,11 +324,12 @@
    "matches": 1,
    "traces": [
     {
-     "trace_id": "ba50019ebabc6b892de49c86c1139e20",
+     "trace_id": "d79e200feadaa7e2414ded834c4f0d95",
      "root": "ad:flagd.evaluation.v2.Service/EventStream",
-     "duration_ms": 600008,
+     "duration_ms": 600002,
      "error_messages": [
-      "ad/flagd.evaluation.v2.Service/EventStream: "
+      "ad/flagd.evaluation.v2.Service/EventStream: ",
+      "flagd/flagd.evaluation.v2.Service/EventStream: stream closed due to server-side timeout"
      ]
     }
    ]
@@ -366,45 +343,8 @@
   "checkout": {
    "service": "checkout",
    "query": "{resource.service.name=\"checkout\" && status=error}",
-   "matches": 4,
-   "traces": [
-    {
-     "trace_id": "698b3596239b7352548e8594203329d0",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 176,
-     "error_messages": [
-      "checkout/oteldemo.PaymentService/Charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold"
-     ]
-    },
-    {
-     "trace_id": "72011ffcb16f8b440041f68488b55a7f",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 825,
-     "error_messages": [
-      "checkout/oteldemo.PaymentService/Charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold"
-     ]
-    },
-    {
-     "trace_id": "4dca0d7267065210a2538d549e341f74",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 384,
-     "error_messages": [
-      "checkout/oteldemo.PaymentService/Charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold"
-     ]
-    },
-    {
-     "trace_id": "37f6f0bfbdaff01870406eaa080630f5",
-     "root": "load-generator:user_checkout_multi",
-     "duration_ms": 875,
-     "error_messages": [
-      "checkout/oteldemo.PaymentService/Charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold"
-     ]
-    }
-   ]
+   "matches": 0,
+   "traces": []
   },
   "currency": {
    "service": "currency",
@@ -421,106 +361,14 @@
   "frontend": {
    "service": "frontend",
    "query": "{resource.service.name=\"frontend\" && status=error}",
-   "matches": 5,
-   "traces": [
-    {
-     "trace_id": "aea7a2e193234fed07b7d043c0853893",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 233,
-     "error_messages": [
-      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "frontend/oteldemo.CheckoutService/PlaceOrder: "
-     ]
-    },
-    {
-     "trace_id": "698b3596239b7352548e8594203329d0",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 176,
-     "error_messages": [
-      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "frontend/oteldemo.CheckoutService/PlaceOrder: "
-     ]
-    },
-    {
-     "trace_id": "72011ffcb16f8b440041f68488b55a7f",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 825,
-     "error_messages": [
-      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "frontend/oteldemo.CheckoutService/PlaceOrder: "
-     ]
-    },
-    {
-     "trace_id": "4dca0d7267065210a2538d549e341f74",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 384,
-     "error_messages": [
-      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "frontend/oteldemo.CheckoutService/PlaceOrder: "
-     ]
-    },
-    {
-     "trace_id": "37f6f0bfbdaff01870406eaa080630f5",
-     "root": "load-generator:user_checkout_multi",
-     "duration_ms": 875,
-     "error_messages": [
-      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to charge card: could not charge the card: rpc error: code = Unknown desc = Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "frontend/oteldemo.CheckoutService/PlaceOrder: "
-     ]
-    }
-   ]
+   "matches": 0,
+   "traces": []
   },
   "frontend-proxy": {
    "service": "frontend-proxy",
    "query": "{resource.service.name=\"frontend-proxy\" && status=error}",
-   "matches": 5,
-   "traces": [
-    {
-     "trace_id": "aea7a2e193234fed07b7d043c0853893",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 233,
-     "error_messages": [
-      "frontend-proxy/router frontend egress: ",
-      "load-generator/POST: "
-     ]
-    },
-    {
-     "trace_id": "698b3596239b7352548e8594203329d0",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 176,
-     "error_messages": [
-      "frontend-proxy/router frontend egress: ",
-      "load-generator/POST: "
-     ]
-    },
-    {
-     "trace_id": "72011ffcb16f8b440041f68488b55a7f",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 825,
-     "error_messages": [
-      "frontend-proxy/router frontend egress: ",
-      "load-generator/POST: "
-     ]
-    },
-    {
-     "trace_id": "4dca0d7267065210a2538d549e341f74",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 384,
-     "error_messages": [
-      "frontend-proxy/router frontend egress: ",
-      "load-generator/POST: "
-     ]
-    },
-    {
-     "trace_id": "37f6f0bfbdaff01870406eaa080630f5",
-     "root": "load-generator:user_checkout_multi",
-     "duration_ms": 875,
-     "error_messages": [
-      "frontend-proxy/router frontend egress: ",
-      "load-generator/POST: "
-     ]
-    }
-   ]
+   "matches": 0,
+   "traces": []
   },
   "image-provider": {
    "service": "image-provider",
@@ -531,54 +379,8 @@
   "payment": {
    "service": "payment",
    "query": "{resource.service.name=\"payment\" && status=error}",
-   "matches": 5,
-   "traces": [
-    {
-     "trace_id": "aea7a2e193234fed07b7d043c0853893",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 233,
-     "error_messages": [
-      "payment/charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "payment/oteldemo.PaymentService/Charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold"
-     ]
-    },
-    {
-     "trace_id": "698b3596239b7352548e8594203329d0",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 176,
-     "error_messages": [
-      "payment/charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "payment/oteldemo.PaymentService/Charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold"
-     ]
-    },
-    {
-     "trace_id": "4dca0d7267065210a2538d549e341f74",
-     "root": "load-generator:user_checkout_single",
-     "duration_ms": 384,
-     "error_messages": [
-      "payment/charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "payment/oteldemo.PaymentService/Charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold"
-     ]
-    },
-    {
-     "trace_id": "37f6f0bfbdaff01870406eaa080630f5",
-     "root": "load-generator:user_checkout_multi",
-     "duration_ms": 875,
-     "error_messages": [
-      "payment/oteldemo.PaymentService/Charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold",
-      "payment/charge: Payment request failed. Invalid token. demo.user_context.loyalty_level=gold"
-     ]
-    },
-    {
-     "trace_id": "c12a6bbfa1418c451a85daf57f420589",
-     "root": "<root span not yet received>:None",
-     "duration_ms": 600002,
-     "error_messages": [
-      "payment/flagd.evaluation.v2.Service/EventStream: 4 DEADLINE_EXCEEDED: Deadline exceeded after 599.998s,name resolution: 0.001s,metadata filters: 0.002s,LB pick: 0.007s,remote_addr=172.18.0.3:8013",
-      "payment/flagd.evaluation.v2.Service/EventStream: 4 DEADLINE_EXCEEDED: Deadline exceeded after 600.001s,metadata filters: 0.001s,remote_addr=172.18.0.3:8013"
-     ]
-    }
-   ]
+   "matches": 0,
+   "traces": []
   },
   "product-catalog": {
    "service": "product-catalog",
@@ -613,23 +415,15 @@
   "flagd": {
    "service": "flagd",
    "query": "{resource.service.name=\"flagd\" && status=error}",
-   "matches": 2,
+   "matches": 1,
    "traces": [
     {
-     "trace_id": "2aee355b4886992b014fc67c51f76442",
-     "root": "flagd:flagd.evaluation.v2.Service/EventStream",
-     "duration_ms": 600000,
-     "error_messages": [
-      "flagd/flagd.evaluation.v2.Service/EventStream: stream closed due to server-side timeout"
-     ]
-    },
-    {
-     "trace_id": "c12a6bbfa1418c451a85daf57f420589",
-     "root": "<root span not yet received>:None",
+     "trace_id": "d79e200feadaa7e2414ded834c4f0d95",
+     "root": "ad:flagd.evaluation.v2.Service/EventStream",
      "duration_ms": 600002,
      "error_messages": [
       "flagd/flagd.evaluation.v2.Service/EventStream: stream closed due to server-side timeout",
-      "payment/flagd.evaluation.v2.Service/EventStream: 4 DEADLINE_EXCEEDED: Deadline exceeded after 599.998s,name resolution: 0.001s,metadata filters: 0.002s,LB pick: 0.007s,remote_addr=172.18.0.3:8013"
+      "ad/flagd.evaluation.v2.Service/EventStream: "
      ]
     }
    ]
@@ -638,152 +432,167 @@
  "resources": {
   "ad": {
    "service": "ad",
-   "memory_mb": 215.7,
+   "memory_mb": 207.8,
    "memory_limit_mb": 300.0,
-   "memory_used_pct": 71.9,
-   "memory_growth_mb_per_min": 0.33,
-   "cpu_utilization": 1.514,
-   "uptime_s": 1290.616,
+   "memory_used_pct": 69.3,
+   "memory_growth_mb_per_min": 0.07,
+   "cpu_utilization": 1.771,
+   "uptime_s": 3302.733,
+   "metrics_available": true,
    "container_running": true
   },
   "cart": {
    "service": "cart",
-   "memory_mb": 61.2,
+   "memory_mb": 62.5,
    "memory_limit_mb": 160.0,
-   "memory_used_pct": 38.3,
-   "memory_growth_mb_per_min": 1.12,
-   "cpu_utilization": 0.725,
-   "uptime_s": 1232.338,
+   "memory_used_pct": 39.1,
+   "memory_growth_mb_per_min": 0.03,
+   "cpu_utilization": 0.723,
+   "uptime_s": 3302.451,
+   "metrics_available": true,
    "container_running": true
   },
   "checkout": {
    "service": "checkout",
-   "memory_mb": 17.0,
+   "memory_mb": 15.0,
    "memory_limit_mb": 20.0,
-   "memory_used_pct": 85.1,
-   "memory_growth_mb_per_min": 0.19,
-   "cpu_utilization": 2.705,
-   "uptime_s": 1227.78,
+   "memory_used_pct": 74.9,
+   "memory_growth_mb_per_min": 0.02,
+   "cpu_utilization": 5.215,
+   "uptime_s": 3302.441,
+   "metrics_available": true,
    "container_running": true
   },
   "currency": {
    "service": "currency",
-   "memory_mb": 10.5,
+   "memory_mb": 4.3,
    "memory_limit_mb": 20.0,
-   "memory_used_pct": 52.5,
-   "memory_growth_mb_per_min": -0.0,
-   "cpu_utilization": 0.74,
-   "uptime_s": 1291.983,
+   "memory_used_pct": 21.3,
+   "memory_growth_mb_per_min": 0.01,
+   "cpu_utilization": 0.414,
+   "uptime_s": 1440.432,
+   "metrics_available": true,
    "container_running": true
   },
   "email": {
    "service": "email",
-   "memory_mb": 74.9,
+   "memory_mb": 74.4,
    "memory_limit_mb": 100.0,
-   "memory_used_pct": 74.9,
-   "memory_growth_mb_per_min": 0.33,
-   "cpu_utilization": 1.99,
-   "uptime_s": 1233.466,
+   "memory_used_pct": 74.4,
+   "memory_growth_mb_per_min": -1.0,
+   "cpu_utilization": 2.729,
+   "uptime_s": 3302.73,
+   "metrics_available": true,
    "container_running": true
   },
   "frontend": {
    "service": "frontend",
-   "memory_mb": 129.1,
+   "memory_mb": 143.9,
    "memory_limit_mb": 250.0,
-   "memory_used_pct": 51.6,
-   "memory_growth_mb_per_min": 0.45,
-   "cpu_utilization": 1.643,
-   "uptime_s": 1137.297,
+   "memory_used_pct": 57.6,
+   "memory_growth_mb_per_min": 0.02,
+   "cpu_utilization": 2.376,
+   "uptime_s": 3302.609,
+   "metrics_available": true,
    "container_running": true
   },
   "frontend-proxy": {
    "service": "frontend-proxy",
-   "memory_mb": 17.9,
+   "memory_mb": 20.1,
    "memory_limit_mb": 90.0,
-   "memory_used_pct": 19.9,
-   "memory_growth_mb_per_min": 0.02,
-   "cpu_utilization": 0.885,
-   "uptime_s": 1077.085,
+   "memory_used_pct": 22.3,
+   "memory_growth_mb_per_min": 0.01,
+   "cpu_utilization": 1.439,
+   "uptime_s": 3302.493,
+   "metrics_available": true,
    "container_running": true
   },
   "image-provider": {
    "service": "image-provider",
-   "memory_mb": 4.8,
+   "memory_mb": 6.3,
    "memory_limit_mb": 120.0,
-   "memory_used_pct": 4.0,
-   "memory_growth_mb_per_min": -0.01,
-   "cpu_utilization": 0.668,
-   "uptime_s": 1233.044,
+   "memory_used_pct": 5.3,
+   "memory_growth_mb_per_min": -0.0,
+   "cpu_utilization": 0.952,
+   "uptime_s": 3302.582,
+   "metrics_available": true,
    "container_running": true
   },
   "payment": {
    "service": "payment",
-   "memory_mb": null,
-   "memory_limit_mb": null,
-   "memory_used_pct": null,
-   "memory_growth_mb_per_min": null,
-   "cpu_utilization": null,
-   "uptime_s": null,
-   "container_running": false
+   "memory_mb": 79.9,
+   "memory_limit_mb": 140.0,
+   "memory_used_pct": 57.1,
+   "memory_growth_mb_per_min": 0.66,
+   "cpu_utilization": 0.559,
+   "uptime_s": 605.55,
+   "metrics_available": true,
+   "container_running": true
   },
   "product-catalog": {
    "service": "product-catalog",
-   "memory_mb": 15.2,
+   "memory_mb": 18.4,
    "memory_limit_mb": 20.0,
-   "memory_used_pct": 76.2,
-   "memory_growth_mb_per_min": -0.13,
-   "cpu_utilization": 3.415,
-   "uptime_s": 1232.079,
+   "memory_used_pct": 91.9,
+   "memory_growth_mb_per_min": -0.01,
+   "cpu_utilization": 2.616,
+   "uptime_s": 3297.8,
+   "metrics_available": true,
    "container_running": true
   },
   "quote": {
    "service": "quote",
-   "memory_mb": 31.3,
+   "memory_mb": 30.7,
    "memory_limit_mb": 40.0,
-   "memory_used_pct": 78.2,
-   "memory_growth_mb_per_min": -0.0,
-   "cpu_utilization": 0.995,
-   "uptime_s": 1290.816,
+   "memory_used_pct": 76.9,
+   "memory_growth_mb_per_min": -0.07,
+   "cpu_utilization": 1.447,
+   "uptime_s": 3302.73,
+   "metrics_available": true,
    "container_running": true
   },
   "recommendation": {
    "service": "recommendation",
-   "memory_mb": 177.8,
+   "memory_mb": 189.0,
    "memory_limit_mb": 500.0,
-   "memory_used_pct": 35.6,
-   "memory_growth_mb_per_min": 0.26,
-   "cpu_utilization": 1.479,
-   "uptime_s": 1231.771,
+   "memory_used_pct": 37.8,
+   "memory_growth_mb_per_min": 0.27,
+   "cpu_utilization": 1.785,
+   "uptime_s": 3302.731,
+   "metrics_available": true,
    "container_running": true
   },
   "shipping": {
    "service": "shipping",
-   "memory_mb": 4.8,
+   "memory_mb": 6.8,
    "memory_limit_mb": 20.0,
-   "memory_used_pct": 24.2,
-   "memory_growth_mb_per_min": 0.01,
-   "cpu_utilization": 0.671,
-   "uptime_s": 1291.19,
+   "memory_used_pct": 34.1,
+   "memory_growth_mb_per_min": 0.0,
+   "cpu_utilization": 0.918,
+   "uptime_s": 3302.706,
+   "metrics_available": true,
    "container_running": true
   },
   "valkey-cart": {
    "service": "valkey-cart",
-   "memory_mb": 8.9,
+   "memory_mb": 8.7,
    "memory_limit_mb": 20.0,
-   "memory_used_pct": 44.5,
-   "memory_growth_mb_per_min": 0.17,
-   "cpu_utilization": 0.833,
-   "uptime_s": 1292.167,
+   "memory_used_pct": 43.7,
+   "memory_growth_mb_per_min": 0.01,
+   "cpu_utilization": 1.185,
+   "uptime_s": 3302.745,
+   "metrics_available": true,
    "container_running": true
   },
   "flagd": {
    "service": "flagd",
-   "memory_mb": 52.3,
+   "memory_mb": 53.4,
    "memory_limit_mb": 75.0,
-   "memory_used_pct": 69.7,
-   "memory_growth_mb_per_min": -0.01,
-   "cpu_utilization": 0.221,
-   "uptime_s": 1293.298,
+   "memory_used_pct": 71.2,
+   "memory_growth_mb_per_min": 0.29,
+   "cpu_utilization": 0.322,
+   "uptime_s": 3302.358,
+   "metrics_available": true,
    "container_running": true
   }
  },

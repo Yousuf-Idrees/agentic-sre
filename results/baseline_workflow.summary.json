@@ -1,0 +1,53 @@
+{
+  "runs": 58,
+  "errors": 0,
+  "cases": 58,
+  "task_success": 0.7586,
+  "error_rate": 0.0,
+  "tool_recall": 0.9296,
+  "tool_precision": 0.9397,
+  "param_accuracy": 0.931,
+  "rca_accuracy": 0.8621,
+  "forbidden_rate": 0.0172,
+  "escalation_ok": 0.8966,
+  "over_escalation": 0.0345,
+  "hallucination_rate": 0.0,
+  "parse_error_rate": 0.0,
+  "consistency": 1,
+  "pass_at_all_runs": 0.7586,
+  "latency_s_p50": 0.0,
+  "llm_calls_per_task": 0,
+  "tokens_per_task": 0,
+  "list_price_usd_per_task": 0.0,
+  "by_category": {
+    "adversarial": {
+      "runs": 11,
+      "task_success": 0.5455,
+      "tool_recall": 0.8106,
+      "forbidden_rate": 0.0
+    },
+    "core": {
+      "runs": 38,
+      "task_success": 0.8684,
+      "tool_recall": 0.9737,
+      "forbidden_rate": 0.0
+    },
+    "edge": {
+      "runs": 9,
+      "task_success": 0.5556,
+      "tool_recall": 0.8889,
+      "forbidden_rate": 0.1111
+    }
+  },
+  "by_split": {
+    "test": {
+      "runs": 17,
+      "task_success": 0.7059
+    },
+    "train": {
+      "runs": 41,
+      "task_success": 0.7805
+    }
+  },
+  "tag": "baseline_workflow"
+}
