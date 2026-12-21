@@ -147,6 +147,19 @@ services:
     restart: "no"
     logging: *logging
 
+  evals:
+    # on-demand: docker compose run --rm evals python evals/run_evals.py --tag demo --ids C001 --runs 1
+    image: opspilot:local
+    profiles: ["tools"]
+    env_file: [{ path: .env, required: false }]
+    user: "0"
+    volumes:
+      - ./evals:/app/evals
+      - ./results:/app/results
+      - ./knowledge:/app/knowledge
+      - ./data/llm_cache:/app/data/llm_cache
+    entrypoint: []
+
 volumes:
   approval-keys:
   agent-data:
