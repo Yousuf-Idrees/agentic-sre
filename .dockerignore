@@ -1,0 +1,7 @@
+.env
+.git
+shop
+observability
+results
+data/runtime
+**/__pycache__

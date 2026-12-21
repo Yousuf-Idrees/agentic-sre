@@ -1,0 +1,19 @@
+# Release configuration (C10/C11): which agent version serves traffic.
+# stable  = current production version
+# canary  = candidate served to `canary_percent` of new sessions (deterministic hash split)
+# shadow  = optional candidate run on the same inputs with actions disabled (logged, never shown)
+canary_percent: 10
+shadow: null
+variants:
+  stable:
+    architecture: multi
+    model: gemini-3.5-flash-lite
+    prompts: {investigator: investigator.v1, remediator: remediator.v1}
+  canary:
+    architecture: multi
+    model: gemini-3.5-flash-lite
+    prompts: {investigator: investigator.v1, remediator: remediator.v1}  # replaced by v2 after the improvement loop
+  single:
+    architecture: single
+    model: gemini-3.5-flash-lite
+    prompts: {single: single.v1}

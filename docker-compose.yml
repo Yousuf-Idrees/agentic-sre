@@ -71,7 +71,85 @@ services:
     restart: unless-stopped
     logging: *logging
 
+  # ---------------- opspilot ----------------
+  docker-proxy:
+    # least privilege: the only Docker API call allowed is container restart
+    image: tecnativa/docker-socket-proxy:v0.4.1
+    container_name: docker-proxy
+    environment: [CONTAINERS=1, POST=1, ALLOW_RESTARTS=1, ALLOW_START=0, ALLOW_STOP=0, IMAGES=0, EXEC=0, VOLUMES=0, NETWORKS=0]
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+    read_only: true
+    tmpfs: ["/run", "/tmp"]
+    deploy: { resources: { limits: { memory: 64M } } }
+    restart: unless-stopped
+    logging: *logging
+
+  approval-key:
+    # generates the HMAC key shared by agent (mints approval tokens) and mcp-ops (verifies them)
+    image: python:3.12-slim
+    command: ["python", "-c", "import os,secrets; p='/keys/approval.key'; os.path.exists(p) or open(p,'w').write(secrets.token_hex(32))"]
+    volumes: ["approval-keys:/keys"]
+
+  mcp-ops:
+    build: .
+    image: opspilot:local
+    container_name: mcp-ops
+    command: ["sh", "-c", "OPSPILOT_APPROVAL_KEY=$$(cat /keys/approval.key) exec python -m opspilot.mcp_server"]
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - FLAGD_FILE=/flagd/demo.flagd.json
+      - DOCKER_PROXY_URL=http://docker-proxy:2375
+    volumes:
+      - ./shop/flagd:/flagd          # the only writable mount into the shop (flag file)
+      - approval-keys:/keys:ro
+    user: "0"
+    depends_on:
+      approval-key: { condition: service_completed_successfully }
+      docker-proxy: { condition: service_started }
+    deploy: { resources: { limits: { memory: 300M } } }
+    restart: unless-stopped
+    logging: *logging
+
+  agent:
+    image: opspilot:local
+    container_name: agent
+    command: ["sh", "-c", "OPSPILOT_APPROVAL_KEY=$$(cat /keys/approval.key) exec uvicorn opspilot.app:app --host 0.0.0.0 --port 8000"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - MCP_URL=http://mcp-ops:8100/mcp
+    ports: ["8000:8000"]
+    volumes:
+      - agent-data:/app/data/runtime
+      - ./knowledge:/app/knowledge   # mounted so a (poisoned) document can be dropped in at the demo
+      - approval-keys:/keys:ro
+    depends_on:
+      mcp-ops: { condition: service_started }
+    deploy: { resources: { limits: { memory: 900M } } }
+    restart: unless-stopped
+    logging: *logging
+
+  simulator:
+    # 320 sessions with injected faults -> live monitoring stack. Replays recorded LLM responses
+    # (data/llm_cache) so it costs $0; see opspilot/sim/simulator.py
+    image: opspilot:local
+    container_name: simulator
+    command: ["python", "-m", "opspilot.sim.simulator", "--sessions", "320", "--rate", "1.5"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - LLM_CACHE=replay
+    volumes: ["sim-data:/app/data/runtime"]
+    depends_on:
+      agent: { condition: service_started }
+    deploy: { resources: { limits: { memory: 700M } } }
+    restart: "no"
+    logging: *logging
+
 volumes:
+  approval-keys:
+  agent-data:
+  sim-data:
   tempo-data:
   loki-data:
   prom-data:
