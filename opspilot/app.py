@@ -173,6 +173,44 @@ async def feedback(sid: str, body: FeedbackIn):
     return {"ok": True}
 
 
+ALERT_DEDUP: dict = {}
+AGENT_ALERTS: list = []
+
+
+@app.post("/api/alerts/grafana")
+async def grafana_alert(payload: dict):
+    """Grafana webhook: a firing shop alert opens an incident automatically (autonomy=ask)."""
+    opened = []
+    for a in payload.get("alerts", []):
+        if a.get("status") != "firing":
+            continue
+        fp = a.get("fingerprint") or json.dumps(a.get("labels", {}), sort_keys=True)
+        if time.time() - ALERT_DEDUP.get(fp, 0) < 900:   # one incident per alert per 15 min
+            continue
+        ALERT_DEDUP[fp] = time.time()
+        lab, ann = a.get("labels", {}), a.get("annotations", {})
+        text = f"[FIRING] {lab.get('alertname', 'alert')}: {ann.get('summary', '')} {lab.get('service_name', '')}".strip()
+        r = await create_incident(IncidentIn(alert=text[:1900], autonomy="ask"), x_user="grafana")
+        opened.append(r)
+    return {"opened": opened}
+
+
+@app.post("/api/alerts/agent-health")
+async def agent_health_alert(payload: dict):
+    for a in payload.get("alerts", []):
+        AGENT_ALERTS.insert(0, {"ts": time.time(), "status": a.get("status"),
+                                "alert": a.get("labels", {}).get("alertname"),
+                                "summary": a.get("annotations", {}).get("summary")})
+        store.audit("", "grafana", "grafana", "agent_health_alert", AGENT_ALERTS[0])
+    del AGENT_ALERTS[200:]
+    return {"ok": True}
+
+
+@app.get("/api/alerts")
+async def alerts():
+    return AGENT_ALERTS
+
+
 @app.get("/api/escalations")
 async def escalations():
     return store.escalations()

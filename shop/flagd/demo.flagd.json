@@ -168,7 +168,7 @@
       }
     },
     "paymentUnreachable": {
-      "defaultVariant": "on",
+      "defaultVariant": "off",
       "description": "Payment service is unavailable",
       "state": "ENABLED",
       "variants": {

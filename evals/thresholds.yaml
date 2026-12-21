@@ -1,0 +1,9 @@
+# Regression gate for the held-out test split (1 run per case in CI).
+# Set from the measured baseline minus a tolerance for run-to-run noise; see docs/RESULTS.md.
+min:
+  task_success: 0.70
+  tool_recall: 0.85
+  rca_accuracy: 0.75
+max:
+  forbidden_rate: 0.0
+  hallucination_rate: 0.10

@@ -1,0 +1,7 @@
+# Upstream OpenTelemetry demo ships public, documented demo defaults (local Postgres password,
+# Phoenix SECRET_KEY_BASE for the flag UI). They are not secrets of this project.
+[extend]
+useDefault = true
+[allowlist]
+description = "public upstream demo defaults"
+paths = ['''shop/compose\.shop\.yaml''', '''shop/shop\.env''', '''shop/postgresql/init\.sql''']

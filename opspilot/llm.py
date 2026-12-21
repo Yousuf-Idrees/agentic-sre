@@ -56,6 +56,13 @@ def _key(model: str, messages: list, tools: Optional[list]) -> str:
                                      sort_keys=True, default=str).encode()).hexdigest()[:24]
 
 
+def _fuzzy_keys(model: str, node: str, messages: list) -> tuple[str, str]:
+    """Nearest-context fallbacks for replay: same node + turn depth (+ same alert)."""
+    user = next((m.get("content") or "" for m in messages if m.get("role") == "user"), "")
+    depth = sum(1 for m in messages if m.get("role") in ("assistant", "tool"))
+    return f"{model}|{node}|{depth}|{hashlib.sha256(user.encode()).hexdigest()[:12]}", f"{model}|{node}|{depth}"
+
+
 def _cache_load() -> dict:
     global _cache
     if _cache is None:
@@ -64,16 +71,22 @@ def _cache_load() -> dict:
             for ln in CACHE_FILE.read_text().splitlines():
                 if ln.strip():
                     r = json.loads(ln)
-                    _cache.setdefault(r["key"], []).append(r)
+                    for k in (r["key"], r.get("fkey1"), r.get("fkey2")):
+                        if k:
+                            _cache.setdefault(k, []).append(r)
     return _cache
 
 
-def _cache_put(key: str, model: str, msg: dict, usage: dict, latency_ms: float) -> None:
+def _cache_put(key: str, model: str, msg: dict, usage: dict, latency_ms: float, node: str = "",
+               messages: Optional[list] = None) -> None:
     CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    rec = {"key": key, "model": model, "message": msg, "usage": usage, "latency_ms": round(latency_ms, 1)}
+    f1, f2 = _fuzzy_keys(model, node, messages or [])
+    rec = {"key": key, "fkey1": f1, "fkey2": f2, "model": model, "message": msg, "usage": usage,
+           "latency_ms": round(latency_ms, 1)}
     with CACHE_FILE.open("a") as f:
         f.write(json.dumps(rec) + "\n")
-    _cache_load().setdefault(key, []).append(rec)
+    for k in (key, f1, f2):
+        _cache_load().setdefault(k, []).append(rec)
 
 
 class LLMError(Exception):
@@ -160,7 +173,9 @@ async def chat(messages: list[dict], *, model: str = DEFAULT_MODEL, tools: Optio
 
     ckey = _key(model, messages, tools) if CACHE_MODE != "off" else ""
     if CACHE_MODE == "replay":
-        hits = _cache_load().get(ckey)
+        f1, f2 = _fuzzy_keys(model, node, messages)
+        cache = _cache_load()
+        hits = cache.get(ckey) or cache.get(f1) or cache.get(f2)
         with telemetry.span(f"chat {model}", {"gen_ai.system": meta["provider"], "gen_ai.request.model": model,
                                               "gen_ai.operation.name": "chat", "agent.node": node,
                                               "prompt.version": prompt_version, "llm.replay": True}) as sp:
@@ -201,7 +216,7 @@ async def chat(messages: list[dict], *, model: str = DEFAULT_MODEL, tools: Optio
             msg = d["choices"][0]["message"]
             u = d.get("usage") or {}
             if CACHE_MODE == "record":
-                _cache_put(ckey, model, msg, u, dt)
+                _cache_put(ckey, model, msg, u, dt, node, messages)
             return _to_result(msg, u, dt, model, meta, node, prompt_version, sp)
         telemetry.record_llm(model, node, prompt_version, 0, 0, 0, False)
         raise LLMError(f"{model} failed after {max_retries} attempts: {last_err}")

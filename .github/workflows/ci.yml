@@ -1,0 +1,41 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Unit, contract and fuzz tests (no LLM)
+        run: python -m pytest -q tests
+      - name: Retrieval eval (recall@k gate)
+        run: |
+          python evals/retrieval_eval.py
+          python -c "import json,sys; r=json.load(open('results/retrieval.json')); sys.exit(0 if r['hybrid']['recall@5']>=0.9 else 1)"
+      - name: Shop fault flags must all be off in git
+        run: python -c "import json,sys; d=json.load(open('shop/flagd/demo.flagd.json'))['flags']; on=[k for k,v in d.items() if v['defaultVariant']!='off']; print(on); sys.exit(1 if on else 0)"
+      - name: No secrets in git history
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+
+  eval-gate:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Agent evals on held-out split (live model if key present, else recorded replay)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then export LLM_CACHE=off; else export LLM_CACHE=replay; fi
+          python evals/run_evals.py --tag ci --split test --runs 1 --concurrency 1
+          python evals/gate.py results/ci.summary.json evals/thresholds.yaml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-results, path: results/ }

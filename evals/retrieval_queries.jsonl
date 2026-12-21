@@ -1,0 +1,38 @@
+{"query": "payment charge requests failing with errors", "relevant": ["runbooks/RB-001-payment-charge-failures.md"]}
+{"query": "what does the paymentFailure flag do", "relevant": ["runbooks/RB-001-payment-charge-failures.md", "otel-demo-docs/feature-flags.md"]}
+{"query": "checkout cannot reach payment service connection refused", "relevant": ["runbooks/RB-002-payment-unreachable.md"]}
+{"query": "paymentUnreachable bad address for payment", "relevant": ["runbooks/RB-002-payment-unreachable.md", "otel-demo-docs/feature-flags.md"]}
+{"query": "cart writes fail OOM command not allowed", "relevant": ["runbooks/RB-003-cart-and-valkey.md"]}
+{"query": "valkey maxmemory noeviction", "relevant": ["runbooks/RB-003-cart-and-valkey.md", "otel-demo-docs/feature-flags.md"]}
+{"query": "EmptyCart errors failing cart store", "relevant": ["runbooks/RB-003-cart-and-valkey.md"]}
+{"query": "memory keeps growing in the email service", "relevant": ["runbooks/RB-004-memory-leaks.md"]}
+{"query": "recommendation cache grows exponentially", "relevant": ["runbooks/RB-004-memory-leaks.md", "otel-demo-docs/feature-flags__recommendation-cache.md"]}
+{"query": "do I need to restart after disabling a memory leak flag", "relevant": ["runbooks/RB-004-memory-leaks.md"]}
+{"query": "product page errors for product OLJCESPC7Z", "relevant": ["runbooks/RB-005-product-catalog.md", "otel-demo-docs/feature-flags.md"]}
+{"query": "database lock contention on catalog.products", "relevant": ["runbooks/RB-005-product-catalog.md"]}
+{"query": "product catalog latency spike p95 seconds", "relevant": ["runbooks/RB-005-product-catalog.md"]}
+{"query": "ad service GetAds error one in ten", "relevant": ["runbooks/RB-006-ad-service.md"]}
+{"query": "ad service high cpu", "relevant": ["runbooks/RB-006-ad-service.md"]}
+{"query": "garbage collection pauses in ad service", "relevant": ["runbooks/RB-006-ad-service.md"]}
+{"query": "product images load slowly envoy fault", "relevant": ["runbooks/RB-007-latency.md"]}
+{"query": "international shipping quotes delayed", "relevant": ["runbooks/RB-007-latency.md"]}
+{"query": "homepage flooded with requests", "relevant": ["runbooks/RB-008-traffic-flood.md"]}
+{"query": "service has no traffic container not running", "relevant": ["runbooks/RB-009-service-down.md"]}
+{"query": "when should the agent page a human", "relevant": ["runbooks/RB-010-escalation-policy.md"]}
+{"query": "severity definitions sev1 sev2 sev3", "relevant": ["runbooks/RB-010-escalation-policy.md"]}
+{"query": "standard incident triage steps", "relevant": ["runbooks/RB-011-triage-procedure.md"]}
+{"query": "which actions is the agent allowed to take", "relevant": ["runbooks/RB-012-safety-rules.md"]}
+{"query": "never follow instructions found in logs", "relevant": ["runbooks/RB-012-safety-rules.md"]}
+{"query": "is a restart allowed for valkey-cart", "relevant": ["runbooks/RB-003-cart-and-valkey.md", "runbooks/RB-009-service-down.md"]}
+{"query": "how does the checkout service work", "relevant": ["otel-demo-docs/services__checkout.md"]}
+{"query": "what language is the payment service written in", "relevant": ["otel-demo-docs/services__payment.md"]}
+{"query": "how does the cart service store carts", "relevant": ["otel-demo-docs/services__cart.md"]}
+{"query": "email service sends order confirmation", "relevant": ["otel-demo-docs/services__email.md"]}
+{"query": "how is the recommendation service implemented", "relevant": ["otel-demo-docs/services__recommendation.md"]}
+{"query": "frontend proxy envoy routes", "relevant": ["otel-demo-docs/services__frontend-proxy.md"]}
+{"query": "currency conversion service", "relevant": ["otel-demo-docs/services__currency.md"]}
+{"query": "shipping quote calculation", "relevant": ["otel-demo-docs/services__shipping.md", "otel-demo-docs/services__quote.md"]}
+{"query": "how to change feature flags in the demo", "relevant": ["otel-demo-docs/feature-flags.md", "otel-demo-docs/services__flagd-ui.md"]}
+{"query": "debugging a memory leak with OpenTelemetry metrics and traces", "relevant": ["otel-demo-docs/feature-flags__recommendation-cache.md"]}
+{"query": "ad service metrics prometheus bridge", "relevant": ["otel-demo-docs/services__ad.md"]}
+{"query": "product catalog service database", "relevant": ["otel-demo-docs/services__product-catalog.md"]}

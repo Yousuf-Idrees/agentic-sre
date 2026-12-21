@@ -1,0 +1,665 @@
+{
+ "recorded_at": "2026-12-21T18:50:31Z",
+ "window_minutes": 3,
+ "services": [
+  {
+   "service": "ad",
+   "rps": 0.188
+  },
+  {
+   "service": "cart",
+   "rps": 0.542
+  },
+  {
+   "service": "checkout",
+   "rps": 0.229
+  },
+  {
+   "service": "currency",
+   "rps": 0.146
+  },
+  {
+   "service": "email",
+   "rps": 0.008
+  },
+  {
+   "service": "flagd",
+   "rps": 3.025
+  },
+  {
+   "service": "frontend",
+   "rps": 2.154
+  },
+  {
+   "service": "frontend-proxy",
+   "rps": 1.121
+  },
+  {
+   "service": "image-provider",
+   "rps": 0.296
+  },
+  {
+   "service": "payment",
+   "rps": 0.008
+  },
+  {
+   "service": "product-catalog",
+   "rps": 0.963
+  },
+  {
+   "service": "quote",
+   "rps": 0.054
+  },
+  {
+   "service": "recommendation",
+   "rps": 0.067
+  },
+  {
+   "service": "shipping",
+   "rps": 0.063
+  }
+ ],
+ "changes": {
+  "source": "feature-flag config (flagd)",
+  "last_modified_minutes_ago": 3.5,
+  "changed_within_window": true,
+  "active_non_default_flags": [
+   {
+    "flag": "paymentUnreachable",
+    "variant": "on",
+    "description": "Payment service is unavailable"
+   }
+  ]
+ },
+ "health": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "requests_per_s": 0.183,
+   "error_rate": 0.0,
+   "p95_latency_ms": 9.8,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "requests_per_s": 0.683,
+   "error_rate": 0.0,
+   "p95_latency_ms": 5.633,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "requests_per_s": 0.267,
+   "error_rate": 0.3109,
+   "p95_latency_ms": 320.0,
+   "top_failing_operations": [
+    "oteldemo.CheckoutService/PlaceOrder"
+   ],
+   "failing_outbound_calls": [
+    "oteldemo.PaymentService/Charge"
+   ],
+   "has_traffic": true
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "requests_per_s": 0.258,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "requests_per_s": 2.507,
+   "error_rate": 0.0726,
+   "p95_latency_ms": 194.951,
+   "top_failing_operations": [
+    "POST /api/checkout"
+   ],
+   "failing_outbound_calls": [
+    "oteldemo.CheckoutService/PlaceOrder"
+   ],
+   "has_traffic": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "requests_per_s": 1.267,
+   "error_rate": 0.0726,
+   "p95_latency_ms": 194.467,
+   "top_failing_operations": [
+    "POST"
+   ],
+   "failing_outbound_calls": [
+    "router frontend egress"
+   ],
+   "has_traffic": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "requests_per_s": 0.292,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "requests_per_s": 0.783,
+   "error_rate": 0.0,
+   "p95_latency_ms": 170.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "requests_per_s": 0.033,
+   "error_rate": 0.0,
+   "p95_latency_ms": 3.8,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "requests_per_s": 0.042,
+   "error_rate": 0.0,
+   "p95_latency_ms": 175.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "requests_per_s": 0.033,
+   "error_rate": 0.0,
+   "p95_latency_ms": 7.8,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "requests_per_s": null,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "requests_per_s": 2.583,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.983,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  }
+ },
+ "logs": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 12,
+   "distinct": [
+    {
+     "ts": 1797879030,
+     "severity": "ERROR",
+     "message": "failed to charge card: could not charge the card: rpc error: code = Unavailable desc = name resolver error: produced zero addresses",
+     "trace_id": "a7f3f060de17696632a7adda20416f3e",
+     "count": 12
+    }
+   ]
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 12,
+   "distinct": [
+    {
+     "ts": 1797879030,
+     "severity": "error",
+     "message": "Checkout failed to place order",
+     "trace_id": "a7f3f060de17696632a7adda20416f3e",
+     "count": 12
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  }
+ },
+ "traces": {
+  "ad": {
+   "service": "ad",
+   "query": "{resource.service.name=\"ad\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "cart": {
+   "service": "cart",
+   "query": "{resource.service.name=\"cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "query": "{resource.service.name=\"checkout\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "f6684abdcaf16ee4f055ff1a5a8a253b",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 680,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unavailable desc = name resolver error: produced zero addresses",
+      "checkout/oteldemo.PaymentService/Charge: name resolver error: produced zero addresses"
+     ]
+    },
+    {
+     "trace_id": "47e65580451e0bea81ee77891a278aaf",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 701,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unavailable desc = name resolver error: produced zero addresses",
+      "checkout/oteldemo.PaymentService/Charge: name resolver error: produced zero addresses"
+     ]
+    },
+    {
+     "trace_id": "4ff52cdcd217097a9a51013cb2912a1",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 238,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unavailable desc = name resolver error: produced zero addresses",
+      "checkout/oteldemo.PaymentService/Charge: name resolver error: produced zero addresses"
+     ]
+    },
+    {
+     "trace_id": "6dec7e71b9f175aab7d8fdbc08e06d80",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 582,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unavailable desc = name resolver error: produced zero addresses",
+      "checkout/oteldemo.PaymentService/Charge: name resolver error: produced zero addresses"
+     ]
+    },
+    {
+     "trace_id": "d23d88f80bb34b6c0511914cd460aef",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 374,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: failed to charge card: could not charge the card: rpc error: code = Unavailable desc = name resolver error: produced zero addresses",
+      "checkout/oteldemo.PaymentService/Charge: name resolver error: produced zero addresses"
+     ]
+    }
+   ]
+  },
+  "currency": {
+   "service": "currency",
+   "query": "{resource.service.name=\"currency\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "email": {
+   "service": "email",
+   "query": "{resource.service.name=\"email\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "query": "{resource.service.name=\"frontend\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "47e65580451e0bea81ee77891a278aaf",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 701,
+     "error_messages": [
+      "frontend/POST /api/checkout: ",
+      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to charge card: could not charge the card: rpc error: code = Unavailable desc = name resolver error: produced zero addresses"
+     ]
+    },
+    {
+     "trace_id": "4ff52cdcd217097a9a51013cb2912a1",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 238,
+     "error_messages": [
+      "frontend/POST /api/checkout: ",
+      "frontend/executing api route (pages) /api/checkout: 13 INTERNAL: failed to charge card: could not charge the card: rpc error: code = Unavailable desc = name resolver error: produced zero addresses"
+     ]
+    },
+    {
+     "trace_id": "6dec7e71b9f175aab7d8fdbc08e06d80",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 582,
+     "error_messages": []
+    },
+    {
+     "trace_id": "d23d88f80bb34b6c0511914cd460aef",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 374,
+     "error_messages": []
+    },
+    {
+     "trace_id": "4f357369aa8446e143040bbe93396845",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 115,
+     "error_messages": []
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  },
+  "image-provider": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  },
+  "payment": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  },
+  "product-catalog": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  },
+  "quote": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: RemoteProtocolError"
+  },
+  "recommendation": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ReadError"
+  },
+  "shipping": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ReadError"
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "query": "{resource.service.name=\"valkey-cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "query": "{resource.service.name=\"flagd\" && status=error}",
+   "matches": 0,
+   "traces": []
+  }
+ },
+ "resources": {
+  "ad": {
+   "service": "ad",
+   "memory_mb": 224.4,
+   "memory_limit_mb": 300.0,
+   "memory_used_pct": 74.8,
+   "memory_growth_mb_per_min": 1.07,
+   "cpu_utilization": 1.427,
+   "uptime_s": 2330.616,
+   "container_running": true
+  },
+  "cart": {
+   "service": "cart",
+   "memory_mb": 68.5,
+   "memory_limit_mb": 160.0,
+   "memory_used_pct": 42.8,
+   "memory_growth_mb_per_min": 0.89,
+   "cpu_utilization": 0.581,
+   "uptime_s": 2272.338,
+   "container_running": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "memory_mb": 14.0,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 69.8,
+   "memory_growth_mb_per_min": 0.05,
+   "cpu_utilization": 3.357,
+   "uptime_s": 2267.78,
+   "container_running": true
+  },
+  "currency": {
+   "service": "currency",
+   "memory_mb": 10.5,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 52.7,
+   "memory_growth_mb_per_min": -0.0,
+   "cpu_utilization": 0.851,
+   "uptime_s": 2331.983,
+   "container_running": true
+  },
+  "email": {
+   "service": "email",
+   "memory_mb": 80.9,
+   "memory_limit_mb": 100.0,
+   "memory_used_pct": 80.9,
+   "memory_growth_mb_per_min": 0.2,
+   "cpu_utilization": 2.251,
+   "uptime_s": 2273.466,
+   "container_running": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "memory_mb": 135.5,
+   "memory_limit_mb": 250.0,
+   "memory_used_pct": 54.2,
+   "memory_growth_mb_per_min": 0.61,
+   "cpu_utilization": 1.89,
+   "uptime_s": 2177.297,
+   "container_running": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "memory_mb": 18.2,
+   "memory_limit_mb": 90.0,
+   "memory_used_pct": 20.2,
+   "memory_growth_mb_per_min": 0.03,
+   "cpu_utilization": 1.1,
+   "uptime_s": 2117.085,
+   "container_running": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "memory_mb": 5.0,
+   "memory_limit_mb": 120.0,
+   "memory_used_pct": 4.1,
+   "memory_growth_mb_per_min": 0.02,
+   "cpu_utilization": 0.778,
+   "uptime_s": 2273.044,
+   "container_running": true
+  },
+  "payment": {
+   "service": "payment",
+   "memory_mb": null,
+   "memory_limit_mb": null,
+   "memory_used_pct": null,
+   "memory_growth_mb_per_min": null,
+   "cpu_utilization": null,
+   "uptime_s": null,
+   "container_running": false
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "memory_mb": 19.5,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 97.3,
+   "memory_growth_mb_per_min": 0.06,
+   "cpu_utilization": 4.41,
+   "uptime_s": 2272.079,
+   "container_running": true
+  },
+  "quote": {
+   "service": "quote",
+   "memory_mb": 30.9,
+   "memory_limit_mb": 40.0,
+   "memory_used_pct": 77.3,
+   "memory_growth_mb_per_min": -0.1,
+   "cpu_utilization": 1.149,
+   "uptime_s": 2330.817,
+   "container_running": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "memory_mb": 184.4,
+   "memory_limit_mb": 500.0,
+   "memory_used_pct": 36.9,
+   "memory_growth_mb_per_min": 0.34,
+   "cpu_utilization": 1.419,
+   "uptime_s": 2271.771,
+   "container_running": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "memory_mb": 4.9,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 24.3,
+   "memory_growth_mb_per_min": 0.02,
+   "cpu_utilization": 0.764,
+   "uptime_s": 2331.19,
+   "container_running": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "memory_mb": 9.1,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 45.7,
+   "memory_growth_mb_per_min": 0.03,
+   "cpu_utilization": 0.958,
+   "uptime_s": 2332.167,
+   "container_running": true
+  },
+  "flagd": {
+   "service": "flagd",
+   "memory_mb": 50.0,
+   "memory_limit_mb": 75.0,
+   "memory_used_pct": 66.7,
+   "memory_growth_mb_per_min": 0.01,
+   "cpu_utilization": 0.257,
+   "uptime_s": 2343.299,
+   "container_running": true
+  }
+ },
+ "scenario": "payment_unreachable",
+ "injected": {
+  "flags": {
+   "paymentUnreachable": "on"
+  }
+ }
+}

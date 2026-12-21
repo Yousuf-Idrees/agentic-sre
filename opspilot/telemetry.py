@@ -104,3 +104,10 @@ def record_session(outcome: str, variant: str, steps: int, confidence: float | N
 
 def count(name: str, attrs: dict | None = None, n: int = 1) -> None:
     _c(f"opspilot.{name}").add(n, attrs or {})
+
+
+def gauge(name: str, value: float, attrs: dict | None = None) -> None:
+    key = "g:" + name
+    if key not in _inst:
+        _inst[key] = _meter.create_gauge(f"opspilot.{name}")
+    _inst[key].set(value, attrs or {})

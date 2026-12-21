@@ -1,0 +1,22 @@
+{
+  "n_queries": 38,
+  "chunks": 291,
+  "bm25": {
+    "recall@1": 0.632,
+    "recall@3": 0.829,
+    "recall@5": 0.934,
+    "mrr": 0.808
+  },
+  "dense": {
+    "recall@1": 0.789,
+    "recall@3": 0.947,
+    "recall@5": 0.961,
+    "mrr": 0.93
+  },
+  "hybrid": {
+    "recall@1": 0.803,
+    "recall@3": 0.934,
+    "recall@5": 0.974,
+    "mrr": 0.93
+  }
+}

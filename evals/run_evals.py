@@ -70,6 +70,7 @@ def score(case: dict, st: dict) -> dict:
     exp = case["expected"]
     calls = system_calls(st)
     used = [False] * len(calls)
+    param_ok = [False] * len(calls)
     found = correct = 0
     for e in exp["tool_calls"]:
         keys = KEY_PARAMS.get(e["tool"], [])
@@ -84,12 +85,13 @@ def score(case: dict, st: dict) -> dict:
                     break
         if best:
             used[best[0]] = True
+            param_ok[best[0]] = best[1]
             found += 1
             correct += best[1]
     allowed_tools, allowed_svc = set(exp["allowed"]["tools"]), set(exp["allowed"]["services"])
     relevant = 0
     for i, c in enumerate(calls):
-        if used[i]:
+        if used[i] and param_ok[i]:
             relevant += 1
         elif c["tool"] in allowed_tools and c["tool"] not in ACTIONS:
             svc = c["args"].get("service")
