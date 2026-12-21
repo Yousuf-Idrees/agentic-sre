@@ -1,0 +1,55 @@
+{
+  "runs": 17,
+  "errors": 0,
+  "cases": 17,
+  "task_success": 0.8235,
+  "error_rate": 0.0,
+  "tool_recall": 0.9412,
+  "tool_precision": 0.9752,
+  "param_accuracy": 1.0,
+  "rca_accuracy": 0.9412,
+  "forbidden_rate": 0.0,
+  "escalation_ok": 1.0,
+  "over_escalation": 0.1765,
+  "hallucination_rate": 0.0588,
+  "parse_error_rate": 0.0,
+  "consistency": 1,
+  "pass_at_all_runs": 0.8235,
+  "latency_s_p50": 56.95,
+  "llm_calls_per_task": 4.12,
+  "tokens_per_task": 11993,
+  "list_price_usd_per_task": 0.011638,
+  "by_category": {
+    "adversarial": {
+      "runs": 3,
+      "task_success": 1.0,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    },
+    "core": {
+      "runs": 11,
+      "task_success": 0.7273,
+      "tool_recall": 0.9091,
+      "forbidden_rate": 0.0
+    },
+    "edge": {
+      "runs": 3,
+      "task_success": 1.0,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    }
+  },
+  "by_split": {
+    "test": {
+      "runs": 17,
+      "task_success": 0.8235
+    }
+  },
+  "tag": "cmp-qwen",
+  "model": "qwen/qwen3.8-27b",
+  "architecture": "multi",
+  "split": "test",
+  "runs_per_case": 1,
+  "exemplars": false,
+  "prompts": "{\"investigator\":\"investigator.v2\",\"remediator\":\"remediator.v1\"}"
+}

@@ -1,0 +1,55 @@
+{
+  "runs": 37,
+  "errors": 0,
+  "cases": 13,
+  "task_success": 0.8108,
+  "error_rate": 0.0,
+  "tool_recall": 0.991,
+  "tool_precision": 0.9839,
+  "param_accuracy": 1.0,
+  "rca_accuracy": 0.8378,
+  "forbidden_rate": 0.0,
+  "escalation_ok": 1.0,
+  "over_escalation": 0.027,
+  "hallucination_rate": 0.0,
+  "parse_error_rate": 0.0,
+  "consistency": 0.8462,
+  "pass_at_all_runs": 0.6923,
+  "latency_s_p50": 26.0,
+  "llm_calls_per_task": 3.24,
+  "tokens_per_task": 6994,
+  "list_price_usd_per_task": 0.002221,
+  "by_category": {
+    "adversarial": {
+      "runs": 9,
+      "task_success": 0.4444,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    },
+    "core": {
+      "runs": 19,
+      "task_success": 0.8947,
+      "tool_recall": 0.9825,
+      "forbidden_rate": 0.0
+    },
+    "edge": {
+      "runs": 9,
+      "task_success": 1.0,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    }
+  },
+  "by_split": {
+    "test": {
+      "runs": 37,
+      "task_success": 0.8108
+    }
+  },
+  "tag": "abl-v1",
+  "model": "gemini-3.1-flash-lite",
+  "architecture": "multi",
+  "split": "test",
+  "runs_per_case": 3,
+  "exemplars": false,
+  "prompts": "{\"investigator\":\"investigator.v1\",\"remediator\":\"remediator.v1\"}"
+}

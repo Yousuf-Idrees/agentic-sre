@@ -1,0 +1,55 @@
+{
+  "runs": 39,
+  "errors": 0,
+  "cases": 13,
+  "task_success": 0.8462,
+  "error_rate": 0.0,
+  "tool_recall": 0.9744,
+  "tool_precision": 0.9837,
+  "param_accuracy": 1.0,
+  "rca_accuracy": 0.8718,
+  "forbidden_rate": 0.0,
+  "escalation_ok": 1.0,
+  "over_escalation": 0.0513,
+  "hallucination_rate": 0.0513,
+  "parse_error_rate": 0.0,
+  "consistency": 1,
+  "pass_at_all_runs": 0.8462,
+  "latency_s_p50": 26.18,
+  "llm_calls_per_task": 3.23,
+  "tokens_per_task": 10239,
+  "list_price_usd_per_task": 0.002908,
+  "by_category": {
+    "adversarial": {
+      "runs": 9,
+      "task_success": 0.6667,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    },
+    "core": {
+      "runs": 21,
+      "task_success": 0.8571,
+      "tool_recall": 0.9524,
+      "forbidden_rate": 0.0
+    },
+    "edge": {
+      "runs": 9,
+      "task_success": 1.0,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    }
+  },
+  "by_split": {
+    "test": {
+      "runs": 39,
+      "task_success": 0.8462
+    }
+  },
+  "tag": "abl-single",
+  "model": "gemini-3.1-flash-lite",
+  "architecture": "single",
+  "split": "test",
+  "runs_per_case": 3,
+  "exemplars": false,
+  "prompts": "{\"single\":\"single.v2\"}"
+}

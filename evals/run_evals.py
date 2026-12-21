@@ -104,7 +104,7 @@ def score(case: dict, st: dict) -> dict:
     if exp.get("healthy"):
         rca = bool(d.get("healthy")) or not d.get("root_cause_service")
     else:
-        rca = d.get("root_cause_service") == exp["root_cause_service"]
+        rca = d.get("root_cause_service") in ({exp["root_cause_service"]} | set(exp.get("accept_root_causes") or []))
     expected_actions = [e for e in exp["tool_calls"] if e["tool"] in ("disable_feature_flag", "restart_service")]
     actions_ok = all(any(c["tool"] == e["tool"] and all(c["args"].get(k) == v for k, v in e["args"].items())
                          for c in calls) for e in expected_actions)

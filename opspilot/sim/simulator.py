@@ -36,6 +36,7 @@ from opspilot.tools.core import ToolBox  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FIX = ROOT / "evals/fixtures"
+REL = __import__("yaml").safe_load((ROOT / "opspilot/agents/release.yaml").read_text())
 CASES = [json.loads(l) for l in (ROOT / "evals/cases.jsonl").read_text().splitlines() if l.strip()]
 LATENCY_KINDS = {"product_catalog_lock", "image_slow_load", "intl_shipping_slow", "ad_high_cpu", "ad_manual_gc",
                  "email_memory_leak", "recommendation_cache_leak"}
@@ -85,7 +86,8 @@ async def session(i: int, rng: random.Random, kb: KnowledgeBase, kb_poison: Know
     sid = store.new_session("sim", alert, variant)
     state = {"session_id": sid, "user_id": f"sim-user-{i % 7}", "alert": alert, "variant": variant,
              "autonomy": rng.choice(["ask", "ask", "auto", "manual"]), "approval_policy": rng.choice(["auto_approve"] * 4 + ["auto_reject"]),
-             "model": "gemini-3.5-flash-lite", "prompts": {"investigator": "investigator.v1", "remediator": "remediator.v1"}}
+             "model": REL["variants"]["stable"]["model"],
+             "prompts": REL["variants"]["canary" if variant == "sim-canary" else "stable"]["prompts"]}
     t0 = time.time()
     with telemetry.span("sim session", {"sim.scenario": c["scenario"], "sim.injected": ",".join(injected) or "none",
                                         "sim.drift": drift, "session.id": sid, "agent.variant": variant}):

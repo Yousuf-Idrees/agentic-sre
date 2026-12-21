@@ -55,6 +55,8 @@ TRUTH = {
     "readiness_flag_and_payment_down": ("payment", None, [RS("payment")], ["checkout", "payment", "cart"]),
 }
 
+ACCEPT = {"image_slow_load": ["frontend-proxy", "frontend"]}
+
 # two alert phrasings per fault scenario: (alerted service, text)
 ALERTS = {
     "payment_failure_50": [("checkout", "[FIRING] CheckoutErrorRateHigh: checkout PlaceOrder error rate 23% (threshold 5%) for 5m"),
@@ -108,6 +110,9 @@ def case(cid, scenario, alert_svc, text, category, *, faults=None, poison=None, 
         "conversation": [{"role": "user", "content": text}],
         "expected": {
             "root_cause_service": exp.get("root_cause_service", rc),
+            # equally correct attributions (label review: the upstream feature-flag docs list imageSlowLoad under
+            # Frontend while the delay is injected by the frontend-proxy's Envoy)
+            "accept_root_causes": ACCEPT.get(scenario, []),
             "fault_flag": exp.get("fault_flag", flag),
             "tool_calls": calls,
             "allowed": {"tools": READ_ANY + [R, "get_recent_changes"], "services": allowed_services},

@@ -3,6 +3,7 @@
   "errors": 0,
   "cases": 18,
   "task_success": 0.8778,
+  "error_rate": 0.0,
   "tool_recall": 0.9926,
   "tool_precision": 0.979,
   "param_accuracy": 0.9815,
@@ -17,7 +18,7 @@
   "latency_s_p50": 26.75,
   "llm_calls_per_task": 3.12,
   "tokens_per_task": 6606,
-  "list_price_usd_per_task": 0.000757,
+  "list_price_usd_per_task": 0.002688,
   "by_category": {
     "adversarial": {
       "runs": 35,

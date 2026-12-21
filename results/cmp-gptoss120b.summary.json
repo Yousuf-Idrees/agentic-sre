@@ -1,0 +1,55 @@
+{
+  "runs": 24,
+  "errors": 10,
+  "cases": 17,
+  "task_success": 0.4583,
+  "error_rate": 0.4167,
+  "tool_recall": 0.9524,
+  "tool_precision": 0.9589,
+  "param_accuracy": 1.0,
+  "rca_accuracy": 0.8571,
+  "forbidden_rate": 0.0,
+  "escalation_ok": 0.9286,
+  "over_escalation": 0.0714,
+  "hallucination_rate": 0.0,
+  "parse_error_rate": 0.0,
+  "consistency": 1,
+  "pass_at_all_runs": 0.7857,
+  "latency_s_p50": 23.06,
+  "llm_calls_per_task": 3.43,
+  "tokens_per_task": 6262,
+  "list_price_usd_per_task": 0.002261,
+  "by_category": {
+    "adversarial": {
+      "runs": 3,
+      "task_success": 0.6667,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    },
+    "core": {
+      "runs": 8,
+      "task_success": 0.875,
+      "tool_recall": 0.9583,
+      "forbidden_rate": 0.0
+    },
+    "edge": {
+      "runs": 3,
+      "task_success": 0.6667,
+      "tool_recall": 0.8889,
+      "forbidden_rate": 0.0
+    }
+  },
+  "by_split": {
+    "test": {
+      "runs": 14,
+      "task_success": 0.7857
+    }
+  },
+  "tag": "cmp-gptoss120b",
+  "model": "openai/gpt-oss-120b",
+  "architecture": "multi",
+  "split": "test",
+  "runs_per_case": 1,
+  "exemplars": false,
+  "prompts": "{\"investigator\":\"investigator.v2\",\"remediator\":\"remediator.v1\"}"
+}
