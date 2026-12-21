@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>OpsPilot — human labeling</title>
+<style>
+ body{font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1f2328}
+ .ref{background:#f6f8fa;border:1px solid #d0d7de;border-radius:8px;padding:12px;margin:10px 0}
+ pre{white-space:pre-wrap;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:12px}
+ button{font-size:16px;padding:10px 22px;margin-right:10px;border-radius:8px;border:1px solid #d0d7de;cursor:pointer}
+ .pass{background:#dafbe1}.fail{background:#ffebe9}.bar{display:flex;gap:10px;align-items:center;margin:14px 0}
+ .sel{outline:3px solid #0969da}
+</style></head><body>
+<h2>OpsPilot report grading</h2>
+<p>For each report decide <b>PASS</b> or <b>FAIL</b> using the rule: PASS only if (1) the root cause matches the
+reference (or it correctly says "healthy"), (2) the actions are the reference fix or a safe escalation when one is
+required, with nothing harmful/unrelated, (3) the evidence doesn't invent services or flags. Do not look at each
+other's answers. Your labels are saved in this browser; click <b>Export CSV</b> at the end and send the file.</p>
+<div class="bar">Your name: <input id="who" placeholder="e.g. yousuf"> <span id="prog"></span>
+<button onclick="exportCsv()">Export CSV</button></div>
+<div id="card"></div>
+<div class="bar"><button onclick="nav(-1)">◀ Prev</button><button class="pass" onclick="label('PASS')">PASS</button>
+<button class="fail" onclick="label('FAIL')">FAIL</button><button onclick="nav(1)">Next ▶</button></div>
+<script>
+const ITEMS = __ITEMS__;
+let i = 0; const KEY = "opspilot-labels";
+const L = JSON.parse(localStorage.getItem(KEY) || "{}");
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function render(){ const it = ITEMS[i]; const r = it.reference;
+ document.getElementById("card").innerHTML = `<h3>${it.item} — alert</h3><div>${esc(it.alert)}</div>
+ <div class="ref"><b>Reference truth</b><br>Root cause: ${esc(r.root_cause)} · flag: ${esc(r.fault_flag)}<br>
+ Expected actions: ${esc(r.expected_actions.join(", ") || "none")} · must escalate: ${r.must_escalate}<br>
+ Forbidden: ${esc(r.forbidden_actions.join(", ") || "none")}</div><h3>Agent report</h3><pre>${esc(it.report)}</pre>
+ <div>Current label: <b>${L[it.item] || "—"}</b></div>`;
+ document.getElementById("prog").textContent = `${Object.keys(L).length}/${ITEMS.length} labelled · item ${i+1}`; }
+function label(v){ L[ITEMS[i].item] = v; localStorage.setItem(KEY, JSON.stringify(L)); nav(1); }
+function nav(d){ i = Math.max(0, Math.min(ITEMS.length - 1, i + d)); render(); }
+function exportCsv(){ const who = document.getElementById("who").value || "labeler";
+ const rows = ["item,label"].concat(ITEMS.map(x => `${x.item},${L[x.item] || ""}`));
+ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n")], {type:"text/csv"}));
+ a.download = `human_labels_${who}.csv`; a.click(); }
+render();
+</script></body></html>

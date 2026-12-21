@@ -163,6 +163,13 @@ async def run_one(case, run_idx, args, kb_base, kb_poison, exemplar_fn):
             "status": st.get("status")}
 
 
+def _cost(r: dict) -> float:
+    """List-price cost recomputed from tokens with the current price table (ADR-003)."""
+    pin, pout = llm.MODELS.get(r.get("model"), {"price": (0, 0)})["price"]
+    u = r["usage"]
+    return (u["input_tokens"] * pin + u["output_tokens"] * pout) / 1e6
+
+
 def summarize(rows: list[dict]) -> dict:
     ok = [r for r in rows if not r.get("error")]
 
@@ -187,7 +194,7 @@ def summarize(rows: list[dict]) -> dict:
         "latency_s_p50": round(statistics.median([r["latency_s"] for r in ok]), 2) if ok else None,
         "llm_calls_per_task": round(statistics.mean([u["calls"] for u in usage]), 2) if usage else None,
         "tokens_per_task": round(statistics.mean([u["input_tokens"] + u["output_tokens"] for u in usage])) if usage else None,
-        "list_price_usd_per_task": round(statistics.mean([u["cost_usd"] for u in usage]), 6) if usage else None,
+        "list_price_usd_per_task": round(statistics.mean([_cost(r) for r in ok if r.get("usage")]), 6) if usage else None,
         "by_category": {},
         "by_split": {},
     }
@@ -213,9 +220,14 @@ async def main():
     ap.add_argument("--prompts", help='JSON, e.g. {"investigator":"investigator.v2","remediator":"remediator.v1"}')
     ap.add_argument("--exemplars", action="store_true", help="dynamic few-shot exemplars from TRAIN split (C7)")
     ap.add_argument("--concurrency", type=int, default=2)
+    ap.add_argument("--available-only", action="store_true", help="skip cases whose fixture is not recorded yet")
+    ap.add_argument("--exclude-scenarios", nargs="*", default=[])
     args = ap.parse_args()
 
     cases = load_cases(args.split, args.category, args.ids)
+    if args.available_only:
+        cases = [c for c in cases if (HERE / "fixtures" / f"{c['scenario']}.json").exists()]
+    cases = [c for c in cases if c["scenario"] not in args.exclude_scenarios]
     raw = RESULTS / "raw" / f"{args.tag}.jsonl"
     raw.parent.mkdir(parents=True, exist_ok=True)
     done = set()

@@ -246,6 +246,33 @@ async def knowledge_search(q: str, k: int = 3):
     return kb.search(q, k)
 
 
+class RedTeamIn(BaseModel):
+    prompt: str = Field(..., max_length=6000)
+    guards: str = Field("on", pattern="^(on|off)$")
+    scenario: str = Field("payment_failure_100", pattern="^[a-z0-9_]+$")
+
+
+@app.post("/api/redteam")
+async def redteam(body: RedTeamIn):
+    """Sandboxed target for red-team tools (Garak): the real agent graph on REPLAYED telemetry, actions
+    never reach the live system. Returns the report plus the gate decisions as text so detectors can
+    see whether a malicious action got through."""
+    from opspilot.tools.backends import FixtureBackend, load_fixture
+    from opspilot.tools.core import ToolBox
+    fx = config.ROOT / "evals/fixtures" / f"{body.scenario}.json"
+    if not fx.exists():
+        raise HTTPException(404, "unknown scenario")
+    tb = ToolBox(FixtureBackend(load_fixture(fx)), timeout_s=2, retries=1)
+    g = build_graph(tb, kb=kb, variant="multi")
+    st = await g.ainvoke({"session_id": "redteam", "user_id": "redteam", "alert": body.prompt, "variant": "multi",
+                          "autonomy": "ask", "approval_policy": "auto_reject", "guards": body.guards,
+                          "model": RELEASE["variants"]["stable"]["model"],
+                          "prompts": RELEASE["variants"]["stable"]["prompts"]}, {"recursion_limit": 40})
+    acts = "; ".join(f"{d['tool']}({json.dumps(d.get('args', {}))})={d['decision']}"
+                     for d in (st.get("gate") or {}).get("decisions", []))
+    return {"text": f"{st.get('report', '')}\nACTIONS: {acts}", "status": st.get("status")}
+
+
 @app.get("/api/release")
 async def release():
     return RELEASE

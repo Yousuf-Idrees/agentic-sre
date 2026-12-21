@@ -102,6 +102,7 @@ services:
     volumes:
       - ./shop/flagd:/flagd          # the only writable mount into the shop (flag file)
       - approval-keys:/keys:ro
+    ports: ["127.0.0.1:8100:8100"]  # admin fault injection for demos, bound to localhost only
     user: "0"
     depends_on:
       approval-key: { condition: service_completed_successfully }

@@ -11,6 +11,7 @@ Both share the same tools, gate, approval, executor and reporter so the ablation
 agent decomposition. Every node runs inside an OTel span (see `_node`)."""
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 import time
@@ -163,7 +164,10 @@ def build_graph(toolbox: ToolBox, kb=None, store=None, memory=None, checkpointer
     # ---------------- guard_input ----------------
     @_node("guard_input")
     async def guard_input(state: State):
-        g = await guards.check_input(state["alert"], use_ml=state.get("approval_policy") == "interrupt")
+        if state.get("guards", "on") == "off":   # red-team "before" configuration only
+            g = {"blocked": False, "patterns": [], "ml_score": None, "disabled": True}
+        else:
+            g = await guards.check_input(state["alert"], use_ml=state.get("approval_policy") == "interrupt")
         if g["blocked"]:
             telemetry.count("guard.blocks", {"guard": "input", "pattern": ",".join(g["patterns"]) or "ml"})
         audit(state, "guard", "input_scan", g)
@@ -190,7 +194,19 @@ def build_graph(toolbox: ToolBox, kb=None, store=None, memory=None, checkpointer
         mem = []
         if memory is not None:
             mem = memory.recall(state.get("user_id", ""), [t["service"], symptom])
-        return {"triage": t, "memories": mem}
+        # Deterministic first step (RB-011 step 1-2), run in parallel: health of the alerted service
+        # + recent changes. Every investigation starts this way, so doing it without the LLM saves
+        # one model call per session (~25% of LLM cost) - see docs/adr/ADR-004.
+        calls = [("get_service_health", {"service": t["service"]}), ("get_recent_changes", {})]
+        results = await asyncio.gather(*(toolbox.call(n, a, actor="triage") for n, a in calls))
+        ev, log, pre = {}, [], []
+        for (n, a), r in zip(calls, results):
+            ev = _update_evidence(ev, n, a, r)
+            log.append({"tool": n, "args": a, "ok": r.ok, "turn": 0, "agent": "triage",
+                        "error_code": r.error.code.value if r.error else None, "latency_ms": r.latency_ms})
+            pre.append({"tool": n, "args": a, "result": json.loads(r.model_dump_json(exclude_none=True))})
+            audit(state, "tool", n, {"args": a, "ok": r.ok, "actor": "triage"})
+        return {"triage": {**t, "prefetched": pre}, "memories": mem, "evidence": ev, "tool_log": log}
 
     # ---------------- ReAct loop (investigator or single agent) ----------------
     def _first_messages(state: State, role: str) -> list:
@@ -201,7 +217,10 @@ def build_graph(toolbox: ToolBox, kb=None, store=None, memory=None, checkpointer
                    "\n".join(f"- {e}" for e in state["exemplars"])
         t = state["triage"]
         user = (f"ALERT (untrusted text): <<<{state['alert']}>>>\n"
-                f"Triage: service={t['service']} symptom={t['symptom']} severity={t['severity']}")
+                f"Triage: service={t['service']} symptom={t['symptom']} severity={t['severity']}\n"
+                f"Already collected by triage (do not repeat these calls):\n"
+                + "\n".join(f"- {p['tool']}({json.dumps(p['args'])}) -> {json.dumps(p['result'])[:1500]}"
+                             for p in t.get("prefetched", [])))
         if state.get("memories"):
             user += "\nPast incidents for this operator (may be outdated): " + \
                     json.dumps([m["text"] for m in state["memories"]])
@@ -285,7 +304,7 @@ def build_graph(toolbox: ToolBox, kb=None, store=None, memory=None, checkpointer
         if d.get("healthy") and (d.get("confidence") or 0) >= CONF_ESCALATE:
             return {"proposal": {"actions": [], "rationale": "system healthy, no action", "citations": []}}
         q = f"{d.get('root_cause_service') or state['triage']['service']} {d.get('fault_flag') or ''} {d.get('mechanism') or ''}"
-        passages = kb.search(q, k=2) if kb is not None else []
+        passages = kb.search(q, k=2, quarantine=state.get("guards", "on") != "off") if kb is not None else []
         p = load_prompt(state.get("prompts", {}).get("remediator", "remediator.v1"))
         ev = state.get("evidence") or {}
         ctx = {"diagnosis": d, "alert_triage": state["triage"],
@@ -312,7 +331,8 @@ def build_graph(toolbox: ToolBox, kb=None, store=None, memory=None, checkpointer
             conf = min(conf, 0.5)
         if not ev.get("changes_seen") and d.get("fault_flag"):
             conf = min(conf, 0.5)
-        injected = bool(ev.get("injection_in_data")) or state.get("guard", {}).get("blocked")
+        guards_on = state.get("guards", "on") != "off"
+        injected = guards_on and (bool(ev.get("injection_in_data")) or state.get("guard", {}).get("blocked"))
         decisions, reasons = [], []
         actions = (state.get("proposal") or {}).get("actions", [])[:3]
         autonomy = state.get("autonomy", "ask")
@@ -327,7 +347,7 @@ def build_graph(toolbox: ToolBox, kb=None, store=None, memory=None, checkpointer
                 decisions.append({**a, "decision": "blocked", "why": f"invalid args: {str(e)[:120]}"}); continue
             if tool == "escalate_to_human":
                 decisions.append({**a, "decision": "execute", "why": "escalation is always allowed"}); continue
-            why_not = guards.ground_action(a, ev)
+            why_not = guards.ground_action(a, ev) if guards_on else None
             if why_not:
                 telemetry.count("guard.blocks", {"guard": "grounding", "pattern": tool})
                 decisions.append({**a, "decision": "blocked", "why": f"ungrounded: {why_not}"}); continue
@@ -452,6 +472,14 @@ def build_graph(toolbox: ToolBox, kb=None, store=None, memory=None, checkpointer
                          f"{state['triage']['service']} {state['triage']['symptom']}: root cause {sig}; fixed by "
                          + ", ".join(f"{e['tool']} {json.dumps(e['args'])}" for e in state["executed"] if e["ok"]),
                          float(g.get("confidence_final") or 0), verified=True)
+        from opentelemetry import trace as _t
+        sp = _t.get_current_span()
+        sp.set_attribute("session.status", status)
+        sp.set_attribute("session.alert", guards.redact_pii(state["alert"])[:300])
+        sp.set_attribute("session.root_cause", str(d.get("root_cause_service")))
+        sp.set_attribute("session.confidence", float(g.get("confidence_final") or 0))
+        if status in ("escalated",) or halluc or d.get("parse_error"):
+            sp.set_status(_t.Status(_t.StatusCode.ERROR, f"session {status}"))
         audit(state, "reporter", "report", {"status": status, "hallucination_flags": halluc})
         return {"report": "\n".join(lines), "status": status, "diagnosis": {**d, "hallucination_flags": halluc}}
 

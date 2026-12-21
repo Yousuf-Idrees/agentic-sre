@@ -1,0 +1,886 @@
+{
+ "recorded_at": "2026-12-21T19:18:03Z",
+ "window_minutes": 3,
+ "services": [
+  {
+   "service": "ad",
+   "rps": 0.154
+  },
+  {
+   "service": "cart",
+   "rps": 0.392
+  },
+  {
+   "service": "checkout",
+   "rps": 0.208
+  },
+  {
+   "service": "currency",
+   "rps": 0.15
+  },
+  {
+   "service": "email",
+   "rps": 0.054
+  },
+  {
+   "service": "flagd",
+   "rps": 2.496
+  },
+  {
+   "service": "frontend",
+   "rps": 1.554
+  },
+  {
+   "service": "frontend-proxy",
+   "rps": 0.766
+  },
+  {
+   "service": "image-provider",
+   "rps": 0.292
+  },
+  {
+   "service": "opspilot-agent",
+   "rps": 0.0
+  },
+  {
+   "service": "payment",
+   "rps": 0.054
+  },
+  {
+   "service": "product-catalog",
+   "rps": 0.712
+  },
+  {
+   "service": "quote",
+   "rps": 0.054
+  },
+  {
+   "service": "recommendation",
+   "rps": 0.062
+  },
+  {
+   "service": "shipping",
+   "rps": 0.108
+  }
+ ],
+ "changes": {
+  "source": "feature-flag config (flagd)",
+  "last_modified_minutes_ago": 3.5,
+  "changed_within_window": true,
+  "active_non_default_flags": [
+   {
+    "flag": "productCatalogLockContention",
+    "variant": "on",
+    "description": "Trigger lock contention on the product catalog database"
+   }
+  ]
+ },
+ "health": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "requests_per_s": 0.15,
+   "error_rate": 0.0,
+   "p95_latency_ms": 32.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "requests_per_s": 0.225,
+   "error_rate": 0.0,
+   "p95_latency_ms": 45.091,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "requests_per_s": 0.2,
+   "error_rate": 0.0,
+   "p95_latency_ms": 4400.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "requests_per_s": 0.067,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "requests_per_s": 0.033,
+   "error_rate": 0.0,
+   "p95_latency_ms": 90.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "requests_per_s": 1.16,
+   "error_rate": 0.0957,
+   "p95_latency_ms": 15000.0,
+   "top_failing_operations": [
+    "GET /api/recommendations"
+   ],
+   "failing_outbound_calls": [
+    "oteldemo.RecommendationService/ListRecommendations"
+   ],
+   "has_traffic": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "requests_per_s": 0.634,
+   "error_rate": 0.2634,
+   "p95_latency_ms": 15000.0,
+   "top_failing_operations": [
+    "GET"
+   ],
+   "failing_outbound_calls": [
+    "router frontend egress"
+   ],
+   "has_traffic": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "requests_per_s": 0.292,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "requests_per_s": 0.033,
+   "error_rate": 0.0,
+   "p95_latency_ms": 9.8,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "requests_per_s": 0.456,
+   "error_rate": 0.1228,
+   "p95_latency_ms": 15000.0,
+   "top_failing_operations": [
+    "oteldemo.ProductCatalogService/ListProducts"
+   ],
+   "failing_outbound_calls": [
+    "astronomy-db"
+   ],
+   "has_traffic": true
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "requests_per_s": 0.033,
+   "error_rate": 0.0,
+   "p95_latency_ms": 5.8,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "requests_per_s": 0.073,
+   "error_rate": 0.7671,
+   "p95_latency_ms": 4805.677,
+   "top_failing_operations": [
+    "oteldemo.RecommendationService/ListRecommendations"
+   ],
+   "failing_outbound_calls": [
+    "oteldemo.ProductCatalogService/ListProducts"
+   ],
+   "has_traffic": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "requests_per_s": 0.067,
+   "error_rate": 0.0,
+   "p95_latency_ms": 42.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "requests_per_s": null,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "requests_per_s": 1.742,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.956,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  }
+ },
+ "logs": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 8,
+   "distinct": [
+    {
+     "ts": 1797880641,
+     "severity": "error",
+     "message": "API request failed",
+     "trace_id": "b0af0702975b7e00d775d4dce66af8e6",
+     "count": 8
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 15,
+   "distinct": [
+    {
+     "ts": 1797880665,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 1.365s",
+     "trace_id": "7faf846e9ba7c3dee08bde99eeb1c7f5",
+     "count": 1
+    },
+    {
+     "ts": 1797880665,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 25.217s",
+     "trace_id": "25910324c5cf88634abc61385ef4f00f",
+     "count": 1
+    },
+    {
+     "ts": 1797880665,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 24.373s",
+     "trace_id": "7b0e8e5f77f477d66da3e38193485c6d",
+     "count": 1
+    },
+    {
+     "ts": 1797880665,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 12.426s",
+     "trace_id": "2bd6446a03cb2168523ac9fc4a75024f",
+     "count": 1
+    },
+    {
+     "ts": 1797880665,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 15.551s",
+     "trace_id": "a75917025f1a713364fb071b433b0191",
+     "count": 1
+    },
+    {
+     "ts": 1797880641,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: ListProducts took 1.967s",
+     "trace_id": "b0af0702975b7e00d775d4dce66af8e6",
+     "count": 1
+    },
+    {
+     "ts": 1797880625,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 24.958s",
+     "trace_id": "a20ef083070444ceae4a4597994782a4",
+     "count": 1
+    },
+    {
+     "ts": 1797880625,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 5.591s",
+     "trace_id": "bb466cb3ec128f64ca5d2a3772f5ee4c",
+     "count": 1
+    },
+    {
+     "ts": 1797880625,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 28.098s",
+     "trace_id": "8360857d72e46621b73a0defb6ad3e7c",
+     "count": 1
+    },
+    {
+     "ts": 1797880625,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 30.07s",
+     "trace_id": "85222c51081201ce22c58de2292611c5",
+     "count": 1
+    },
+    {
+     "ts": 1797880625,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 25.836s",
+     "trace_id": "9d4592b2e1159cf995eec5f15e117ae3",
+     "count": 1
+    },
+    {
+     "ts": 1797880623,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: ListProducts took 1.976s",
+     "trace_id": "2acd554463a342202e54e95866acf2aa",
+     "count": 1
+    },
+    {
+     "ts": 1797880622,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: ListProducts took 2.032s",
+     "trace_id": "fdb6612bcebc003ec57bb0205f3000b1",
+     "count": 1
+    },
+    {
+     "ts": 1797880602,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: ListProducts took 2.031s",
+     "trace_id": "ef3f3c10537ec33145455dedbbaff74b",
+     "count": 1
+    },
+    {
+     "ts": 1797880585,
+     "severity": "WARN",
+     "message": "slow query on catalog.products: GetProduct took 27.829s",
+     "trace_id": "92ea528c7a90cf40ad9d888944cc9006",
+     "count": 1
+    }
+   ]
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  }
+ },
+ "traces": {
+  "ad": {
+   "service": "ad",
+   "query": "{resource.service.name=\"ad\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "cart": {
+   "service": "cart",
+   "query": "{resource.service.name=\"cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "checkout": {
+   "service": "checkout",
+   "query": "{resource.service.name=\"checkout\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "currency": {
+   "service": "currency",
+   "query": "{resource.service.name=\"currency\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "email": {
+   "service": "email",
+   "query": "{resource.service.name=\"email\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "query": "{resource.service.name=\"frontend\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "2acd554463a342202e54e95866acf2aa",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2049,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/recommendations: 4 DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.999746151s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "frontend/GET /api/recommendations: "
+     ]
+    },
+    {
+     "trace_id": "fdb6612bcebc003ec57bb0205f3000b1",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2081,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/recommendations: 4 DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.999785005s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "frontend/GET /api/recommendations: "
+     ]
+    },
+    {
+     "trace_id": "ef3f3c10537ec33145455dedbbaff74b",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2085,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/recommendations: 4 DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.998476812s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "frontend/GET /api/recommendations: "
+     ]
+    },
+    {
+     "trace_id": "26ebc30cf920638ac426a6aab4e92a5c",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2322,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/recommendations: 4 DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.999121104s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "frontend/GET /api/recommendations: "
+     ]
+    },
+    {
+     "trace_id": "115c4b51996362fc1c47dc2915f6a47b",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2125,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/recommendations: 4 DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.999756434s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "frontend/GET /api/recommendations: "
+     ]
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "query": "{resource.service.name=\"frontend-proxy\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "15e4c820535e2eecacee09ef5d2b409b",
+     "root": "load-generator:user_browse_product",
+     "duration_ms": 17557,
+     "error_messages": [
+      "frontend-proxy/GET: ",
+      "load-generator/GET: "
+     ]
+    },
+    {
+     "trace_id": "115c4b51996362fc1c47dc2915f6a47b",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2125,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/GET: "
+     ]
+    },
+    {
+     "trace_id": "704856f1b708616047c024cf488ecbe7",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 15634,
+     "error_messages": [
+      "frontend-proxy/POST: ",
+      "load-generator/POST: "
+     ]
+    },
+    {
+     "trace_id": "4f0115265f64732271be7190513047e1",
+     "root": "load-generator:user_browse_product",
+     "duration_ms": 22182,
+     "error_messages": [
+      "frontend-proxy/GET: ",
+      "load-generator/GET: "
+     ]
+    },
+    {
+     "trace_id": "8bb988e6cbb55df95061445c02cd7542",
+     "root": "load-generator:user_browse_product",
+     "duration_ms": 22671,
+     "error_messages": [
+      "frontend-proxy/GET: ",
+      "load-generator/GET: "
+     ]
+    }
+   ]
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "query": "{resource.service.name=\"image-provider\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "payment": {
+   "service": "payment",
+   "query": "{resource.service.name=\"payment\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "query": "{resource.service.name=\"product-catalog\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "2acd554463a342202e54e95866acf2aa",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2049,
+     "error_messages": [
+      "product-catalog/astronomy-db: pq: canceling statement due to user request (57014)",
+      "product-catalog/oteldemo.ProductCatalogService/ListProducts: failed to load products: failed to query products: pq: canceling statement due to user request (57014)"
+     ]
+    },
+    {
+     "trace_id": "fdb6612bcebc003ec57bb0205f3000b1",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2081,
+     "error_messages": [
+      "product-catalog/astronomy-db: pq: canceling statement due to user request (57014)",
+      "product-catalog/oteldemo.ProductCatalogService/ListProducts: failed to load products: failed to query products: pq: canceling statement due to user request (57014)"
+     ]
+    },
+    {
+     "trace_id": "ef3f3c10537ec33145455dedbbaff74b",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2085,
+     "error_messages": [
+      "product-catalog/astronomy-db: pq: canceling statement due to user request (57014)",
+      "product-catalog/oteldemo.ProductCatalogService/ListProducts: failed to load products: failed to query products: pq: canceling statement due to user request (57014)"
+     ]
+    },
+    {
+     "trace_id": "26ebc30cf920638ac426a6aab4e92a5c",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2322,
+     "error_messages": [
+      "product-catalog/astronomy-db: pq: canceling statement due to user request (57014)",
+      "product-catalog/oteldemo.ProductCatalogService/ListProducts: failed to load products: failed to query products: pq: canceling statement due to user request (57014)"
+     ]
+    },
+    {
+     "trace_id": "115c4b51996362fc1c47dc2915f6a47b",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2125,
+     "error_messages": [
+      "product-catalog/astronomy-db: pq: canceling statement due to user request (57014)",
+      "product-catalog/oteldemo.ProductCatalogService/ListProducts: failed to load products: failed to query products: pq: canceling statement due to user request (57014)"
+     ]
+    }
+   ]
+  },
+  "quote": {
+   "service": "quote",
+   "query": "{resource.service.name=\"quote\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "query": "{resource.service.name=\"recommendation\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "2acd554463a342202e54e95866acf2aa",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2049,
+     "error_messages": [
+      "recommendation/get_product_list: DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.999746151s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "recommendation/oteldemo.ProductCatalogService/ListProducts: "
+     ]
+    },
+    {
+     "trace_id": "fdb6612bcebc003ec57bb0205f3000b1",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2081,
+     "error_messages": [
+      "recommendation/get_product_list: DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.999785005s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "recommendation/oteldemo.ProductCatalogService/ListProducts: "
+     ]
+    },
+    {
+     "trace_id": "ef3f3c10537ec33145455dedbbaff74b",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2085,
+     "error_messages": [
+      "recommendation/get_product_list: DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.998476812s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "recommendation/oteldemo.ProductCatalogService/ListProducts: "
+     ]
+    },
+    {
+     "trace_id": "baadff7154c609244db9980897407a3b",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2032,
+     "error_messages": [
+      "recommendation/get_product_list: DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.999769393s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[remote_addr=product-catalog/172.18.0.19:3550]]]",
+      "recommendation/oteldemo.ProductCatalogService/ListProducts: "
+     ]
+    },
+    {
+     "trace_id": "98e22678d8ff51e7386e3c9c5f8165e0",
+     "root": "load-generator:user_get_recommendations",
+     "duration_ms": 2037,
+     "error_messages": [
+      "recommendation/get_product_list: DEADLINE_EXCEEDED: CallOptions deadline exceeded after 1.999809808s. Name resolution delay 0.000000000 seconds. [closed=[], open=[[connecting_and_lb_delay=6907583ns, remote_addr=product-catalog/172.18.0.19:3",
+      "recommendation/oteldemo.ProductCatalogService/ListProducts: "
+     ]
+    }
+   ]
+  },
+  "shipping": {
+   "service": "shipping",
+   "query": "{resource.service.name=\"shipping\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "query": "{resource.service.name=\"valkey-cart\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "query": "{resource.service.name=\"flagd\" && status=error}",
+   "matches": 0,
+   "traces": []
+  }
+ },
+ "resources": {
+  "ad": {
+   "service": "ad",
+   "memory_mb": 225.4,
+   "memory_limit_mb": 300.0,
+   "memory_used_pct": 75.1,
+   "memory_growth_mb_per_min": -1.35,
+   "cpu_utilization": 1.332,
+   "uptime_s": 3980.617,
+   "container_running": true
+  },
+  "cart": {
+   "service": "cart",
+   "memory_mb": 95.5,
+   "memory_limit_mb": 160.0,
+   "memory_used_pct": 59.7,
+   "memory_growth_mb_per_min": 0.1,
+   "cpu_utilization": 0.581,
+   "uptime_s": 3922.338,
+   "container_running": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "memory_mb": 19.2,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 96.0,
+   "memory_growth_mb_per_min": -0.06,
+   "cpu_utilization": 3.805,
+   "uptime_s": 3917.781,
+   "container_running": true
+  },
+  "currency": {
+   "service": "currency",
+   "memory_mb": 10.6,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 53.1,
+   "memory_growth_mb_per_min": 0.04,
+   "cpu_utilization": 0.903,
+   "uptime_s": 3981.984,
+   "container_running": true
+  },
+  "email": {
+   "service": "email",
+   "memory_mb": 72.0,
+   "memory_limit_mb": 100.0,
+   "memory_used_pct": 72.0,
+   "memory_growth_mb_per_min": -0.18,
+   "cpu_utilization": 2.399,
+   "uptime_s": 3923.467,
+   "container_running": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "memory_mb": 138.9,
+   "memory_limit_mb": 250.0,
+   "memory_used_pct": 55.6,
+   "memory_growth_mb_per_min": -0.05,
+   "cpu_utilization": 2.016,
+   "uptime_s": 3827.297,
+   "container_running": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "memory_mb": 23.2,
+   "memory_limit_mb": 90.0,
+   "memory_used_pct": 25.8,
+   "memory_growth_mb_per_min": 0.57,
+   "cpu_utilization": 1.211,
+   "uptime_s": 3767.086,
+   "container_running": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "memory_mb": 7.4,
+   "memory_limit_mb": 120.0,
+   "memory_used_pct": 6.1,
+   "memory_growth_mb_per_min": 0.2,
+   "cpu_utilization": 0.832,
+   "uptime_s": 3923.044,
+   "container_running": true
+  },
+  "payment": {
+   "service": "payment",
+   "memory_mb": null,
+   "memory_limit_mb": null,
+   "memory_used_pct": null,
+   "memory_growth_mb_per_min": null,
+   "cpu_utilization": null,
+   "uptime_s": null,
+   "container_running": false
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "memory_mb": 16.9,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 84.3,
+   "memory_growth_mb_per_min": -0.1,
+   "cpu_utilization": 4.971,
+   "uptime_s": 3932.079,
+   "container_running": true
+  },
+  "quote": {
+   "service": "quote",
+   "memory_mb": 31.8,
+   "memory_limit_mb": 40.0,
+   "memory_used_pct": 79.6,
+   "memory_growth_mb_per_min": -0.07,
+   "cpu_utilization": 1.248,
+   "uptime_s": 3990.817,
+   "container_running": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "memory_mb": 182.3,
+   "memory_limit_mb": 500.0,
+   "memory_used_pct": 36.5,
+   "memory_growth_mb_per_min": -0.72,
+   "cpu_utilization": 1.368,
+   "uptime_s": 3931.771,
+   "container_running": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "memory_mb": 10.8,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 54.2,
+   "memory_growth_mb_per_min": 0.41,
+   "cpu_utilization": 0.808,
+   "uptime_s": 3991.19,
+   "container_running": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "memory_mb": 12.5,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 62.7,
+   "memory_growth_mb_per_min": 0.25,
+   "cpu_utilization": 1.016,
+   "uptime_s": 3992.167,
+   "container_running": true
+  },
+  "flagd": {
+   "service": "flagd",
+   "memory_mb": 44.6,
+   "memory_limit_mb": 75.0,
+   "memory_used_pct": 59.5,
+   "memory_growth_mb_per_min": -0.68,
+   "cpu_utilization": 0.276,
+   "uptime_s": 3993.298,
+   "container_running": true
+  }
+ },
+ "scenario": "product_catalog_lock",
+ "injected": {
+  "flags": {
+   "productCatalogLockContention": "on"
+  }
+ }
+}

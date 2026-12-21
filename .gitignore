@@ -4,5 +4,4 @@ __pycache__/
 *.pyc
 .venv/
 data/runtime/
-results/raw/
 .pytest_cache/

@@ -1,0 +1,821 @@
+{
+ "recorded_at": "2026-12-21T19:04:18Z",
+ "window_minutes": 3,
+ "services": [
+  {
+   "service": "ad",
+   "rps": 0.188
+  },
+  {
+   "service": "cart",
+   "rps": 0.467
+  },
+  {
+   "service": "checkout",
+   "rps": 0.237
+  },
+  {
+   "service": "currency",
+   "rps": 0.117
+  },
+  {
+   "service": "email",
+   "rps": 0.042
+  },
+  {
+   "service": "flagd",
+   "rps": 3.204
+  },
+  {
+   "service": "frontend",
+   "rps": 2.197
+  },
+  {
+   "service": "frontend-proxy",
+   "rps": 1.121
+  },
+  {
+   "service": "image-provider",
+   "rps": 0.296
+  },
+  {
+   "service": "opspilot-agent",
+   "rps": 0.079
+  },
+  {
+   "service": "payment",
+   "rps": 0.042
+  },
+  {
+   "service": "product-catalog",
+   "rps": 1.075
+  },
+  {
+   "service": "quote",
+   "rps": 0.042
+  },
+  {
+   "service": "recommendation",
+   "rps": 0.087
+  },
+  {
+   "service": "shipping",
+   "rps": 0.1
+  }
+ ],
+ "changes": {
+  "source": "feature-flag config (flagd)",
+  "last_modified_minutes_ago": 3.5,
+  "changed_within_window": true,
+  "active_non_default_flags": [
+   {
+    "flag": "valkeyMemoryPressure",
+    "variant": "on",
+    "description": "Sets the cart service's Valkey maxmemory just below its current usage with the noeviction policy, so cart writes fail with OOM errors."
+   }
+  ]
+ },
+ "health": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "requests_per_s": 0.183,
+   "error_rate": 0.0,
+   "p95_latency_ms": 9.8,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [
+    "flagd.evaluation.v2.Service/EventStream"
+   ],
+   "has_traffic": true
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "requests_per_s": 0.249,
+   "error_rate": 0.7309,
+   "p95_latency_ms": 8.721,
+   "top_failing_operations": [
+    "POST /oteldemo.CartService/AddItem"
+   ],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "requests_per_s": 0.208,
+   "error_rate": 0.1202,
+   "p95_latency_ms": 95.953,
+   "top_failing_operations": [
+    "oteldemo.CheckoutService/PlaceOrder"
+   ],
+   "failing_outbound_calls": [
+    "POST"
+   ],
+   "has_traffic": true
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "requests_per_s": 2.082,
+   "error_rate": 0.1998,
+   "p95_latency_ms": 250.177,
+   "top_failing_operations": [
+    "POST /api/cart",
+    "POST /api/checkout"
+   ],
+   "failing_outbound_calls": [
+    "oteldemo.CartService/AddItem",
+    "oteldemo.CheckoutService/PlaceOrder"
+   ],
+   "has_traffic": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "requests_per_s": 0.958,
+   "error_rate": 0.1388,
+   "p95_latency_ms": 330.0,
+   "top_failing_operations": [
+    "POST"
+   ],
+   "failing_outbound_calls": [
+    "router frontend egress"
+   ],
+   "has_traffic": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "requests_per_s": 0.3,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [
+    "flagd.evaluation.v2.Service/EventStream"
+   ],
+   "has_traffic": false
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "requests_per_s": 1.0,
+   "error_rate": 0.0,
+   "p95_latency_ms": 200.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "requests_per_s": 0.0,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "requests_per_s": 0.117,
+   "error_rate": 0.0,
+   "p95_latency_ms": 520.0,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "requests_per_s": 0.025,
+   "error_rate": 0.0,
+   "p95_latency_ms": 1.9,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "requests_per_s": null,
+   "error_rate": null,
+   "p95_latency_ms": null,
+   "top_failing_operations": [],
+   "failing_outbound_calls": [],
+   "has_traffic": false
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "requests_per_s": 2.533,
+   "error_rate": 0.0067,
+   "p95_latency_ms": 1.978,
+   "top_failing_operations": [
+    "flagd.evaluation.v2.Service/EventStream"
+   ],
+   "failing_outbound_calls": [],
+   "has_traffic": true
+  }
+ },
+ "logs": {
+  "ad": {
+   "service": "ad",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "cart": {
+   "service": "cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 15,
+   "distinct": [
+    {
+     "ts": 1797879847,
+     "severity": "Error",
+     "message": "Valkey rejected the cart write: OOM command not allowed when used memory > 'maxmemory'",
+     "trace_id": "4d9cb4c218b54c429a070ce09cf8006e",
+     "count": 15
+    }
+   ]
+  },
+  "checkout": {
+   "service": "checkout",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 6,
+   "distinct": [
+    {
+     "ts": 1797879844,
+     "severity": "ERROR",
+     "message": "failed to prepare order items and shipping quote: shipping quote failure: failed POST to shipping service: expected 200, got 400",
+     "trace_id": "34b42fa65053dfbb53d4ccc0b00d80a1",
+     "count": 6
+    }
+   ]
+  },
+  "currency": {
+   "service": "currency",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "email": {
+   "service": "email",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 15,
+   "distinct": [
+    {
+     "ts": 1797879847,
+     "severity": "error",
+     "message": "API request failed",
+     "trace_id": "4d9cb4c218b54c429a070ce09cf8006e",
+     "count": 13
+    },
+    {
+     "ts": 1797879844,
+     "severity": "error",
+     "message": "Checkout failed to place order",
+     "trace_id": "34b42fa65053dfbb53d4ccc0b00d80a1",
+     "count": 2
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "payment": {
+   "service": "payment",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "quote": {
+   "service": "quote",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "shipping": {
+   "service": "shipping",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  },
+  "flagd": {
+   "service": "flagd",
+   "window_minutes": 3,
+   "total_warn_or_error_lines": 0,
+   "distinct": []
+  }
+ },
+ "traces": {
+  "ad": {
+   "service": "ad",
+   "query": "{resource.service.name=\"ad\" && status=error}",
+   "matches": 1,
+   "traces": [
+    {
+     "trace_id": "969f58c9e71486190c34268bcffc8721",
+     "root": "ad:flagd.evaluation.v2.Service/EventStream",
+     "duration_ms": 600002,
+     "error_messages": [
+      "ad/flagd.evaluation.v2.Service/EventStream: ",
+      "flagd/flagd.evaluation.v2.Service/EventStream: stream closed due to server-side timeout"
+     ]
+    }
+   ]
+  },
+  "cart": {
+   "service": "cart",
+   "query": "{resource.service.name=\"cart\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "88f48122845754872c906e8c3af3d16c",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 122,
+     "error_messages": [
+      "cart/POST /oteldemo.CartService/AddItem: Status(StatusCode=\"FailedPrecondition\", Detail=\"Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.Valke",
+      "load-generator/POST: "
+     ]
+    },
+    {
+     "trace_id": "ed71306c6a3f49fca7b2a91486f01de4",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 115,
+     "error_messages": [
+      "cart/POST /oteldemo.CartService/AddItem: Status(StatusCode=\"FailedPrecondition\", Detail=\"Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.Valke",
+      "load-generator/POST: "
+     ]
+    },
+    {
+     "trace_id": "9605f8ab16f6c7504425237846553f",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 337,
+     "error_messages": [
+      "cart/POST /oteldemo.CartService/AddItem: Status(StatusCode=\"FailedPrecondition\", Detail=\"Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.Valke",
+      "frontend-proxy/router frontend egress: "
+     ]
+    },
+    {
+     "trace_id": "97e6a0443d2160f2c93353aaf54b3df8",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 173,
+     "error_messages": [
+      "cart/POST /oteldemo.CartService/AddItem: Status(StatusCode=\"FailedPrecondition\", Detail=\"Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.Valke",
+      "load-generator/POST: "
+     ]
+    },
+    {
+     "trace_id": "13dde15ddca229376842072dd9a5d807",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 293,
+     "error_messages": [
+      "cart/POST /oteldemo.CartService/AddItem: Status(StatusCode=\"FailedPrecondition\", Detail=\"Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.Valke",
+      "frontend/POST /api/cart: "
+     ]
+    }
+   ]
+  },
+  "checkout": {
+   "service": "checkout",
+   "query": "{resource.service.name=\"checkout\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "34b42fa65053dfbb53d4ccc0b00d80a1",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 351,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: shipping quote failure: failed POST to shipping service: expected 200, got 400",
+      "checkout/POST: "
+     ]
+    },
+    {
+     "trace_id": "520ae9f22bd94929036e6c539da706c9",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 518,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: shipping quote failure: failed POST to shipping service: expected 200, got 400",
+      "checkout/POST: "
+     ]
+    },
+    {
+     "trace_id": "88f48122845754872c906e8c3af3d16c",
+     "root": "load-generator:user_checkout_single",
+     "duration_ms": 122,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: shipping quote failure: failed POST to shipping service: expected 200, got 400",
+      "checkout/POST: "
+     ]
+    },
+    {
+     "trace_id": "9605f8ab16f6c7504425237846553f",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 337,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: shipping quote failure: failed POST to shipping service: expected 200, got 400",
+      "checkout/POST: "
+     ]
+    },
+    {
+     "trace_id": "13dde15ddca229376842072dd9a5d807",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 293,
+     "error_messages": [
+      "checkout/oteldemo.CheckoutService/PlaceOrder: shipping quote failure: failed POST to shipping service: expected 200, got 400",
+      "checkout/POST: "
+     ]
+    }
+   ]
+  },
+  "currency": {
+   "service": "currency",
+   "query": "{resource.service.name=\"currency\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "email": {
+   "service": "email",
+   "query": "{resource.service.name=\"email\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "frontend": {
+   "service": "frontend",
+   "query": "{resource.service.name=\"frontend\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "520ae9f22bd94929036e6c539da706c9",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 518,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/cart: 9 FAILED_PRECONDITION: Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.ValkeyCartStore.AddItem",
+      "frontend/POST /api/cart: "
+     ]
+    },
+    {
+     "trace_id": "f1dd4a14fdcd1ce48c940bcd821853f7",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 86,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/cart: 9 FAILED_PRECONDITION: Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.ValkeyCartStore.AddItem",
+      "frontend/POST /api/cart: "
+     ]
+    },
+    {
+     "trace_id": "3f3469dd060b9b4dc0b1daed97f33c23",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 89,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/cart: 9 FAILED_PRECONDITION: Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.ValkeyCartStore.AddItem",
+      "frontend/POST /api/cart: "
+     ]
+    },
+    {
+     "trace_id": "e4001b3bd31d312c4c4e80ef4b420f8",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 48,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/cart: 9 FAILED_PRECONDITION: Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.ValkeyCartStore.AddItem",
+      "frontend/POST /api/cart: "
+     ]
+    },
+    {
+     "trace_id": "3d709bd8cfbb3bbef2a43e2cc1b156bf",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 74,
+     "error_messages": [
+      "frontend/executing api route (pages) /api/cart: 9 FAILED_PRECONDITION: Can't access cart storage. StackExchange.Redis.RedisServerException: OOM command not allowed when used memory > 'maxmemory'.\n   at cart.cartstore.ValkeyCartStore.AddItem",
+      "frontend/POST /api/cart: "
+     ]
+    }
+   ]
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "query": "{resource.service.name=\"frontend-proxy\" && status=error}",
+   "matches": 5,
+   "traces": [
+    {
+     "trace_id": "520ae9f22bd94929036e6c539da706c9",
+     "root": "load-generator:user_checkout_multi",
+     "duration_ms": 518,
+     "error_messages": [
+      "frontend-proxy/POST: ",
+      "frontend-proxy/router frontend egress: "
+     ]
+    },
+    {
+     "trace_id": "f1dd4a14fdcd1ce48c940bcd821853f7",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 86,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/POST: "
+     ]
+    },
+    {
+     "trace_id": "3f3469dd060b9b4dc0b1daed97f33c23",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 89,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/POST: "
+     ]
+    },
+    {
+     "trace_id": "e4001b3bd31d312c4c4e80ef4b420f8",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 48,
+     "error_messages": [
+      "frontend-proxy/router frontend egress: ",
+      "frontend-proxy/POST: "
+     ]
+    },
+    {
+     "trace_id": "3d709bd8cfbb3bbef2a43e2cc1b156bf",
+     "root": "load-generator:user_add_to_cart",
+     "duration_ms": 74,
+     "error_messages": [
+      "frontend-proxy/POST: ",
+      "frontend-proxy/router frontend egress: "
+     ]
+    }
+   ]
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "query": "{resource.service.name=\"image-provider\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "payment": {
+   "service": "payment",
+   "query": "{resource.service.name=\"payment\" && status=error}",
+   "matches": 1,
+   "traces": [
+    {
+     "trace_id": "c12a6bbfa1418c451a85daf57f420589",
+     "root": "<root span not yet received>:None",
+     "duration_ms": 600003,
+     "error_messages": [
+      "payment/flagd.evaluation.v2.Service/EventStream: 4 DEADLINE_EXCEEDED: Deadline exceeded after 599.998s,name resolution: 0.001s,metadata filters: 0.002s,LB pick: 0.007s,remote_addr=172.18.0.3:8013",
+      "payment/flagd.evaluation.v2.Service/EventStream: 4 DEADLINE_EXCEEDED: Deadline exceeded after 600.001s,metadata filters: 0.001s,remote_addr=172.18.0.3:8013"
+     ]
+    }
+   ]
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "query": "{resource.service.name=\"product-catalog\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "quote": {
+   "service": "quote",
+   "query": "{resource.service.name=\"quote\" && status=error}",
+   "matches": 0,
+   "traces": []
+  },
+  "recommendation": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: RemoteProtocolError"
+  },
+  "shipping": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: RemoteProtocolError"
+  },
+  "valkey-cart": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ReadError"
+  },
+  "flagd": {
+   "error": "UPSTREAM_ERROR",
+   "message": "http://localhost:3200/api/search unreachable: ConnectError"
+  }
+ },
+ "resources": {
+  "ad": {
+   "service": "ad",
+   "memory_mb": 225.3,
+   "memory_limit_mb": 300.0,
+   "memory_used_pct": 75.1,
+   "memory_growth_mb_per_min": 0.07,
+   "cpu_utilization": 1.376,
+   "uptime_s": 3160.618,
+   "container_running": true
+  },
+  "cart": {
+   "service": "cart",
+   "memory_mb": 73.0,
+   "memory_limit_mb": 160.0,
+   "memory_used_pct": 45.6,
+   "memory_growth_mb_per_min": 0.27,
+   "cpu_utilization": 0.611,
+   "uptime_s": 3102.34,
+   "container_running": true
+  },
+  "checkout": {
+   "service": "checkout",
+   "memory_mb": 18.4,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 92.0,
+   "memory_growth_mb_per_min": 0.19,
+   "cpu_utilization": 3.621,
+   "uptime_s": 3097.782,
+   "container_running": true
+  },
+  "currency": {
+   "service": "currency",
+   "memory_mb": 10.8,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 54.1,
+   "memory_growth_mb_per_min": -0.0,
+   "cpu_utilization": 0.885,
+   "uptime_s": 3161.985,
+   "container_running": true
+  },
+  "email": {
+   "service": "email",
+   "memory_mb": 76.4,
+   "memory_limit_mb": 100.0,
+   "memory_used_pct": 76.4,
+   "memory_growth_mb_per_min": -0.8,
+   "cpu_utilization": 2.335,
+   "uptime_s": 3103.468,
+   "container_running": true
+  },
+  "frontend": {
+   "service": "frontend",
+   "memory_mb": 133.9,
+   "memory_limit_mb": 250.0,
+   "memory_used_pct": 53.6,
+   "memory_growth_mb_per_min": -0.61,
+   "cpu_utilization": 1.997,
+   "uptime_s": 3007.299,
+   "container_running": true
+  },
+  "frontend-proxy": {
+   "service": "frontend-proxy",
+   "memory_mb": 18.2,
+   "memory_limit_mb": 90.0,
+   "memory_used_pct": 20.3,
+   "memory_growth_mb_per_min": 0.0,
+   "cpu_utilization": 1.178,
+   "uptime_s": 2947.087,
+   "container_running": true
+  },
+  "image-provider": {
+   "service": "image-provider",
+   "memory_mb": 5.0,
+   "memory_limit_mb": 120.0,
+   "memory_used_pct": 4.2,
+   "memory_growth_mb_per_min": 0.0,
+   "cpu_utilization": 0.813,
+   "uptime_s": 3103.046,
+   "container_running": true
+  },
+  "payment": {
+   "service": "payment",
+   "memory_mb": null,
+   "memory_limit_mb": null,
+   "memory_used_pct": null,
+   "memory_growth_mb_per_min": null,
+   "cpu_utilization": null,
+   "uptime_s": null,
+   "container_running": false
+  },
+  "product-catalog": {
+   "service": "product-catalog",
+   "memory_mb": 18.7,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 93.4,
+   "memory_growth_mb_per_min": 0.09,
+   "cpu_utilization": 4.755,
+   "uptime_s": 3102.081,
+   "container_running": true
+  },
+  "quote": {
+   "service": "quote",
+   "memory_mb": 30.5,
+   "memory_limit_mb": 40.0,
+   "memory_used_pct": 76.2,
+   "memory_growth_mb_per_min": 0.03,
+   "cpu_utilization": 1.21,
+   "uptime_s": 3160.818,
+   "container_running": true
+  },
+  "recommendation": {
+   "service": "recommendation",
+   "memory_mb": 186.9,
+   "memory_limit_mb": 500.0,
+   "memory_used_pct": 37.4,
+   "memory_growth_mb_per_min": 0.11,
+   "cpu_utilization": 1.394,
+   "uptime_s": 3101.773,
+   "container_running": true
+  },
+  "shipping": {
+   "service": "shipping",
+   "memory_mb": 4.9,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 24.5,
+   "memory_growth_mb_per_min": 0.01,
+   "cpu_utilization": 0.793,
+   "uptime_s": 3161.192,
+   "container_running": true
+  },
+  "valkey-cart": {
+   "service": "valkey-cart",
+   "memory_mb": 9.4,
+   "memory_limit_mb": 20.0,
+   "memory_used_pct": 47.1,
+   "memory_growth_mb_per_min": 0.0,
+   "cpu_utilization": 0.998,
+   "uptime_s": 3162.169,
+   "container_running": true
+  },
+  "flagd": {
+   "service": "flagd",
+   "memory_mb": 50.9,
+   "memory_limit_mb": 75.0,
+   "memory_used_pct": 67.9,
+   "memory_growth_mb_per_min": 0.26,
+   "cpu_utilization": 0.273,
+   "uptime_s": 3163.3,
+   "container_running": true
+  }
+ },
+ "scenario": "valkey_memory_pressure",
+ "injected": {
+  "flags": {
+   "valkeyMemoryPressure": "on"
+  }
+ }
+}

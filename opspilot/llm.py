@@ -29,11 +29,13 @@ PROVIDERS = {
 # model id -> provider, requests-per-minute on the free tier, list price (USD per 1M tokens in/out)
 # used only to report a *list-price-equivalent* cost per task (we pay $0 on free tiers).
 MODELS: dict[str, dict] = {
-    "gemini-3.5-flash-lite": {"provider": "gemini", "rpm": 14, "price": (0.10, 0.40)},
-    "gemini-3.8-flash": {"provider": "gemini", "rpm": 9, "price": (0.30, 2.50)},
-    "openai/gpt-oss-120b": {"provider": "groq", "rpm": 25, "price": (0.15, 0.60)},
-    "openai/gpt-oss-20b": {"provider": "groq", "rpm": 25, "price": (0.075, 0.30)},
-    "qwen/qwen3.8-27b": {"provider": "groq", "rpm": 25, "price": (0.29, 0.59)},
+    # list prices (USD / 1M tokens, in/out) as published in Dec 2026 - sources in docs/adr/ADR-003-models.md
+    "gemini-3.5-flash-lite": {"provider": "gemini", "rpm": 14, "price": (0.30, 2.50)},
+    "gemini-3.1-flash-lite": {"provider": "gemini", "rpm": 14, "price": (0.25, 1.50)},
+    "gemini-3.8-flash": {"provider": "gemini", "rpm": 4, "price": (0.75, 3.75)},
+    "openai/gpt-oss-120b": {"provider": "groq", "rpm": 25, "price": (0.33, 0.71)},
+    "openai/gpt-oss-20b": {"provider": "groq", "rpm": 25, "price": (0.17, 0.36)},
+    "qwen/qwen3.8-27b": {"provider": "groq", "rpm": 25, "price": (0.80, 4.00)},
 }
 
 DEFAULT_MODEL = os.getenv("OPSPILOT_MODEL", "gemini-3.5-flash-lite")
@@ -159,7 +161,7 @@ async def chat(messages: list[dict], *, model: str = DEFAULT_MODEL, tools: Optio
         raise LLMError(f"unknown model {model}")
     url, key_env = PROVIDERS[meta["provider"]]
     key = os.getenv(key_env)
-    if not key:
+    if not key and CACHE_MODE != "replay":
         raise LLMError(f"{key_env} is not set")
     body: dict[str, Any] = {"model": model, "messages": messages, "temperature": temperature,
                             "max_tokens": max_tokens}
