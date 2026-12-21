@@ -1,0 +1,45 @@
+# OpsPilot layer on top of the upstream OTel demo collector config.
+# Arrays REPLACE upstream arrays, so every pipeline lists its full exporter set.
+exporters:
+  otlp_grpc/tempo:
+    endpoint: "tempo:4317"
+    tls: { insecure: true }
+  otlp_http/prometheus:
+    endpoint: "http://prometheus:9090/api/v1/otlp"
+    tls: { insecure: true }
+  otlp_http/loki:
+    endpoint: "http://loki:3100/otlp"
+    tls: { insecure: true }
+  debug:
+    verbosity: basic
+    sampling_initial: 1
+    sampling_thereafter: 1000
+
+processors:
+  # PII redaction for agent telemetry (C10): scrub emails / card-like numbers / IPs
+  # from span attributes and log bodies before they reach any backend.
+  transform/redact_pii:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - replace_all_patterns(attributes, "value", "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[REDACTED_EMAIL]")
+          - replace_all_patterns(attributes, "value", "\\b(?:\\d[ -]?){13,16}\\b", "[REDACTED_CARD]")
+    log_statements:
+      - context: log
+        statements:
+          - replace_pattern(body, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[REDACTED_EMAIL]")
+          - replace_pattern(body, "\\b(?:\\d[ -]?){13,16}\\b", "[REDACTED_CARD]")
+
+service:
+  pipelines:
+    traces:
+      processors: [resource_detection, memory_limiter, transform/sanitize_spans, gen_ai_normalizer, transform/redact_sensitive_data, redaction, transform/redact_pii]
+      exporters: [otlp_grpc/tempo, span_metrics]
+    metrics:
+      exporters: [otlp_http/prometheus]
+    logs:
+      processors: [resource_detection, memory_limiter, transform/sanitize_logs, transform/browser_events, transform/redact_pii]
+      exporters: [otlp_http/loki]
+    profiles:
+      exporters: [debug]

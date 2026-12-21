@@ -1,0 +1,8 @@
+.env
+*.env.local
+__pycache__/
+*.pyc
+.venv/
+data/runtime/
+results/raw/
+.pytest_cache/

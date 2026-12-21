@@ -1,0 +1,77 @@
+# OpsPilot — one command: `docker compose up -d`
+# 1) shop/        : the real system under operation (OpenTelemetry Astronomy Shop 3.2.0, Apache-2.0)
+# 2) observability: OTel Collector -> Tempo (traces) / Loki (logs) / Prometheus (metrics) -> Grafana
+# 3) opspilot     : MCP ops-tool server + LangGraph agent + UI + traffic simulator
+name: opspilot
+
+include:
+  - path: shop/compose.shop.yaml
+    env_file: shop/shop.env
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "5m", max-file: "2" }
+
+services:
+  # ---------------- observability ----------------
+  tempo:
+    image: grafana/tempo:2.9.0
+    container_name: tempo
+    command: ["-config.file=/etc/tempo.yml"]
+    user: "0"
+    volumes:
+      - ./observability/tempo/tempo.yml:/etc/tempo.yml:ro
+      - tempo-data:/var/tempo
+    deploy: { resources: { limits: { memory: 400M } } }
+    restart: unless-stopped
+    logging: *logging
+
+  loki:
+    image: grafana/loki:3.6.0
+    container_name: loki
+    command: ["-config.file=/etc/loki/loki.yml"]
+    user: "0"
+    volumes:
+      - ./observability/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki-data:/loki
+    deploy: { resources: { limits: { memory: 400M } } }
+    restart: unless-stopped
+    logging: *logging
+
+  prometheus:
+    image: quay.io/prometheus/prometheus:v3.17.0
+    container_name: prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.enable-otlp-receiver
+      - --web.enable-lifecycle
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom-data:/prometheus
+    ports: ["9090:9090"]
+    deploy: { resources: { limits: { memory: 500M } } }
+    restart: unless-stopped
+    logging: *logging
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    container_name: grafana
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_AUTH_DISABLE_LOGIN_FORM=true
+      - GF_FEATURE_TOGGLES_ENABLE=traceqlEditor
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus, loki, tempo]
+    deploy: { resources: { limits: { memory: 400M } } }
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  tempo-data:
+  loki-data:
+  prom-data:

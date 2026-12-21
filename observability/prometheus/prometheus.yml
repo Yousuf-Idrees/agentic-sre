@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+otlp:
+  promote_resource_attributes: [service.name, service.version, container.name, opspilot.version, opspilot.variant]
+  keep_identifying_resource_attributes: true
+  translation_strategy: UnderscoreEscapingWithSuffixes
+storage:
+  tsdb:
+    out_of_order_time_window: 30m
