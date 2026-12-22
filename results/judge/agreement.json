@@ -1,0 +1,21 @@
+{
+  "n_items": 60,
+  "judge_vs_human": {
+    "human_labels_yousuf": {
+      "n": 60,
+      "kappa": 0.638,
+      "raw_agreement": 0.85
+    },
+    "human_labels_omar": {
+      "n": 60,
+      "kappa": 0.669,
+      "raw_agreement": 0.883
+    }
+  },
+  "human_vs_human": {
+    "human_labels_yousuf~human_labels_omar": {
+      "n": 60,
+      "kappa": 0.566
+    }
+  }
+}
