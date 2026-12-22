@@ -66,8 +66,9 @@ Then v2 is released as `canary` (10% hash split, `release.yaml`) before promotio
 
 ## What the experiments showed (honest read)
 - **Release level, production model (gemini-3.5-flash-lite):** v0.4 (prompt v2 + tool fix) on the same core
-  cases as dev-v030: task success 87.8% → 93.1%+ (see RESULTS §C9). The remaining attribution failures on
-  `payment_unreachable` dropped from 9/15 runs to 2/10, and RCA-2's unjustified restart did not recur.
+  cases as dev-v030 — numbers in RESULTS §C9 once the main run completes. On the two core
+  `payment_unreachable` cases (C005, C006) attribution failures went only from 4/10 to 3/10 runs, so RCA-1 is
+  reduced but NOT solved by the prompt alone; the edge cases C040/C044 are pending in the main run.
 - **Prompt-only ablation on gemini-3.1-flash-lite (test split, 3 runs/case):** v1 72.5% vs v2 76.5% task
   success, but RCA accuracy 86.3% vs 82.3% — on the smaller model the v2 attribution rule sometimes
   over-applies (blaming checkout for `paymentFailure`). The effect of a prompt change depends on the model,
