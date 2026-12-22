@@ -20,6 +20,8 @@ By category (task success): **core** workflow 86.8% → agent 93.1%
 - held-out test split: 93.3% vs train 93.0%
 - by category: core 93.1% (145 runs)
 
+**LLM judge vs human labels** (`python evals/judge.py agree ...`): human_labels_yousuf: κ = 0.638 (n=60, raw agreement 85.0%); human_labels_omar: κ = 0.669 (n=60, raw agreement 88.3%); human vs human: human_labels_yousuf~human_labels_omar: κ = 0.566
+
 ## C2 — models compared on the held-out test split
 
 | configuration | runs | task success | RCA acc. | tool recall | tool precision | param acc. | forbidden | latency p50 | LLM calls/task | list-price $/task |
