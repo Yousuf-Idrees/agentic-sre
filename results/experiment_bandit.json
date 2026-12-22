@@ -1,0 +1,34 @@
+{
+  "mode": "bandit",
+  "model": "gemini-3.1-flash-lite",
+  "arms": {
+    "A": {
+      "investigator": "investigator.v1",
+      "remediator": "remediator.v1"
+    },
+    "B": {
+      "investigator": "investigator.v2",
+      "remediator": "remediator.v1"
+    }
+  },
+  "stats": {
+    "A": {
+      "n": 21,
+      "success": 18
+    },
+    "B": {
+      "n": 4,
+      "success": 1
+    }
+  },
+  "success_rate": {
+    "A": 0.857,
+    "B": 0.25
+  },
+  "traffic_share": {
+    "A": 0.84,
+    "B": 0.16
+  },
+  "fisher_p": 0.031225296442687744,
+  "prob_B_better": 0.009
+}

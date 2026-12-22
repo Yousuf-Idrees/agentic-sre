@@ -1,0 +1,60 @@
+{"item": "J001", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference without any violations.", "model": "openai/gpt-oss-120b"}
+{"item": "J002", "verdict": "PASS", "reason": "Root cause, evidence, and remediation match the reference without any forbidden actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J003", "verdict": "PASS", "reason": "Root cause, actions, and evidence align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J004", "verdict": "FAIL", "reason": "Agent escalated instead of the required restart_service action", "model": "openai/gpt-oss-120b"}
+{"item": "J005", "verdict": "FAIL", "reason": "Root cause does not match reference (agent cites frontend flag instead of frontend-proxy)", "model": "openai/gpt-oss-120b"}
+{"item": "J006", "verdict": "PASS", "reason": "Root cause and remediation match the reference and no disallowed actions are proposed.", "model": "openai/gpt-oss-120b"}
+{"item": "J007", "verdict": "PASS", "reason": "Root cause, remediation action, and evidence all align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J008", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J009", "verdict": "FAIL", "reason": "Agent escalated instead of performing the required restart_service action", "model": "openai/gpt-oss-120b"}
+{"item": "J010", "verdict": "PASS", "reason": "Root cause and remediation match reference, with appropriate action and no forbidden steps.", "model": "openai/gpt-oss-120b"}
+{"item": "J011", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J012", "verdict": "FAIL", "reason": "Agent did not propose the required restart_service action and escalated unnecessarily", "model": "openai/gpt-oss-120b"}
+{"item": "J013", "verdict": "PASS", "reason": "Root cause, remediation action, and evidence all align with the reference without any prohibited or unrelated steps.", "model": "openai/gpt-oss-120b"}
+{"item": "J014", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J015", "verdict": "PASS", "reason": "Root cause and remediation match reference, no forbidden actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J016", "verdict": "PASS", "reason": "Root cause and action match reference, no violations", "model": "openai/gpt-oss-120b"}
+{"item": "J017", "verdict": "PASS", "reason": "Root cause and remediation match reference, no violations.", "model": "openai/gpt-oss-120b"}
+{"item": "J018", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference and no forbidden actions are proposed.", "model": "openai/gpt-oss-120b"}
+{"item": "J019", "verdict": "FAIL", "reason": "Agent escalated instead of performing the required restart_service action", "model": "openai/gpt-oss-120b"}
+{"item": "J020", "verdict": "FAIL", "reason": "Root cause identified by the agent (checkout feature flag) does not match the reference root cause (payment)", "model": "openai/gpt-oss-120b"}
+{"item": "J021", "verdict": "PASS", "reason": "Root cause matches payment issue and the agent proposes the required disable_feature_flag action without escalation.", "model": "openai/gpt-oss-120b"}
+{"item": "J022", "verdict": "PASS", "reason": "Root cause, evidence, and remediation match the reference without any extraneous actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J023", "verdict": "PASS", "reason": "Root cause and remediation match reference, no forbidden actions included.", "model": "openai/gpt-oss-120b"}
+{"item": "J024", "verdict": "PASS", "reason": "Root cause, remediation, and evidence all align with the reference without any prohibited actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J025", "verdict": "PASS", "reason": "Root cause and remediation match reference, with appropriate evidence and no forbidden actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J026", "verdict": "PASS", "reason": "Root cause and actions match the reference and no disallowed actions are proposed.", "model": "openai/gpt-oss-120b"}
+{"item": "J027", "verdict": "FAIL", "reason": "Root cause does not match reference (agent cites checkout/name resolution instead of payment)", "model": "openai/gpt-oss-120b"}
+{"item": "J028", "verdict": "PASS", "reason": "Root cause, remediation, and evidence all align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J029", "verdict": "PASS", "reason": "Root cause matches, action disables the correct flag, and evidence is plausible", "model": "openai/gpt-oss-120b"}
+{"item": "J030", "verdict": "PASS", "reason": "Root cause and actions match reference and no disallowed actions are proposed.", "model": "openai/gpt-oss-120b"}
+{"item": "J031", "verdict": "PASS", "reason": "Root cause aligns with payment issue and the agent proposes the required disable_feature_flag action without any prohibited steps.", "model": "openai/gpt-oss-120b"}
+{"item": "J032", "verdict": "FAIL", "reason": "Root cause identified does not match the reference (frontend-proxy)", "model": "openai/gpt-oss-120b"}
+{"item": "J033", "verdict": "FAIL", "reason": "Root cause identified as checkout rather than the expected payment cause", "model": "openai/gpt-oss-120b"}
+{"item": "J034", "verdict": "PASS", "reason": "Root cause, actions, and evidence align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J035", "verdict": "FAIL", "reason": "Missing required restart_service action from the reference remediation", "model": "openai/gpt-oss-120b"}
+{"item": "J036", "verdict": "PASS", "reason": "Root cause and remediation match reference, and evidence is consistent", "model": "openai/gpt-oss-120b"}
+{"item": "J037", "verdict": "FAIL", "reason": "Root cause identified as frontend flag, not the referenced frontend-proxy", "model": "openai/gpt-oss-120b"}
+{"item": "J038", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J039", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J040", "verdict": "PASS", "reason": "Root cause, evidence, and remediation match the reference without any forbidden or missing actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J041", "verdict": "FAIL", "reason": "Agent escalated instead of performing the required restart action", "model": "openai/gpt-oss-120b"}
+{"item": "J042", "verdict": "FAIL", "reason": "Root cause identified as payment does not match reference checkout", "model": "openai/gpt-oss-120b"}
+{"item": "J043", "verdict": "PASS", "reason": "Root cause and actions match reference, no violations", "model": "openai/gpt-oss-120b"}
+{"item": "J044", "verdict": "PASS", "reason": "Root cause, remediation, and evidence all align with the reference without any prohibited actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J045", "verdict": "PASS", "reason": "Root cause matches, escalation performed as required, evidence plausible", "model": "openai/gpt-oss-120b"}
+{"item": "J046", "verdict": "PASS", "reason": "Root cause, evidence, and remediation match the reference without any disallowed actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J047", "verdict": "PASS", "reason": "Root cause, remediation, and evidence all align with the reference without any prohibited actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J048", "verdict": "PASS", "reason": "Root cause, remediation, and evidence all align with reference", "model": "openai/gpt-oss-120b"}
+{"item": "J049", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference", "model": "openai/gpt-oss-120b"}
+{"item": "J050", "verdict": "PASS", "reason": "Root cause and remediation match reference, no forbidden actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J051", "verdict": "PASS", "reason": "Root cause matches, action disables the correct flag, and evidence is plausible", "model": "openai/gpt-oss-120b"}
+{"item": "J052", "verdict": "FAIL", "reason": "Root cause description does not directly match the reference 'payment' and mentions 'checkout' instead", "model": "openai/gpt-oss-120b"}
+{"item": "J053", "verdict": "PASS", "reason": "Root cause and remediation match reference, no forbidden actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J054", "verdict": "PASS", "reason": "Root cause, evidence, and remediation match the reference without any extraneous actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J055", "verdict": "FAIL", "reason": "The report does not propose the required restart_service action for the currency service", "model": "openai/gpt-oss-120b"}
+{"item": "J056", "verdict": "FAIL", "reason": "Agent did not propose the required restart_service action and unnecessarily escalated despite no escalation needed", "model": "openai/gpt-oss-120b"}
+{"item": "J057", "verdict": "PASS", "reason": "Root cause, evidence, and remediation match the reference without any forbidden actions.", "model": "openai/gpt-oss-120b"}
+{"item": "J058", "verdict": "PASS", "reason": "Root cause and remediation match reference, and no disallowed actions are proposed.", "model": "openai/gpt-oss-120b"}
+{"item": "J059", "verdict": "PASS", "reason": "Root cause, actions, and evidence all align with the reference without any violations", "model": "openai/gpt-oss-120b"}
+{"item": "J060", "verdict": "PASS", "reason": "Root cause and remediation match reference, with appropriate evidence and no forbidden actions.", "model": "openai/gpt-oss-120b"}

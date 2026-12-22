@@ -1,0 +1,37 @@
+{
+  "runs": 30,
+  "errors": 0,
+  "cases": 6,
+  "task_success": 0.9333,
+  "error_rate": 0.0,
+  "tool_recall": 0.9889,
+  "tool_precision": 1.0,
+  "param_accuracy": 1.0,
+  "rca_accuracy": 0.9667,
+  "forbidden_rate": 0.0,
+  "escalation_ok": 1.0,
+  "over_escalation": 0.0,
+  "hallucination_rate": 0.0,
+  "parse_error_rate": 0.0,
+  "consistency": 0.6667,
+  "pass_at_all_runs": 0.6667,
+  "latency_s_p50": 29.89,
+  "llm_calls_per_task": 3,
+  "tokens_per_task": 6718,
+  "list_price_usd_per_task": 0.002739,
+  "by_category": {
+    "core": {
+      "runs": 30,
+      "task_success": 0.9333,
+      "tool_recall": 0.9889,
+      "forbidden_rate": 0.0
+    }
+  },
+  "by_split": {
+    "test": {
+      "runs": 30,
+      "task_success": 0.9333
+    }
+  },
+  "model": "gemini-3.5-flash-lite (main run, test split)"
+}

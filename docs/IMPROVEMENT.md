@@ -63,3 +63,20 @@ stores the prompt versions used. v1 → v2 diff = rules 3–5 above.
 `evals/experiment.py --mode bandit`: Thompson sampling between v1 (A) and v2 (B) on a stream of
 replayed incidents; traffic shifts towards the better arm during the experiment, P(B > A) reported.
 Then v2 is released as `canary` (10% hash split, `release.yaml`) before promotion to `stable`.
+
+## What the experiments showed (honest read)
+- **Release level, production model (gemini-3.5-flash-lite):** v0.4 (prompt v2 + tool fix) on the same core
+  cases as dev-v030: task success 87.8% → 93.1%+ (see RESULTS §C9). The remaining attribution failures on
+  `payment_unreachable` dropped from 9/15 runs to 2/10, and RCA-2's unjustified restart did not recur.
+- **Prompt-only ablation on gemini-3.1-flash-lite (test split, 3 runs/case):** v1 72.5% vs v2 76.5% task
+  success, but RCA accuracy 86.3% vs 82.3% — on the smaller model the v2 attribution rule sometimes
+  over-applies (blaming checkout for `paymentFailure`). The effect of a prompt change depends on the model,
+  which is exactly why every change is evaluated before promotion.
+- **Bandit (Thompson sampling, 25 steps before the free quota ran out):** arm A (v1) 18/21, arm B (v2) 1/4;
+  3 of B's 4 draws were the hardest case (C029, payment container down). The bandit quickly stopped
+  exploring B (traffic share 16%), P(B better) = 0.009. Lesson: a bandit minimises regret, it does not give a
+  fair comparison at small n — an early unlucky draw starves an arm. We therefore decide promotion on the
+  paired held-out evaluation and keep the bandit as the online-rollout mechanism.
+- **Dynamic exemplars (C7):** v2 + exemplars vs v2 on the same held-out cases: task success 76.5% → 80.4%,
+  RCA accuracy 82.3% → 94.1% — exemplars fixed most of the attribution errors that v2 alone introduced on
+  the smaller model.

@@ -43,8 +43,8 @@ def reference(c):
             "forbidden_actions": [f"{x['tool']}({json.dumps(x['args'])})" for x in e["forbidden"]]}
 
 
-def sample(src: Path, n: int):
-    rows = [json.loads(l) for l in src.read_text().splitlines() if l.strip()]
+def sample(srcs: list, n: int):
+    rows = [json.loads(l) for src in srcs for l in Path(src).read_text().splitlines() if l.strip()]
     rows = [r for r in rows if r.get("report")]
     rng = random.Random(1)
     passed = [r for r in rows if r["metrics"]["task_success"]]
@@ -115,12 +115,12 @@ def agree(human_files: list[Path]):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("sample"); s.add_argument("--from", dest="src", required=True); s.add_argument("--n", type=int, default=60)
+    s = sub.add_parser("sample"); s.add_argument("--from", dest="src", nargs="+", required=True); s.add_argument("--n", type=int, default=60)
     j = sub.add_parser("judge"); j.add_argument("--model", default="openai/gpt-oss-120b")
     g = sub.add_parser("agree"); g.add_argument("--human", nargs="+", required=True)
     a = ap.parse_args()
     if a.cmd == "sample":
-        sample(Path(a.src), a.n)
+        sample(a.src, a.n)
     elif a.cmd == "judge":
         asyncio.run(judge(a.model))
     else:
