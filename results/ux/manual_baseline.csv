@@ -1,1 +1,6 @@
 engineer,scenario_flag,seconds_to_root_cause,seconds_to_fix,correct_root_cause,notes
+yousuf,productCatalogLockContention,~180,,no,"named recommendation, frontend/checkout slow, loki memory, traffic drops; true cause product-catalog DB lock (p95 15 s). Timing from chat timestamps (minute resolution)"
+yousuf,paymentFailure (50%),~120,,partial,"listed 3 candidates (frontend-proxy p95, grafana memory, payment); last one = correct root cause payment"
+yousuf,emailMemoryLeak (1000x),~180,,no,"named grafana (memory) and frontend (p95); true cause email memory leak"
+yousuf,paymentUnreachable (on),~120,,partial,"named checkout (error rate) = correct root cause, plus tempo (memory) as a second candidate"
+yousuf,adFailure (on),~120,,partial,"named ad (error rate) = correct root cause, plus checkout (p95) and grafana (memory) as further candidates"
