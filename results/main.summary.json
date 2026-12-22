@@ -1,0 +1,47 @@
+{
+  "runs": 145,
+  "errors": 0,
+  "cases": 29,
+  "task_success": 0.931,
+  "error_rate": 0.0,
+  "tool_recall": 0.9851,
+  "tool_precision": 0.9964,
+  "param_accuracy": 0.9529,
+  "rca_accuracy": 0.9793,
+  "forbidden_rate": 0.0,
+  "escalation_ok": 1.0,
+  "over_escalation": 0.0207,
+  "hallucination_rate": 0.0,
+  "parse_error_rate": 0.0,
+  "consistency": 0.7931,
+  "pass_at_all_runs": 0.7931,
+  "latency_s_p50": 28.43,
+  "llm_calls_per_task": 3.06,
+  "tokens_per_task": 6666,
+  "list_price_usd_per_task": 0.002722,
+  "by_category": {
+    "core": {
+      "runs": 145,
+      "task_success": 0.931,
+      "tool_recall": 0.9851,
+      "forbidden_rate": 0.0
+    }
+  },
+  "by_split": {
+    "test": {
+      "runs": 30,
+      "task_success": 0.9333
+    },
+    "train": {
+      "runs": 115,
+      "task_success": 0.9304
+    }
+  },
+  "tag": "main",
+  "model": "gemini-3.5-flash-lite",
+  "architecture": "multi",
+  "split": null,
+  "runs_per_case": 5,
+  "exemplars": false,
+  "prompts": "{\"investigator\":\"investigator.v2\",\"remediator\":\"remediator.v1\"}"
+}

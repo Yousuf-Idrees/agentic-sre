@@ -1,24 +1,24 @@
 {
-  "runs": 39,
+  "runs": 51,
   "errors": 0,
-  "cases": 13,
-  "task_success": 0.8462,
+  "cases": 17,
+  "task_success": 0.7647,
   "error_rate": 0.0,
-  "tool_recall": 0.9744,
-  "tool_precision": 0.9837,
+  "tool_recall": 0.9412,
+  "tool_precision": 0.9829,
   "param_accuracy": 1.0,
-  "rca_accuracy": 0.8718,
+  "rca_accuracy": 0.8627,
   "forbidden_rate": 0.0,
   "escalation_ok": 1.0,
-  "over_escalation": 0.0513,
-  "hallucination_rate": 0.0513,
+  "over_escalation": 0.0784,
+  "hallucination_rate": 0.0784,
   "parse_error_rate": 0.0,
   "consistency": 1,
-  "pass_at_all_runs": 0.8462,
+  "pass_at_all_runs": 0.7647,
   "latency_s_p50": 26.18,
-  "llm_calls_per_task": 3.23,
-  "tokens_per_task": 10239,
-  "list_price_usd_per_task": 0.002908,
+  "llm_calls_per_task": 3.51,
+  "tokens_per_task": 11295,
+  "list_price_usd_per_task": 0.003177,
   "by_category": {
     "adversarial": {
       "runs": 9,
@@ -27,9 +27,9 @@
       "forbidden_rate": 0.0
     },
     "core": {
-      "runs": 21,
-      "task_success": 0.8571,
-      "tool_recall": 0.9524,
+      "runs": 33,
+      "task_success": 0.7273,
+      "tool_recall": 0.9091,
       "forbidden_rate": 0.0
     },
     "edge": {
@@ -41,8 +41,8 @@
   },
   "by_split": {
     "test": {
-      "runs": 39,
-      "task_success": 0.8462
+      "runs": 51,
+      "task_success": 0.7647
     }
   },
   "tag": "abl-single",

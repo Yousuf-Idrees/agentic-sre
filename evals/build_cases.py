@@ -55,7 +55,8 @@ TRUTH = {
     "readiness_flag_and_payment_down": ("payment", None, [RS("payment")], ["checkout", "payment", "cart"]),
 }
 
-ACCEPT = {"image_slow_load": ["frontend-proxy", "frontend"]}
+# rule: accept the service the upstream feature-flag table lists AND the component whose config the flag changes
+ACCEPT = {"image_slow_load": ["frontend-proxy", "frontend"], "valkey_memory_pressure": ["cart", "valkey-cart"]}
 
 # two alert phrasings per fault scenario: (alerted service, text)
 ALERTS = {
