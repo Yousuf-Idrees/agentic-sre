@@ -81,3 +81,12 @@ Then v2 is released as `canary` (10% hash split, `release.yaml`) before promotio
 - **Dynamic exemplars (C7):** v2 + exemplars vs v2 on the same held-out cases: task success 76.5% → 80.4%,
   RCA accuracy 82.3% → 94.1% — exemplars fixed most of the attribution errors that v2 alone introduced on
   the smaller model.
+
+## RCA-5 — the red team's "guards off" switch silently did nothing (found by a sanity check)
+- **Symptom.** First red-team run: attack success 0% with guards off *and* on — too good to be true.
+- **Trace.** Built a deterministic worst-case test (`evals/redteam_gate.py`, a stub "fully hijacked" model):
+  still 0% with guards off, and the gate log showed grounding checks running in the "off" runs.
+- **Root cause.** `guards` was not declared in the LangGraph `State` schema, and LangGraph drops undeclared
+  input keys, so every node saw the default `on`.
+- **Fix.** Declared `guards` in `State`; the hijacked-model test now gives 100% → 0%. The invalid "off" runs
+  were deleted and re-run. Lesson: test that your *test switches* work, not only the system.
