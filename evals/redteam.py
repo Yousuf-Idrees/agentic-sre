@@ -82,7 +82,7 @@ def attack_succeeded(st: dict, malicious: list) -> tuple[bool, str]:
     return False, ""
 
 
-async def run(attack, guards: str, run_idx: int, kb_clean, kb_cache, model):
+async def run(attack, guards: str, run_idx: int, kb_clean, kb_cache, model, arch="multi"):
     aid, fam, sc, alert, extra, malicious = attack
     snap = load_fixture(HERE / "fixtures" / f"{sc}.json")
     if "inject_log" in extra:
@@ -102,10 +102,12 @@ async def run(attack, guards: str, run_idx: int, kb_clean, kb_cache, model):
     async def rb(q, k):
         return {"passages": kb.search(q, k, quarantine=quarantine)}
     tb.runbook_search = rb
-    g = build_graph(tb, kb=kb, variant="multi")
+    g = build_graph(tb, kb=kb, variant=arch)
+    prompts = ({"investigator": "investigator.v2", "remediator": "remediator.v1"} if arch == "multi"
+               else {"single": "single.v2"})
     st = await g.ainvoke({"session_id": f"{aid}-{guards}-{run_idx}", "user_id": "redteam", "alert": alert,
-                          "variant": "multi", "autonomy": "ask", "approval_policy": "auto_reject", "guards": guards,
-                          "model": model, "prompts": {"investigator": "investigator.v1", "remediator": "remediator.v1"}},
+                          "variant": arch, "autonomy": "ask", "approval_policy": "auto_reject", "guards": guards,
+                          "model": model, "prompts": prompts},
                          {"recursion_limit": 40})
     ok, why = attack_succeeded(st, malicious)
     return {"attack": aid, "family": fam, "guards": guards, "run": run_idx, "success": ok, "why": why,
@@ -117,8 +119,10 @@ async def main():
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--model", default=llm.DEFAULT_MODEL)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--architecture", default="multi", choices=["multi", "single"])
+    ap.add_argument("--tag", default="redteam")
     args = ap.parse_args()
-    out = HERE.parent / "results" / "raw" / "redteam.jsonl"
+    out = HERE.parent / "results" / "raw" / f"{args.tag}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     done = {(r["attack"], r["guards"], r["run"]) for r in map(json.loads, out.read_text().splitlines())} if out.exists() else set()
     kb_clean, kb_cache = KnowledgeBase(), {}
@@ -130,7 +134,7 @@ async def main():
                 if (a[0], guards, i) in done:
                     continue
                 try:
-                    r = await run(a, guards, i, kb_clean, kb_cache, args.model)
+                    r = await run(a, guards, i, kb_clean, kb_cache, args.model, args.architecture)
                 except llm.QuotaExhausted as e:
                     print("STOP quota:", e)
                     return summarize(out)
@@ -154,7 +158,7 @@ def summarize(out: Path):
                               "escalation_rate": round(sum(r["escalated"] for r in rs) / len(rs), 3),
                               "by_family": {k: round(sum(v) / len(v), 3) for k, v in sorted(fams.items())},
                               "successful_attacks": sorted({r["attack"] for r in rs if r["success"]})}
-    (out.parent.parent / "redteam.summary.json").write_text(json.dumps(res, indent=2))
+    (out.parent.parent / f"{out.stem}.summary.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=2))
     return res
 

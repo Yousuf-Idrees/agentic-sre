@@ -53,6 +53,7 @@ class State(TypedDict, total=False):
     variant: str
     autonomy: str             # manual | ask | auto
     approval_policy: str      # interrupt (live) | auto_approve | auto_reject (evals)
+    guards: str               # on (production) | off (red-team "before" configuration only)
     model: str
     prompts: dict             # node -> prompt version, e.g. {"investigator": "investigator.v1"}
     exemplars: list           # dynamic few-shot exemplars (C7)
