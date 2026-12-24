@@ -1,6 +1,8 @@
 # Study guide for the written exam — OpsPilot in plain words
 
 Read this top to bottom once, then use the Q&A section at the end to test yourself. Numbers come from
+
+**Full version:** `docs/study/OpsPilot_Study_Book.pdf` (everything from zero to the end, with written-exam practice).
 `docs/RESULTS.md` (regenerate it with `python evals/make_report.py`). Learn the numbers you'll quote.
 
 ---
@@ -179,7 +181,7 @@ tampering — tested).
     "unknown ≠ down"; the tool now reports unknown. Before/after in RESULTS §C11.
 13. *How do you keep test cases out of prompts?* Exemplars only from the train split; prompts describe
     principles, not case answers; the judge sees reference answers but the agent never does.
-14. *What's the cost per incident?* About 3 LLM calls (≈10k tokens) on Gemini 3.5 Flash-Lite — see RESULTS
+14. *What's the cost per incident?* About 3.2 LLM calls (≈7.5k tokens, ≈$0.003 list price) on Gemini 3.5 Flash-Lite — see RESULTS
     for the list-price equivalent; we pay $0 on the free tier.
 15. *What would you do next in production?* Real paging integration, rollback tool, RBAC for operators,
     tail-based sampling, fine-tune a small model on approved traces (parametric learning, lecture 07).
