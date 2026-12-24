@@ -1,7 +1,7 @@
 
 ---
 
-# Part 10 — Written exam practice (with model answers)
+# Part 11 — Written exam practice (with model answers)
 
 Write answers in this shape: **claim → how it works in our project (file / mechanism) → evidence (number) →
 limitation or trade-off.** A strict examiner rewards the last part.
@@ -178,7 +178,7 @@ canary with real traffic before promoting v2; user tests with real SREs.
 
 ---
 
-# Part 11 — How the project was built (timeline)
+# Part 12 — How the project was built (timeline)
 
 | date | what happened |
 |---|---|
@@ -189,7 +189,7 @@ canary with real traffic before promoting v2; user tests with real SREs.
 
 ---
 
-# Part 12 — Glossary (one line each)
+# Part 13 — Glossary (one line each)
 
 - **Agent**: an LLM that decides its next action (tool) from observations, in a loop, toward a goal.
 - **Reflex agent**: if-condition-then-action rules, no model of the world (our triage).

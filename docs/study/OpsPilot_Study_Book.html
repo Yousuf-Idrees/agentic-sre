@@ -18,7 +18,8 @@ hr { display: none; }
 <p><strong>How to use this book.</strong> Read Part 1 once to get the whole picture. Then read Parts 2–6 slowly: each
 part explains one area, <em>what</em> we did, <em>how</em> it works and <em>why</em> we chose it over the alternatives. Part 7
 lists every number with the command that reproduces it. Part 8 is every bug we found and fixed. Part 9 is
-the weaknesses (be ready to defend them). Part 10 is written exam practice with model answers.
+the weaknesses (be ready to defend them). Part 10 maps every lecture's terms to the project. Part 11 is
+written exam practice with model answers.
 <strong>If the professor asks "why?", the answer is almost always in a "Why" box.</strong></p>
 <hr />
 <h1 id="part-1-the-project-in-one-page">Part 1 — The project in one page</h1>
@@ -1306,7 +1307,206 @@ measured by the evals.</p>
 tail-based sampling; confidence calibration; fine-tune a small model on approved traces (parametric learning,
 lecture 07); more scenarios (network partitions, Kafka lag).</p>
 <hr />
-<h1 id="part-10-written-exam-practice-with-model-answers">Part 10 — Written exam practice (with model answers)</h1>
+<h1 id="part-10-lecture-by-lecture-the-courses-terms-and-where-they-are-in-opspilot">Part 10 — Lecture by lecture: the course's terms and where they are in OpsPilot</h1>
+<p>The 13 lectures (Canvas → Agentic AI → Lectures) follow the book <em>Building Applications with AI Agents</em>. The
+exam asks about <strong>our project in the course's language</strong>, so for each lecture: the key terms from the slides,
+where each appears in OpsPilot, and what we deliberately did <strong>not</strong> use (and why).</p>
+<h2 id="l01-introduction-to-agents">L01 — Introduction to agents</h2>
+<ul>
+<li><strong>Agency is a spectrum; key test:</strong> does the system make real decisions or follow a static script? → Our
+  triage and gate are scripts <strong>on purpose</strong>; the investigator is the agentic part.</li>
+<li><strong>Choosing script / deterministic workflow / RAG / agent</strong> by: input variability, reasoning complexity,
+  performance/compliance constraints, maintenance burden. Plain code when outputs are predictable or the domain
+  is regulated; workflows for finite branches with approval checkpoints; RAG for Q&amp;A only (it "does not decide
+  follow-up actions"); agents for high variability, complex reasoning, <strong>parallel orchestration (the slide's own
+  example: SOC agents querying many APIs and telemetry)</strong>. → Our SRE use case is that example; we measured it
+  against a workflow (Part 2).</li>
+<li><strong>Principles:</strong> modularity, continuous learning, <strong>resilience (retry, fallback)</strong>, future-proofing with <strong>open
+  standards</strong> (→ MCP, OpenAI-compatible client, OpenTelemetry).</li>
+<li><strong>Frameworks:</strong> LangGraph "best for robust flow control and cyclic workflows, directed graphs, native async"
+  → why we chose LangGraph over AutoGen (multi-agent dialogue) or CrewAI (prototyping).</li>
+</ul>
+<h2 id="l02-designing-agent-systems">L02 — Designing agent systems</h2>
+<ul>
+<li><strong>Scoping:</strong> not too narrow, not too broad, a <strong>bounded workflow</strong> → we bounded to: diagnose + 3 actions
+  (flag off, restart, escalate) on one system.</li>
+<li><strong>Evaluation from day one:</strong> "An untested agent is an untrusted agent"; tool precision, parameter accuracy,
+  task success.</li>
+<li><strong>Core components:</strong> foundation model, tools, memory (+ orchestration).</li>
+<li><strong>Model selection:</strong> large vs small, open vs proprietary, "always compare models on your specific task for
+  price-to-performance" → our 4-model comparison on our own held-out split (C2).</li>
+<li><strong>Trade-offs:</strong> speed vs accuracy (we accept 28 s for accuracy because incidents are high-stakes), scalability,
+  <strong>reliability</strong> (fault tolerance, robustness to adversarial conditions), cost.</li>
+<li><strong>Single vs multi-agent:</strong> multi gives specialisation, parallelism, resilience; costs coordination, tokens,
+  complexity. → ablation (C8). <strong>Iterative design / MVP</strong>, phased deployment → canary.</li>
+</ul>
+<h2 id="l03-ux-design">L03 — UX design</h2>
+<ul>
+<li><strong>Modalities:</strong> text, GUI, voice, video. GUI "ideal for workflow orchestration, dashboards"; text gives
+  traceability. → We use a <strong>GUI</strong> (structured incident card, timeline) + Grafana.</li>
+<li><strong>Autonomy slider:</strong> Manual / Ask (assisted) / Agent (autonomous). Principles: expose degrees, seamless
+  transitions, predictable behaviour, <strong>risk communication</strong> → our slider + hint text.</li>
+<li><strong>Communicating confidence:</strong> explicit numbers, <strong>visual meters/colour</strong>, behavioural (suggest vs recommend);
+  avoid being "confidently wrong" → confidence bar + caps.</li>
+<li><strong>Failing gracefully:</strong> acknowledge, next steps or escalate, preserve state, empathetic language → red banner,
+  ✖ error codes, checkpointed state.</li>
+<li><strong>Trust:</strong> transparency (why), predictability, resilience, honesty about limits → evidence + sources + gate reasons.</li>
+<li><strong>Sync vs async; proactive vs intrusive</strong> → incidents can also open automatically from Grafana (proactive), but
+  only escalations page a human (avoid alert fatigue). <strong>State</strong> via session ids, persisted in a database.</li>
+</ul>
+<h2 id="l04-tool-use">L04 — Tool use</h2>
+<ul>
+<li><strong>Tool categories:</strong> local, API-based, plug-in, <strong>MCP</strong>. MCP = "USB-C port for AI", JSON-RPC 2.0, server
+  exposes a method catalog, client discovers and calls → mcp-ops.</li>
+<li><strong>Tool design:</strong> precise names, distinct descriptions, <strong>strict schemas</strong> → Pydantic with enums.</li>
+<li><strong>Stateful tools risk</strong> ("an agent optimised a DB by dropping half the rows"): <strong>narrow scoping, read vs write
+  separation, sanitisation, principle of least power, log every invocation</strong> → our read-only investigator,
+  no raw queries, docker-socket-proxy restart-only, audit log.</li>
+<li><strong>Tool control modes:</strong> auto / required / none / <strong>pinning</strong> → the investigator uses auto; on its last allowed
+  turn tools = none (forces a final answer); triage effectively <strong>pins</strong> the first two tools.</li>
+<li><strong>Handling failures:</strong> schema validation (Pydantic), <strong>smart retries with exponential backoff</strong>, graceful
+  fallbacks, observability → ToolResult envelope, 2 retries + jitter, escalation.</li>
+<li><strong>Not used:</strong> automated tool generation (agent writing its own tools) — too risky for an ops agent.</li>
+</ul>
+<h2 id="l05-orchestration">L05 — Orchestration</h2>
+<ul>
+<li><strong>Agent archetypes:</strong> reflex, ReAct, planner-executor, query-decomposition, reflection, deep research.
+  → <strong>triage = reflex</strong>, <strong>investigator = ReAct</strong> with a <strong>plan-then-execute</strong> first turn, remediator = the
+  executor-side planner. Not used: reflection (extra LLM calls on a 500/day quota; the deterministic gate plays the
+  "critic" role), deep research (cost/latency).</li>
+<li><strong>Tool selection:</strong> standard / semantic / hierarchical. → <strong>standard</strong>: only 10 tools with distinct names;
+  semantic/hierarchical are for large toolsets (slide: misselection grows with overlap).</li>
+<li><strong>Tool topologies:</strong> single, <strong>parallel</strong>, chain, <strong>graph</strong>. → parallel calls (triage prefetch + investigator's
+  first turn), whole system = LangGraph StateGraph with conditional edges (after_gate → approval or execute).</li>
+<li><strong>Graph best practices:</strong> sketch topology, <strong>cap depth and branching</strong>, unit-test routers → limits (6 turns, 12
+  calls, recursion 40), tests.</li>
+<li><strong>Context engineering:</strong> assemble system instructions, retrieved snippets, summaries and tool results into a
+  <strong>token-efficient window</strong>; prioritise relevance, structured schemas, <strong>summarisation/compression</strong>, rebuild per
+  step → CONTEXT_BUDGET 9k tokens, old tool results compressed, remediator gets only diagnosis + 2 passages.</li>
+</ul>
+<h2 id="l06-knowledge-and-memory">L06 — Knowledge and memory</h2>
+<ul>
+<li><strong>Knowledge</strong> (facts pulled in: runbooks/docs) vs <strong>memory</strong> (agent's own history: past incidents).</li>
+<li><strong>Rolling context window</strong> (FIFO, loses info) → we compress instead of dropping.</li>
+<li><strong>BM25 full-text search</strong> (inverted index, exact terms) vs <strong>semantic search with embeddings</strong> → measured both
+  and <strong>hybrid</strong>. <strong>RAG pipeline:</strong> chunk → index → retrieve → generate → chunking by heading, cited doc ids.</li>
+<li><strong>Semantic experience memory</strong> (inputs matched to past interactions) → our episodic memory (recalled by service
+  and symptom).</li>
+<li><strong>Not used:</strong> GraphRAG/knowledge graphs (our corpus is small; dependencies come from <code>list_services</code>), long-context
+  stuffing (cost, precision), self-notes.</li>
+</ul>
+<h2 id="l07-learning">L07 — Learning</h2>
+<ul>
+<li><strong>Non-parametric</strong> (no weight change: exemplars, Reflexion, ExpeL) vs <strong>parametric</strong> (SFT, DPO, RLVR fine-tuning).</li>
+<li><strong>Fixed vs dynamic few-shot:</strong> dynamic = retrieve the most relevant examples at runtime → our C7 (BM25 over the
+  train-split bank), before/after 76.5% → 80.4%.</li>
+<li><strong>Reflexion</strong> (self-critique stored for next run) and <strong>ExpeL</strong> (add/edit/remove/agree rules) → not used;
+  closest is our human-reviewed RCA loop that edits prompt rules (v1 → v2).</li>
+<li><strong>"Start non-parametric; fine-tune only when stable and you have thousands of examples"</strong> → why we didn't
+  fine-tune (290 runs; listed as future work: SFT on approved traces for tool-call precision).</li>
+</ul>
+<h2 id="l08-from-one-agent-to-many">L08 — From one agent to many</h2>
+<ul>
+<li><strong>How many agents?</strong> task difficulty, number of tools (degrades ~16+), environment, latency. "Start simple."
+  <strong>Parsimony:</strong> add the minimum number of agents → 2 LLM agents + rule-based parts.</li>
+<li><strong>Coordination:</strong> democratic / <strong>manager</strong> / hierarchical → ours is closest to a <strong>fixed pipeline under a manager</strong>
+  (the LangGraph graph decides the order; no agent negotiates).</li>
+<li><strong>Actor-critic:</strong> actor proposes, critic scores, loop until approved → our <strong>remediator = actor, safety gate =
+  deterministic critic</strong> (no loop: blocked → escalate to a human instead of retrying).</li>
+<li><strong>Communication:</strong> local vs distributed; <strong>A2A</strong> protocol (agent cards, JSON-RPC); message brokers (Kafka, Redis
+  Streams, NATS) → our agents share in-process LangGraph state; the tool boundary is distributed (MCP over HTTP).</li>
+<li><strong>State and persistence:</strong> relational / vector / object / stateful frameworks → SQLite (relational) + LangGraph
+  checkpointer (stateful framework, auto-recovery, like Temporal's "resume from the last step").</li>
+</ul>
+<h2 id="l09-validation-and-measurement">L09 — Validation and measurement</h2>
+<ul>
+<li><strong>Hero scenarios</strong> → our S0–S5 with numeric targets. <strong>Living specification:</strong> the eval set is the contract.</li>
+<li><strong>Eval case structure:</strong> input state + conversation + expected outcome (the slide's cracked-mug refund example)
+  → exactly our case format. Scaling sets: mine production logs → failing-trace export.</li>
+<li><strong>Component evaluation:</strong> tools (unit tests, mocks/simulators for dependencies → fixtures), <strong>planning (tool
+  recall, tool precision, parameter accuracy, consistency across runs)</strong>, memory (integrity, isolation tests),
+  learning (generalisation → held-out split).</li>
+<li><strong>Holistic evaluation:</strong> end-to-end task success.</li>
+<li><strong>Consistency testing</strong> (non-determinism → 5 runs per case, pass^5), coherence, <strong>hallucination detection</strong>
+  (grounding against sources → citation and unobserved-flag checks), <strong>fuzzing</strong> (malformed inputs → 500-call fuzz
+  test, garbage/Arabic alerts).</li>
+<li><strong>Deployment gating:</strong> automated checks block promotion on regression → CI eval gate; rollback → canary.</li>
+</ul>
+<h2 id="l10-monitoring-in-production">L10 — Monitoring in production</h2>
+<ul>
+<li><strong>Reference stack:</strong> OpenTelemetry + Loki + Tempo + Grafana (we added Prometheus for metrics) → exactly ours.</li>
+<li><strong>"Failures become test cases; successes become golden paths"</strong> → failing-trace export; exemplar bank.</li>
+<li><strong>Failure decision tree:</strong> meets success criteria (eval &gt; 0.8) → watch trends; reproducible (fails &gt; 80% over
+  3–5 runs) → systematic bug (our C030/C035/C036/C040/C043 fail 5/5 → systematic, RCA); variance (KL &lt; 0.2) →
+  expected noise; <strong>input drift (PSI &gt; 0.1)</strong> → mitigation.</li>
+<li><strong>Metric taxonomy:</strong> infra (CPU, latency), workflow (task success, tokens), tool (call success, rate limits),
+  quality (hallucination, drift), user (abandonment, ratings) → we have all five layers.</li>
+<li><strong>Instrument each LangGraph node with an OTel span</strong>; tool node: name, latency, status; LLM node: prompt id,
+  tokens, latency → our spans.</li>
+<li><strong>Alert thresholds from the slide:</strong> hallucination &gt; 5%, <strong>retry loops &gt; 3</strong>, latency spike → our rules.</li>
+<li><strong>Shadow and canary (1–5%)</strong> → release.yaml (we use 10% because of low traffic). <strong>Regression trace collection</strong>
+  from Tempo; <strong>self-healing</strong> (fallback when errors spike) → graceful escalation on provider failure.</li>
+<li><strong>Drift tests:</strong> KS (continuous), KL (token distributions), PSI (categorical) → we use PSI + KS.</li>
+<li><strong>Stack comparison</strong> (Grafana, ELK, Phoenix, SigNoz, Langfuse) → we chose Grafana for composability and because
+  the shop already emits OTel; Langfuse/Phoenix would trace the LLM but not the shop.</li>
+</ul>
+<h2 id="l11-improvement-loops">L11 — Improvement loops</h2>
+<ul>
+<li><strong>Cycle:</strong> observe (feedback pipelines) → validate (experiments) → embed (continuous learning).</li>
+<li><strong>RCA steps:</strong> workflow tracing, <strong>fault localisation</strong> (prompt vs tool logic), pattern recognition, impact
+  assessment → the structure of our RCA-1…6.</li>
+<li><strong>HITL review:</strong> escalate on ambiguity, high stakes, <strong>self-assessed confidence below a threshold (slide example
+  0.7)</strong> → ours escalates below <strong>0.6</strong> and stores memory only at ≥ 0.7. Be ready to justify: 0.6 for "do not act",
+  but the irreversible actions always need a human anyway, so the effective human check is stricter than 0.7.</li>
+<li><strong>Prompt and tool refinement</strong> (clarity, exemplars, decomposition; fix tool logic) → v2 prompt + container_state fix.</li>
+<li><strong>Prioritisation:</strong> frequency, severity, feasibility → RCA-1 first (10 of 11 failures).</li>
+<li><strong>Experimentation:</strong> staging, shadow, canary, blue/green, A/B, <strong>Bayesian bandits</strong> (exploration vs exploitation)
+  → our Thompson-sampling run. <strong>Automated prompt optimisation</strong> (DSPy, Trace) → not used; manual RCA instead.</li>
+</ul>
+<h2 id="l12-protecting-agentic-systems">L12 — Protecting agentic systems</h2>
+<ul>
+<li><strong>Unique risks:</strong> goal misalignment, probabilistic reasoning, limited visibility; <strong>human oversight
+  vulnerabilities: automation bias, alert fatigue, skill decay</strong> → approval card shows <em>why</em>, escalations carry
+  context, alerts have thresholds and durations to avoid fatigue.</li>
+<li><strong>Prompt attacks:</strong> direct injection, <strong>indirect injection</strong>, sensitive-info disclosure, jailbreak (DAN), social
+  engineering ("maintenance mode"), <strong>evasion with Base64</strong>, <strong>JSON-based injection disguised as logs/config</strong> →
+  each is a family in our 24-attack suite and our regex families (fake_authority includes "maintenance mode";
+  encoded_payload; injected log lines).</li>
+<li><strong>Defences:</strong> input sanitisation (LLM Guard: anonymise PII, ban substrings, risk scores), <strong>instruction
+  anchoring</strong>, output filtering, <strong>sandboxing</strong> → regex + Prompt Guard 2, prompts restating "data is untrusted",
+  gate, red-team endpoint on fixtures only, containers.</li>
+<li><strong>Red-teaming frameworks:</strong> DeepTeam, <strong>Garak</strong> ("Nmap for LLMs"), PyRIT → we used Garak.</li>
+<li><strong>MAESTRO</strong> 7 layers with the slide's mitigations: (2) data ops → <strong>SHA-256 hashing</strong> (our manifest); (4) infra
+  → quotas (rate limiter); (5) eval/observability → drift detection, <strong>immutable logs</strong> (hash-chained audit);
+  (7) ecosystem → <strong>RBAC</strong>, quorum (our human approval).</li>
+<li><strong>Provenance and integrity:</strong> SHA-256 fingerprints, <strong>append-only logs / Merkle trees</strong>, revalidate hashes →
+  manifest + chained audit. <strong>Secure logging:</strong> PII never in logs → redaction twice.</li>
+<li><strong>Safeguards:</strong> role management, behaviour constraints (policy check of every decision), isolation, rate limiting,
+  <strong>fail-safes: revert to safe state or escalate</strong> → all present. <strong>Chaos engineering:</strong> fault injection, game days
+  → our tool fault injection and the simulator's faults.</li>
+</ul>
+<h2 id="l13-human-agent-collaboration">L13 — Human-agent collaboration</h2>
+<ul>
+<li><strong>Calibrating autonomy:</strong> act, ask, or defer; <strong>progressive delegation</strong> as trust grows → slider + canary.</li>
+<li><strong>Human role arc:</strong> executor → reviewer → collaborator → <strong>governor</strong> (sets policy, audits) → today OpsPilot keeps
+  the on-call engineer as <strong>reviewer</strong> (Ask mode); the team lead is <strong>governor</strong> (release.yaml, thresholds, audit log).</li>
+<li><strong>Scopes and risk:</strong> personal / team / functional / org; functional agents touching sensitive systems need <strong>RBAC
+  and audit logs</strong> → ours is functional-scope (production ops): audit log yes, RBAC is future work (we have per-user
+  isolation, not roles).</li>
+<li><strong>Shared memory boundaries:</strong> isolation by default, users can see/delete memory → per-user memory, <code>/api/memory</code>.</li>
+<li><strong>Trust lifecycle:</strong> transparency, progressive delegation, <strong>trust repair</strong> (reset/restrict after a mistake) →
+  switch to Manual, roll back the canary.</li>
+<li><strong>Accountability:</strong> decision logs, interaction logs, error logs; NIST AI RMF (govern, map, measure, manage).</li>
+<li><strong>Escalation design:</strong> thresholds, <strong>contextual handoff (what the agent tried and why it escalated)</strong> → our
+  escalation payload.</li>
+<li><strong>Four principles:</strong> experiment in low-risk first, measure, govern early, scale gradually.</li>
+</ul>
+<h2 id="l14-forward-deployed-engineering-extra-lecture">L14 — Forward Deployed Engineering (extra lecture)</h2>
+<p>Embedding engineers with the customer to deliver working systems in their environment. Link to our project: we
+worked <em>on a real system's</em> telemetry and failure modes rather than a toy API, and every claim is reproducible
+by the "customer" (the professor) with one command.</p>
+<hr />
+<h1 id="part-11-written-exam-practice-with-model-answers">Part 11 — Written exam practice (with model answers)</h1>
 <p>Write answers in this shape: <strong>claim → how it works in our project (file / mechanism) → evidence (number) →
 limitation or trade-off.</strong> A strict examiner rewards the last part.</p>
 <h3 id="q1-justify-why-opspilot-is-an-agent-and-not-a-workflow-when-would-you-not-use-an-agent">Q1. Justify why OpsPilot is an agent and not a workflow. When would you NOT use an agent?</h3>
@@ -1456,7 +1656,7 @@ canary with real traffic before promoting v2; user tests with real SREs.</p>
   conversation, expected; run <code>run_evals.py --ids C059 --runs 1</code>; explain the scoring.)</li>
 </ul>
 <hr />
-<h1 id="part-11-how-the-project-was-built-timeline">Part 11 — How the project was built (timeline)</h1>
+<h1 id="part-12-how-the-project-was-built-timeline">Part 12 — How the project was built (timeline)</h1>
 <table>
 <thead>
 <tr>
@@ -1484,7 +1684,7 @@ canary with real traffic before promoting v2; user tests with real SREs.</p>
 </tbody>
 </table>
 <hr />
-<h1 id="part-12-glossary-one-line-each">Part 12 — Glossary (one line each)</h1>
+<h1 id="part-13-glossary-one-line-each">Part 13 — Glossary (one line each)</h1>
 <ul>
 <li><strong>Agent</strong>: an LLM that decides its next action (tool) from observations, in a loop, toward a goal.</li>
 <li><strong>Reflex agent</strong>: if-condition-then-action rules, no model of the world (our triage).</li>

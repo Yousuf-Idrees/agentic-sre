@@ -6,7 +6,8 @@
 **How to use this book.** Read Part 1 once to get the whole picture. Then read Parts 2–6 slowly: each
 part explains one area, *what* we did, *how* it works and *why* we chose it over the alternatives. Part 7
 lists every number with the command that reproduces it. Part 8 is every bug we found and fixed. Part 9 is
-the weaknesses (be ready to defend them). Part 10 is written exam practice with model answers.
+the weaknesses (be ready to defend them). Part 10 maps every lecture's terms to the project. Part 11 is
+written exam practice with model answers.
 **If the professor asks "why?", the answer is almost always in a "Why" box.**
 
 ---
