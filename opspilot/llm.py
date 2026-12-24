@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import random
 import os
 import re
@@ -63,6 +64,28 @@ def _fuzzy_keys(model: str, node: str, messages: list) -> tuple[str, str]:
     user = next((m.get("content") or "" for m in messages if m.get("role") == "user"), "")
     depth = sum(1 for m in messages if m.get("role") in ("assistant", "tool"))
     return f"{model}|{node}|{depth}|{hashlib.sha256(user.encode()).hexdigest()[:12]}", f"{model}|{node}|{depth}"
+
+
+_WORD = re.compile(r"[A-Za-z][A-Za-z0-9_-]{3,}")
+
+
+def _nearest(cands: list, messages: list, top: int = 3) -> list:
+    """Last-resort replay match (only node + turn depth agree). Recorded inputs are not stored, so rank the
+    recorded *outputs* by word overlap with the current context (alert, evidence, active flags) and sample
+    from the best few. Without this a remediator call could replay a fix for a different incident; the
+    safety gate blocks such proposals as ungrounded, but the simulator then shows mostly escalations."""
+    if not cands:
+        return []
+    ctx = set(w.lower() for m in messages[1:] for w in _WORD.findall(str(m.get("content") or "")))
+    bags = [set(w.lower() for w in _WORD.findall(json.dumps(r["message"]))) for r in cands]
+    df: dict = {}
+    for b in bags:
+        for w in b:
+            df[w] = df.get(w, 0) + 1
+    n = len(cands)  # IDF weighting: flag and service names count, generic words ("service", "reason") don't
+    score = [sum(math.log((n + 1) / df[w]) for w in (ctx & b)) for b in bags]
+    order = sorted(range(n), key=lambda i: -score[i])
+    return [cands[i] for i in order[:top]]
 
 
 def _cache_load() -> dict:
@@ -177,7 +200,7 @@ async def chat(messages: list[dict], *, model: str = DEFAULT_MODEL, tools: Optio
     if CACHE_MODE == "replay":
         f1, f2 = _fuzzy_keys(model, node, messages)
         cache = _cache_load()
-        hits = cache.get(ckey) or cache.get(f1) or cache.get(f2)
+        hits = cache.get(ckey) or cache.get(f1) or _nearest(cache.get(f2) or [], messages)
         with telemetry.span(f"chat {model}", {"gen_ai.system": meta["provider"], "gen_ai.request.model": model,
                                               "gen_ai.operation.name": "chat", "agent.node": node,
                                               "prompt.version": prompt_version, "llm.replay": True}) as sp:

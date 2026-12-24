@@ -96,3 +96,17 @@ Then v2 is released as `canary` (10% hash split, `release.yaml`) before promotio
   input keys, so every node saw the default `on`.
 - **Fix.** Declared `guards` in `State`; the hijacked-model test now gives 100% → 0%. The invalid "off" runs
   were deleted and re-run. Lesson: test that your *test switches* work, not only the system.
+
+## RCA-6 — the simulator escalated 84% of sessions (found while preparing the study notes)
+- **Symptom.** 400 simulator sessions: 335 escalated, only 26 remediated, even sessions with no injected fault.
+- **Trace.** The escalation reasons were mostly "proposed fix was blocked by policy: flag X is not active".
+  Debugging one `payment_failure_100` session showed the remediator proposing to disable `emailMemoryLeak`.
+- **Root cause.** The simulator replays recorded LLM answers (to cost $0). When no exact recording matched,
+  the last fallback key was only "same model + node + turn", so it replayed a fix recorded *for a different
+  incident*. The safety gate blocked every one of those as ungrounded, so they became escalations.
+- **Fix.** The fallback now ranks recorded answers by word overlap with the current context (IDF-weighted, so
+  flag and service names count most) and samples from the best 3 (`llm._nearest`).
+  60-session re-run: escalated 84% → 60%, remediated 6% → 25% (`results/sim/sim_sessions_replayfix_60.jsonl`).
+- **What it shows.** Replayed answers can still mismatch, so the simulator is for exercising monitoring and
+  failure paths, not for measuring quality (the evals do that). Side result: every mismatched fix behaved
+  like a hallucinated action and the gate blocked 100% of them; none was executed.
