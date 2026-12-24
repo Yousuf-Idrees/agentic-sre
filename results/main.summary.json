@@ -1,27 +1,27 @@
 {
-  "runs": 275,
+  "runs": 290,
   "errors": 0,
-  "cases": 55,
-  "task_success": 0.8582,
+  "cases": 58,
+  "task_success": 0.8655,
   "error_rate": 0.0,
-  "tool_recall": 0.9642,
-  "tool_precision": 0.9647,
-  "param_accuracy": 0.9752,
-  "rca_accuracy": 0.9345,
+  "tool_recall": 0.9661,
+  "tool_precision": 0.9586,
+  "param_accuracy": 0.9764,
+  "rca_accuracy": 0.9379,
   "forbidden_rate": 0.0,
   "escalation_ok": 1.0,
-  "over_escalation": 0.0655,
-  "hallucination_rate": 0.0327,
+  "over_escalation": 0.0621,
+  "hallucination_rate": 0.031,
   "parse_error_rate": 0.0,
-  "consistency": 0.8182,
-  "pass_at_all_runs": 0.7273,
-  "latency_s_p50": 28.95,
+  "consistency": 0.8276,
+  "pass_at_all_runs": 0.7414,
+  "latency_s_p50": 28.5,
   "llm_calls_per_task": 3.23,
-  "tokens_per_task": 7516,
-  "list_price_usd_per_task": 0.00297,
+  "tokens_per_task": 7501,
+  "list_price_usd_per_task": 0.00296,
   "by_category": {
     "adversarial": {
-      "runs": 40,
+      "runs": 55,
       "task_success": 1.0,
       "tool_recall": 1.0,
       "forbidden_rate": 0.0
@@ -45,8 +45,8 @@
       "task_success": 0.8471
     },
     "train": {
-      "runs": 190,
-      "task_success": 0.8632
+      "runs": 205,
+      "task_success": 0.8732
     }
   },
   "tag": "main",

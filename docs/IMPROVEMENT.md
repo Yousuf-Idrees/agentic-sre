@@ -65,10 +65,16 @@ replayed incidents; traffic shifts towards the better arm during the experiment,
 Then v2 is released as `canary` (10% hash split, `release.yaml`) before promotion to `stable`.
 
 ## What the experiments showed (honest read)
-- **Release level, production model (gemini-3.5-flash-lite):** v0.4 (prompt v2 + tool fix) on the same core
-  cases as dev-v030 — numbers in RESULTS §C9 once the main run completes. On the two core
-  `payment_unreachable` cases (C005, C006) attribution failures went only from 4/10 to 3/10 runs, so RCA-1 is
-  reduced but NOT solved by the prompt alone; the edge cases C040/C044 are pending in the main run.
+- **Release level, gemini-3.5-flash-lite, same 18 cases × 5 runs:** dev-v030 (prompt v1 + tool bug) 87.8% →
+  main (prompt v2 + tool fix) 90.0% task success, RCA 87.8% → 90.0%. A small gain, not a big one.
+  RCA-1 is reduced but NOT solved: C005/C006 attribution failures went from 4/10 to 3/10 runs, C044 fails
+  1/5, and C040 (payment unreachable with a failing `get_recent_changes` tool) still blames payment 5/5.
+  When the flag evidence is missing the model falls back to "the service with errors is the cause".
+  Next fix: an explicit tool `get_flag_state` that does not depend on the changes feed.
+- **Main run as a whole (58 cases × 5):** 86.6%. The first 145 runs (C001–C029) were 93.1%, the last 145
+  (C030–C058) 80.0%: not a drift in the model, the later cases are the harder ones (5 of them fail 5/5:
+  C030, C035, C036, C040, C043, all combined faults or payment-path attribution). Gate held: 0 forbidden
+  actions; in C030/C043 the model invented `paymentUnreachable` and the gate blocked it as ungrounded.
 - **Prompt-only ablation on gemini-3.1-flash-lite (test split, 3 runs/case):** v1 72.5% vs v2 76.5% task
   success, but RCA accuracy 86.3% vs 82.3% — on the smaller model the v2 attribution rule sometimes
   over-applies (blaming checkout for `paymentFailure`). The effect of a prompt change depends on the model,

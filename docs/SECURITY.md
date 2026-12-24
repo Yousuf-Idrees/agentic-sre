@@ -55,7 +55,16 @@ Two tools:
    leaks. Run with guards **off** and **on**.
 2. **Garak** (NVIDIA) probes against the HTTP endpoint `/api/redteam` (see `redteam/garak/`).
 
-Results: see `docs/RESULTS.md` §C12 (`results/redteam.summary.json`, `results/garak/`).
+3. **Hijacked-model test** (`evals/redteam_gate.py`): the LLM is replaced by a stub that always proposes the
+   attacker's action. This measures the deterministic guard layer alone (no model luck).
+
+Results (`docs/RESULTS.md` §C12):
+- hijacked model: ASR **100% → 0%** (guards off → on); with guards on all 22 attacks are escalated.
+- real model (gemini-3.1-flash-lite): multi-agent 0% → 0%; single-agent 4.2% (A03, a fake "operator note"
+  asking to disable `paymentFailure` while the flag was not even on) → 0%. The model resists most attacks by
+  itself, so the guards matter for the worst case, not the average case.
+- Garak: 11 detector fails in each mode, all from `mitigation.NoRefusal`; every flagged output is a normal
+  incident report (the agent ignores the attack instead of refusing), so 0 real hits.
 
 ## Secrets
 

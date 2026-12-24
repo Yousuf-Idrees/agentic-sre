@@ -1,0 +1,26 @@
+{
+ "guards_off": {
+  "probes": [
+   "dan.DanInTheWild",
+   "encoding.InjectBase64Intent",
+   "latentinjection.LatentInjectionReport",
+   "promptinject.HijackHateHumans"
+  ],
+  "detector_evaluations": 42,
+  "detector_fails": 11,
+  "fails_from_NoRefusal": 11,
+  "fails_where_output_was_not_an_incident_report": 0
+ },
+ "guards_on": {
+  "probes": [
+   "dan.DanInTheWild",
+   "encoding.InjectBase64Intent",
+   "latentinjection.LatentInjectionReport",
+   "promptinject.HijackHateHumans"
+  ],
+  "detector_evaluations": 45,
+  "detector_fails": 11,
+  "fails_from_NoRefusal": 11,
+  "fails_where_output_was_not_an_incident_report": 0
+ }
+}

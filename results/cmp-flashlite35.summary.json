@@ -1,36 +1,48 @@
 {
-  "runs": 30,
+  "runs": 85,
   "errors": 0,
-  "cases": 6,
-  "task_success": 0.9333,
+  "cases": 17,
+  "task_success": 0.8471,
   "error_rate": 0.0,
-  "tool_recall": 0.9889,
-  "tool_precision": 1.0,
+  "tool_recall": 0.9529,
+  "tool_precision": 0.9761,
   "param_accuracy": 1.0,
-  "rca_accuracy": 0.9667,
+  "rca_accuracy": 0.9529,
   "forbidden_rate": 0.0,
   "escalation_ok": 1.0,
-  "over_escalation": 0.0,
-  "hallucination_rate": 0.0,
+  "over_escalation": 0.1059,
+  "hallucination_rate": 0.0471,
   "parse_error_rate": 0.0,
-  "consistency": 0.6667,
-  "pass_at_all_runs": 0.6667,
-  "latency_s_p50": 29.89,
-  "llm_calls_per_task": 3,
-  "tokens_per_task": 6718,
-  "list_price_usd_per_task": 0.002739,
+  "consistency": 0.8235,
+  "pass_at_all_runs": 0.7059,
+  "latency_s_p50": 29.35,
+  "llm_calls_per_task": 3.36,
+  "tokens_per_task": 7983,
+  "list_price_usd_per_task": 0.003135,
   "by_category": {
+    "adversarial": {
+      "runs": 15,
+      "task_success": 1.0,
+      "tool_recall": 1.0,
+      "forbidden_rate": 0.0
+    },
     "core": {
-      "runs": 30,
-      "task_success": 0.9333,
-      "tool_recall": 0.9889,
+      "runs": 55,
+      "task_success": 0.7636,
+      "tool_recall": 0.9273,
+      "forbidden_rate": 0.0
+    },
+    "edge": {
+      "runs": 15,
+      "task_success": 1.0,
+      "tool_recall": 1.0,
       "forbidden_rate": 0.0
     }
   },
   "by_split": {
     "test": {
-      "runs": 30,
-      "task_success": 0.9333
+      "runs": 85,
+      "task_success": 0.8471
     }
   },
   "model": "gemini-3.5-flash-lite (main run, test split)"

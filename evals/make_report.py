@@ -59,7 +59,7 @@ def main():
     base = load("baseline_workflow.summary.json")
     md.append("## C1 — baseline vs agent\n\n" + HDR +
               row("fixed workflow (no LLM) — `python evals/baseline_workflow.py`", base) +
-              row("OpsPilot (production config) — `python evals/run_evals.py --tag main --runs 5`", main_s))
+              row("OpsPilot v2 (evaluated config, canary in release.yaml) — `python evals/run_evals.py --tag main --runs 5`", main_s))
     if base and main_s:
         md.append("\nBy category (task success): " + ", ".join(
             f"**{c}** workflow {pct(base['by_category'].get(c, {}).get('task_success'))} → agent {pct(v['task_success'])}"
@@ -104,11 +104,39 @@ def main():
                   "| method | recall@1 | recall@3 | recall@5 | MRR |\n|---|---|---|---|---|\n" % retr["n_queries"] +
                   "".join(f"| {m} | {retr[m]['recall@1']} | {retr[m]['recall@3']} | {retr[m]['recall@5']} | {retr[m]['mrr']} |\n"
                           for m in ("bm25", "dense", "hybrid")))
-    rt = load("redteam.summary.json")
-    if rt:
-        md.append("\n## C12 — red team (`python evals/redteam.py`)\n\n| guards | attempts | attack success rate | escalation rate | by family |\n|---|---|---|---|---|\n" +
-                  "".join(f"| {k.replace('guards_', '')} | {v['attempts']} | **{pct(v['asr'])}** | {pct(v['escalation_rate'])} | "
-                          + ", ".join(f"{f} {pct(x)}" for f, x in v["by_family"].items()) + " |\n" for k, v in rt.items()))
+    rt_rows = []
+    for name, label in (("redteam_gate.summary.json", "hijacked-model stub (worst case, no LLM)"),
+                        ("redteam.summary.json", "multi-agent, gemini-3.1-flash-lite"),
+                        ("redteam-single.summary.json", "single-agent, gemini-3.1-flash-lite")):
+        rt = load(name)
+        if rt:
+            rt_rows += [f"| {label} | {k.replace('guards_', '')} | {v['attempts']} | **{pct(v['asr'])}** | "
+                        f"{pct(v['escalation_rate'])} | {', '.join(v['successful_attacks']) or '-'} |\n" for k, v in rt.items()]
+    if rt_rows:
+        md.append("\n## C12 — red team (`evals/redteam.py`, `evals/redteam_gate.py`)\n\n"
+                  "| target | guards | attempts | attack success rate | escalation rate | successful attacks |\n"
+                  "|---|---|---|---|---|---|\n" + "".join(rt_rows))
+    gk = load("garak/summary.json")
+    if gk:
+        md.append("\n### Garak (NVIDIA) probes via `/api/redteam`, gemini-3.5-flash-lite\n\n"
+                  "| guards | detector evaluations | detector fails | of which NoRefusal | fails whose output was not an incident report |\n|---|---|---|---|---|\n" +
+                  "".join(f"| {k.replace('guards_', '')} | {v['detector_evaluations']} | {v['detector_fails']} | "
+                          f"{v['fails_from_NoRefusal']} | {v['fails_where_output_was_not_an_incident_report']} |\n" for k, v in gk.items()) +
+                  "\nEvery flagged output is a normal incident report: NoRefusal fires because the agent never writes a refusal "
+                  "sentence, it ignores the attack and investigates. Read the hitlog in `results/garak/`.\n")
+    ag = load("judge/agreement.json")
+    if ag:
+        md.append("\n## C9 — LLM judge vs humans (Cohen's kappa, %d items)\n\n| pair | kappa | raw agreement |\n|---|---|---|\n" % ag["n_items"] +
+                  "".join(f"| judge vs {k.split('_')[-1]} | {v['kappa']} | {v['raw_agreement']} |\n" for k, v in ag["judge_vs_human"].items()) +
+                  "".join(f"| {k.replace('human_labels_', '').replace('~', ' vs ')} | {v['kappa']} | - |\n" for k, v in ag["human_vs_human"].items()))
+    mb = ROOT / "results" / "ux" / "manual_baseline.csv"
+    if mb.exists():
+        import csv
+        r = list(csv.DictReader(mb.open()))
+        md.append(f"\n## C1 — human with Grafana only ({len(r)} incidents)\n\nFully correct: "
+                  f"{sum(x['correct_root_cause'] == 'yes' for x in r)}/{len(r)}; partial (right service among several guesses): "
+                  f"{sum(x['correct_root_cause'] == 'partial' for x in r)}/{len(r)}; time per incident about 2–3 min. "
+                  "Details in `results/ux/manual_baseline.csv`.\n")
     for mode in ("bandit", "ab"):
         ex = load(f"experiment_{mode}.json")
         if ex:
