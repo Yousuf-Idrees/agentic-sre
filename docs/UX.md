@@ -45,3 +45,12 @@ stopwatch and says "go". The other uses **only Grafana** (http://localhost:3000)
 root cause and fix it. Record seconds to root cause, seconds to fix, and whether the root cause was right in
 `results/ux/manual_baseline.csv`. Do at least 5 scenarios (e.g. paymentFailure 50%, paymentUnreachable,
 emailMemoryLeak 1000x, productCatalogLockContention, adFailure). Compare with the agent's time-to-proposal.
+
+## Iteration from user test 1 (UI v1 → v2)
+- **Finding (participant 1):** "it didn't show the broken flag and what the problem is, so I know what to close."
+  The audit log shows the agent *had* found it (root cause payment, flag `paymentFailure`, confidence 100%), but the
+  approval card showed only `disable_feature_flag {"flag": …}` and "autonomy=ask". The participant rejected the fix.
+- **Change (v2):** the approval card now states the problem in words ("payment — the feature flag paymentFailure is
+  switched on and is breaking it"), the fix in words ("turn OFF the feature flag … (reversible)"), and why approval is
+  needed ("you chose Ask mode"); the raw tool call moved under "technical details". The diagnosis shows "Broken by: flag".
+- Participants 2–5 used v2.
