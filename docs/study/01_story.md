@@ -103,8 +103,8 @@ We compare the agent against two things a real team could do without an agent:
 1. **A fixed workflow with no LLM** (`evals/baseline_workflow.py`): *"check the flags → if one is on, disable
    it → else if the alerted service is down, restart it → else escalate."* This is what a team would
    script. It is scored with **the same scorer** on **the same 58 cases**, so the comparison is fair.
-2. **A human using only Grafana** (manual timing). Omar broke the shop by turning on a flag without telling
-   Yousuf; Yousuf used only Grafana (dashboards, Explore on Loki/Tempo/Prometheus) to find the cause.
+2. **A human using only Grafana** (manual timing). The flags were turned on remotely by our AI assistant (Omar was not on site), without telling
+   Yousuf which one; Yousuf used only Grafana (dashboards, Explore on Loki/Tempo/Prometheus) to find the cause.
    Five incidents: `productCatalogLockContention`, `paymentFailure 50%`, `emailMemoryLeak`,
    `paymentUnreachable`, `adFailure`. Result: **0/5 fully correct**, **3/5 partial** (the right service was
    among several guesses), about 2–3 minutes each (timing from chat timestamps, minute resolution).
