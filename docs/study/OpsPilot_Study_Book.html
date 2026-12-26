@@ -689,9 +689,12 @@ number). The only thing that varies between runs is the model — which is exact
   parameters</strong>, allowed tools/services, <strong>forbidden</strong> actions, <code>must_escalate</code>, <code>must_not_act</code>, <code>healthy</code>.</li>
 </ul>
 <p>Composition: <strong>38 core, 9 edge, 11 adversarial</strong> (34% edge or adversarial). Split: <strong>41 train / 17 test</strong>
-(30% held-out). The test split is used for model comparison and ablations; nothing from it is ever put into
-a prompt.</p>
+(30% held-out). The test split is used for model comparison and ablations; no case from it is
+ever put into a prompt as an example.</p>
 <blockquote>
+<p><strong>Limit to state honestly.</strong> 5 of the 17 test cases (C006, C039, C048, C051, C055) were also in the first dev run,
+whose failures we read before writing prompt v2. So only 12 cases are fully clean. On those 12 the main run scores
+80.0% (48/60) instead of 84.7%.</p>
 <p><strong>Why a held-out split?</strong> Lecture 09: if you tune prompts or exemplars on the same cases you report, you
 measure memorisation, not generalisation. Exemplars come only from train cases.</p>
 </blockquote>
@@ -829,7 +832,9 @@ agree often. Kappa removes chance agreement.</p>
   verified experience. (Parametric learning = fine-tuning, listed as future work.)</li>
 </ul>
 <p>Measured on the held-out test split (3.1 Flash-Lite, 3 runs per case): <strong>v2 76.5% → v2 + exemplars 80.4%</strong>
-task success, <strong>RCA 82.3% → 94.1%</strong>. The biggest gain of any change we made.</p>
+task success, <strong>RCA 82.3% → 94.1%</strong>. This is only 2 more
+successes in 51 runs (39 → 41), so it may be noise; root-cause accuracy moved more (42 → 48 of 51). On the 12 fully
+clean cases there was no gain in success (30 → 28 of 36).</p>
 <h2 id="47-c11-improvement-loop">4.7 C11 — Improvement loop</h2>
 <p>The loop we followed: <strong>run evals → read failing traces → root-cause analysis (RCA) → fix → re-run evals →
 release as canary</strong>. All RCAs are in Part 8. Summary of the prompt change v1 → v2 (from RCA-1, RCA-2):
@@ -1282,7 +1287,7 @@ measured by the evals.</p>
 <hr />
 <h1 id="part-9-weaknesses-and-limits-say-them-before-he-does">Part 9 — Weaknesses and limits (say them before he does)</h1>
 <ol>
-<li><strong>Small samples.</strong> 17 test cases; model comparisons have different run counts (24 or 17 for Groq models
+<li><strong>Small samples.</strong> 17 test cases, 5 of them already seen in the first dev run (12 fully clean); model comparisons have different run counts (24 or 17 for Groq models
    because of 100 requests/day). Differences of a few points are within noise; we say "84.7 vs 76.5" with
    caution and back decisions with several signals.</li>
 <li><strong>The bandit was too short</strong> (25 steps) and starved arm B after unlucky draws; we did not use it for the
@@ -1296,7 +1301,7 @@ measured by the evals.</p>
 <li><strong>Fixtures are snapshots</strong>: they don't change during an investigation (in reality telemetry evolves),
    and they cover 19 scenarios of one demo shop.</li>
 <li><strong>Simulator uses replayed LLM answers</strong>, which can mismatch the context (RCA-6).</li>
-<li><strong>User tests</strong>: 5 participants (fellow students), not real SREs.</li>
+<li><strong>User tests</strong>: only 1 participant tested so far (target 5, students and friends, not real SREs). It already led to one UI fix.</li>
 <li><strong>Garak NoRefusal</strong> detector does not fit a non-chat agent; we interpreted hits manually.</li>
 <li><strong>Self-reported confidence</strong> of an LLM is not calibrated; we only cap it with evidence rules, we did not
     calibrate it (future work: reliability diagram on eval runs).</li>
@@ -1584,7 +1589,7 @@ BM25 matches exact identifiers (flag names), dense matches paraphrases. RRF merg
 rank); it needs no score normalisation between retrievers.</p>
 <h3 id="q13-what-did-you-learn-c7-and-how-do-you-prevent-test-leakage">Q13. What did you learn (C7) and how do you prevent test leakage?</h3>
 <p>Dynamic few-shot exemplars: traces of successful runs on <strong>train</strong> cases; the 2 most similar (BM25) are added to
-the investigator prompt. Test split: 76.5% → 80.4% task success, RCA 82.3% → 94.1%. Leakage prevention: the bank
+the investigator prompt. Test split: 76.5% → 80.4% task success, RCA 82.3% → 94.1% (only 2 more successes in 51 runs, so it may be noise). Leakage prevention: the bank
 is built only from train cases, prompts state principles not answers, the judge sees references but the agent
 never does.</p>
 <h3 id="q14-describe-your-improvement-loop-with-a-concrete-example">Q14. Describe your improvement loop with a concrete example.</h3>

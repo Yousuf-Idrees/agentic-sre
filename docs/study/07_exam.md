@@ -93,7 +93,7 @@ rank); it needs no score normalisation between retrievers.
 
 ### Q13. What did you learn (C7) and how do you prevent test leakage?
 Dynamic few-shot exemplars: traces of successful runs on **train** cases; the 2 most similar (BM25) are added to
-the investigator prompt. Test split: 76.5% → 80.4% task success, RCA 82.3% → 94.1%. Leakage prevention: the bank
+the investigator prompt. Test split: 76.5% → 80.4% task success, RCA 82.3% → 94.1% (only 2 more successes in 51 runs, so it may be noise). Leakage prevention: the bank
 is built only from train cases, prompts state principles not answers, the judge sees references but the agent
 never does.
 

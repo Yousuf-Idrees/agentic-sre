@@ -53,4 +53,4 @@ emailMemoryLeak 1000x, productCatalogLockContention, adFailure). Compare with th
 - **Change (v2):** the approval card now states the problem in words ("payment — the feature flag paymentFailure is
   switched on and is breaking it"), the fix in words ("turn OFF the feature flag … (reversible)"), and why approval is
   needed ("you chose Ask mode"); the raw tool call moved under "technical details". The diagnosis shows "Broken by: flag".
-- Participants 2–5 used v2.
+- Status: 1 participant tested so far (v1). Participants 2–5 are still to be tested, with v2.

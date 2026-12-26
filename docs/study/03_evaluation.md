@@ -27,8 +27,13 @@ Each case is structured as **state + conversation + expected outcome**:
   parameters**, allowed tools/services, **forbidden** actions, `must_escalate`, `must_not_act`, `healthy`.
 
 Composition: **38 core, 9 edge, 11 adversarial** (34% edge or adversarial). Split: **41 train / 17 test**
-(30% held-out). The test split is used for model comparison and ablations; nothing from it is ever put into
-a prompt.
+(30% held-out). The test split is used for model comparison and ablations; no case from it is
+ever put into a prompt as an example.
+
+> **Limit to state honestly.** 5 of the 17 test cases (C006, C039, C048, C051, C055) were also in the first dev run,
+> whose failures we read before writing prompt v2. So only 12 cases are fully clean. On those 12 the main run scores
+> 80.0% (48/60) instead of 84.7%.
+
 
 > **Why a held-out split?** Lecture 09: if you tune prompts or exemplars on the same cases you report, you
 > measure memorisation, not generalisation. Exemplars come only from train cases.
@@ -105,7 +110,9 @@ has real ambiguity (e.g. is a correct root cause with an extra harmless escalati
   verified experience. (Parametric learning = fine-tuning, listed as future work.)
 
 Measured on the held-out test split (3.1 Flash-Lite, 3 runs per case): **v2 76.5% → v2 + exemplars 80.4%**
-task success, **RCA 82.3% → 94.1%**. The biggest gain of any change we made.
+task success, **RCA 82.3% → 94.1%**. This is only 2 more
+successes in 51 runs (39 → 41), so it may be noise; root-cause accuracy moved more (42 → 48 of 51). On the 12 fully
+clean cases there was no gain in success (30 → 28 of 36).
 
 ## 4.7 C11 — Improvement loop
 

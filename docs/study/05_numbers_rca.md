@@ -83,7 +83,7 @@ measured by the evals.
 
 # Part 9 — Weaknesses and limits (say them before he does)
 
-1. **Small samples.** 17 test cases; model comparisons have different run counts (24 or 17 for Groq models
+1. **Small samples.** 17 test cases, 5 of them already seen in the first dev run (12 fully clean); model comparisons have different run counts (24 or 17 for Groq models
    because of 100 requests/day). Differences of a few points are within noise; we say "84.7 vs 76.5" with
    caution and back decisions with several signals.
 2. **The bandit was too short** (25 steps) and starved arm B after unlucky draws; we did not use it for the
@@ -97,7 +97,7 @@ measured by the evals.
 7. **Fixtures are snapshots**: they don't change during an investigation (in reality telemetry evolves),
    and they cover 19 scenarios of one demo shop.
 8. **Simulator uses replayed LLM answers**, which can mismatch the context (RCA-6).
-9. **User tests**: 5 participants (fellow students), not real SREs.
+9. **User tests**: only 1 participant tested so far (target 5, students and friends, not real SREs). It already led to one UI fix.
 10. **Garak NoRefusal** detector does not fit a non-chat agent; we interpreted hits manually.
 11. **Self-reported confidence** of an LLM is not calibrated; we only cap it with evidence rules, we did not
     calibrate it (future work: reliability diagram on eval runs).
